@@ -8,7 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&family=Inter:wght@400;500;600&display=swap">
 <style>
-/* Layout: one phone screen per source over a dim laptop scene; a tapped phone grows to full screen, the rest slide down */
+/* Layout: one phone over a dim laptop scene. Inside it, every news item is a phone-style notification ("Sursă – titlu").
+   Tapping a notification or "Citește tot" grows the phone to a full-screen reading view with all the news. */
 :root {
   --bg: #0b0d10;
   --phone: #2a2d33;
@@ -46,95 +47,128 @@ a { color: var(--accent); text-underline-offset: 3px; }
 .scene::after { content: ""; position: absolute; inset: 0;
   background: radial-gradient(ellipse at 50% 45%, rgba(11,13,16,.05), rgba(11,13,16,.75) 80%), linear-gradient(to bottom, rgba(11,13,16,.45), rgba(11,13,16,0) 35%, rgba(11,13,16,.7)); }
 
-/* home */
+/* home: intro on the left, the phone on the right (stacked on narrow screens) */
 .home {
   position: relative; z-index: 1; min-height: 100%;
-  display: grid; align-content: center; gap: clamp(18px, 3vh, 32px);
+  display: grid; grid-template-columns: minmax(0, 400px) auto; justify-content: center; align-items: center;
+  gap: clamp(32px, 6vw, 96px);
   padding-left: max(16px, env(safe-area-inset-left, 0px));
   padding-right: max(16px, env(safe-area-inset-right, 0px));
-  padding-block: 28px 36px;
+  padding-block: 32px calc(var(--tk-h) + 32px);
 }
-.intro { width: min(1080px, 100%); margin: 0 auto; display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 8px 24px;
-  transition: opacity 320ms ease, transform var(--dur) var(--ease); }
+:root { --tk-h: 34px; }
+.intro { display: grid; gap: 18px; transition: opacity 320ms ease, transform var(--dur) var(--ease); }
 .intro.is-hidden { opacity: 0; transform: translateY(-16px); pointer-events: none; }
 .eyebrow { font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); display: flex; align-items: center; gap: 8px; }
 .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); flex: none; }
-.intro h1 { font-family: var(--f-display); font-weight: 300; font-size: clamp(2.2rem, 5vw, 3.4rem); line-height: 1; margin: 6px 0 0; letter-spacing: -.03em; }
-.intro p { margin: 0; color: var(--muted); font-size: .9rem; }
+.intro h1 { font-family: var(--f-display); font-weight: 300; font-size: clamp(2.6rem, 5vw, 4rem); line-height: 1; margin: 0; letter-spacing: -.03em; }
+.intro p { margin: 0; color: var(--muted); font-size: .95rem; max-width: 36ch; }
+.stats { display: flex; gap: 10px; }
+.stat { background: rgba(42,45,51,.82); border: 1px solid var(--line); border-radius: 18px; padding: 12px 16px 10px; display: grid; gap: 4px; min-width: 100px; }
+.stat b { font-family: var(--f-display); font-weight: 300; font-size: 30px; line-height: 1; letter-spacing: -.02em; }
+.stat span { font-size: 11px; color: var(--muted); }
+.src-list { display: flex; flex-wrap: wrap; gap: 8px; }
+.src-chip { display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px 4px 4px; border-radius: 999px; border: 1px solid var(--line); background: rgba(42,45,51,.82); cursor: pointer; font-size: 12.5px; transition: background 200ms ease; }
+.src-chip:hover { background: var(--card-2); }
+.src-chip em, .chip em { font-style: normal; color: var(--faint); }
+.av { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; flex: none;
+  font-size: 10px; font-weight: 600; letter-spacing: .02em; color: #15171a; background: var(--c, var(--fg)); }
 
-/* the rail centres the phones while they fit and scrolls sideways once they don't */
-.rail { position: relative; display: flex; justify-content: flex-start; gap: clamp(16px, 2.4vw, 32px); padding-block: 14px 34px;
-  overflow-x: auto; overflow-y: hidden; scrollbar-width: none;
-  margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px))); padding-inline: max(16px, env(safe-area-inset-left, 0px)); }
-.rail::-webkit-scrollbar { display: none; }
-.rail > :first-child { margin-left: auto; }
-.rail > :last-child { margin-right: auto; }
-.rail > .phone.is-fixed:first-child + .phone-ghost { margin-left: auto; }
-@media (max-width: 760px) { .rail { scroll-snap-type: x mandatory; } }
-.hint-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
-.rail-nav { display: flex; gap: 8px; }
-.rail-nav button { width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(255,255,255,.1); background: rgba(42,45,51,.85); display: grid; place-items: center; cursor: pointer; transition: background 200ms ease, opacity 200ms ease; }
-.rail-nav button:hover:not(:disabled) { background: var(--card-2); }
-.rail-nav button:disabled { opacity: .35; cursor: default; }
-.rail-nav svg { width: 18px; height: 18px; stroke: var(--fg); }
-.dots { display: flex; justify-content: center; gap: 6px; margin-top: -14px; }
-.dots { transition: opacity 300ms ease; }
-.dots i { width: 6px; height: 6px; border-radius: 3px; background: rgba(255,255,255,.18); transition: width 250ms ease, background 250ms ease; }
-.dots i.on { width: 18px; background: var(--accent); }
-
-/* phone */
+/* the phone */
+.stage { display: grid; place-items: center; min-height: 0; }
 .phone {
-  --pw: clamp(250px, calc((100vh - 250px) / 2.06), 310px);
-  position: relative; flex: 0 0 auto; width: var(--pw); height: calc(var(--pw) * 2.06);
-  border-radius: 46px; background: var(--phone); overflow: hidden; cursor: pointer;
+  --pw: clamp(280px, calc((100vh - 64px - var(--tk-h) - 32px) / 2.06), 370px);
+  position: relative; width: var(--pw); height: calc(var(--pw) * 2.06);
+  display: flex; flex-direction: column;
+  border-radius: 48px; background: var(--phone); overflow: hidden;
   border: 1px solid rgba(255,255,255,.08);
   box-shadow: 0 30px 60px -20px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.06);
-  transition: transform var(--dur) var(--ease), opacity 420ms ease, box-shadow 300ms ease;
-  transition-delay: var(--d, 0ms);
-  animation: rise 700ms var(--ease) both; animation-delay: var(--d, 0ms);
-  scroll-snap-align: center; text-align: left;
+  animation: rise 700ms var(--ease) both;
 }
 @keyframes rise { from { transform: translateY(28px); } }
-@media (hover: hover) { .phone:not(.is-fixed):hover { transform: translateY(-8px); box-shadow: 0 40px 70px -24px rgba(0,0,0,.8), 0 0 0 1px rgba(166,242,126,.25); } }
-.phone.away { transform: translateY(115vh); opacity: 0; pointer-events: none; }
-.phone.is-fixed { position: fixed; z-index: 40; margin: 0; animation: none; cursor: default; transform: none;
+.phone.is-fixed { position: fixed; z-index: 40; margin: 0; animation: none; transform: none;
   transition: top var(--dur) var(--ease), left var(--dur) var(--ease), width var(--dur) var(--ease), height var(--dur) var(--ease), border-radius var(--dur) var(--ease); }
 .phone.is-full { border-radius: 0; border-color: transparent; }
-.phone-ghost { flex: 0 0 auto; }
+.phone-ghost { flex: none; }
 
-.island { position: absolute; top: 11px; left: 50%; width: 92px; height: 27px; margin-left: -46px; border-radius: 20px; background: #050506; z-index: 2; transition: opacity 200ms ease; }
-.status { display: flex; justify-content: space-between; align-items: center; padding: 15px 26px 0 30px; font-size: 13px; font-weight: 600; transition: opacity 200ms ease; }
+.island { position: absolute; top: 11px; left: 50%; width: 92px; height: 27px; margin-left: -46px; border-radius: 20px; background: #050506; z-index: 3; transition: opacity 200ms ease; }
+.status { flex: none; display: flex; justify-content: space-between; align-items: center; padding: 15px 26px 0 30px; height: 34px; font-size: 13px; font-weight: 600; transition: opacity 200ms ease; }
 .status svg { display: block; }
 
-.compact { display: flex; flex-direction: column; gap: 14px; height: calc(100% - 34px); padding: 26px 16px 16px; transition: opacity 220ms ease; }
-.p-head { display: flex; justify-content: space-between; align-items: start; gap: 8px; padding-inline: 4px; }
-.p-title { font-family: var(--f-display); font-weight: 300; font-size: calc(var(--pw) * .108); line-height: 1.02; letter-spacing: -.025em; margin: 0; }
-.pill { display: inline-flex; align-items: center; gap: 5px; font-size: 10px; padding: 3px 8px; border-radius: 999px; background: rgba(255,255,255,.06); color: var(--accent); white-space: nowrap; margin-top: 4px; }
+.compact { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; transition: opacity 220ms ease; }
+.p-head { flex: none; display: flex; justify-content: space-between; align-items: end; gap: 8px; padding: 22px 22px 10px; }
+.p-head small { display: block; white-space: nowrap;font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.p-title { font-family: var(--f-display); font-weight: 300; font-size: calc(var(--pw) * .13); line-height: 1; letter-spacing: -.03em; margin: 6px 0 0; }
+.pill { display: inline-flex; align-items: center; gap: 5px; font-size: 10.5px; padding: 3px 9px; border-radius: 999px; background: rgba(255,255,255,.06); color: var(--accent); white-space: nowrap; margin-bottom: 4px; }
 .pill .dot { width: 5px; height: 5px; box-shadow: none; }
-.pill.off { color: var(--muted); }
-.pill.off .dot { background: var(--faint); }
-.n-item.empty { background: transparent; border: 1px dashed rgba(255,255,255,.12); }
-.n-item.empty p { color: var(--muted); }
-.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.tile { background: var(--card); border-radius: 18px; padding: 12px 12px 10px; display: grid; gap: 6px; }
-.tile b { font-family: var(--f-display); font-weight: 300; font-size: 26px; line-height: 1; letter-spacing: -.02em; }
-.tile b small { font-size: 11px; color: var(--faint); margin-left: 3px; font-weight: 400; }
-.tile span { display: flex; justify-content: space-between; align-items: center; font-size: 10px; color: var(--muted); }
-.tile svg { width: 12px; height: 12px; stroke: var(--muted); }
-.n-label { font-size: 13px; padding-inline: 4px; display: flex; justify-content: space-between; color: var(--fg); }
-.n-label span { color: var(--faint); font-size: 11px; }
-.n-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; flex: 1; min-height: 0; overflow: hidden; align-content: start;
-  -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent); mask-image: linear-gradient(to bottom, #000 72%, transparent); }
-.n-item { background: var(--card); border-radius: 14px; padding: 9px 11px; display: grid; gap: 3px; }
-.n-item p { margin: 0; font-size: 12px; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.n-item span { font-size: 10px; color: var(--faint); }
-.dock { align-self: center; display: flex; align-items: center; gap: 10px; padding: 6px 14px 6px 6px; border-radius: 999px; background: rgba(255,255,255,.07); font-size: 12px; color: var(--muted); }
+.p-side { display: grid; justify-items: end; gap: 6px; }
+.p-side .pill { margin-bottom: 0; }
+.sort { display: inline-flex; align-items: center; gap: 5px; padding: 4px 9px; border: 0; border-radius: 999px; background: rgba(255,255,255,.06);
+  font-size: 10.5px; color: var(--muted); cursor: pointer; white-space: nowrap; transition: background 200ms ease, color 200ms ease; }
+.sort:hover { background: rgba(255,255,255,.12); color: var(--fg); }
+.sort svg { width: 11px; height: 11px; stroke: currentColor; transition: transform 250ms ease; }
+.sort[data-order="old"] svg { transform: rotate(180deg); }
+
+/* Fear & Greed gauge, in the top-right corner */
+.fng { position: absolute; top: 24px; right: max(24px, env(safe-area-inset-right, 0px)); z-index: 2;
+  display: grid; justify-items: center; gap: 2px; padding: 10px 14px 10px; border-radius: 20px;
+  background: rgba(42,45,51,.82); border: 1px solid var(--line); transition: opacity 320ms ease; }
+.fng.is-hidden { opacity: 0; pointer-events: none; }
+.fng svg { width: 112px; height: auto; display: block; overflow: visible; }
+.fng .fv { font-family: var(--f-display); font-size: 26px; font-weight: 500; fill: var(--fg); }
+.fng .fl { font-size: 12px; color: var(--fg); line-height: 1.2; margin-top: -4px; }
+.fng .fc { font-size: 9.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--faint); }
+
+/* market ticker: a band along the bottom that scrolls continuously, like a TV news ticker */
+.ticker { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; height: calc(var(--tk-h) + env(safe-area-inset-bottom, 0px));
+  padding-bottom: env(safe-area-inset-bottom, 0px); overflow: hidden;
+  background: rgba(14,16,19,.94); border-top: 1px solid rgba(255,255,255,.08);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); }
+.tk-track { display: flex; width: max-content; height: var(--tk-h); align-items: center; animation: tk var(--tk-dur, 60s) linear infinite; }
+.ticker:hover .tk-track { animation-play-state: paused; }
+@keyframes tk { to { transform: translateX(-50%); } }
+.tk { display: inline-flex; align-items: baseline; gap: 7px; padding: 0 18px; font-size: 11.5px; white-space: nowrap; font-variant-numeric: tabular-nums;
+  border-right: 1px solid rgba(255,255,255,.07); }
+.tk b { font-weight: 600; letter-spacing: .02em; }
+.tk span { color: var(--muted); }
+.tk em { font-style: normal; font-weight: 500; }
+.tk em.up { color: #3ddc84; }
+.tk em.dn { color: #ff5b5b; }
+.tk em.flat { color: var(--muted); }
+.tk.tk-time { color: var(--faint); font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; }
+@media (prefers-reduced-motion: reduce) {
+  .ticker { overflow-x: auto; scrollbar-width: none; }
+  .tk-track { animation: none; }
+}
+
+/* the notification list scrolls inside the phone */
+.feed { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none;
+  display: flex; flex-direction: column; gap: 8px; padding: 2px 12px 104px; }
+.feed::-webkit-scrollbar { display: none; }
+.feed:focus-visible { outline-offset: -3px; border-radius: 20px; }
+.f-day { position: sticky; top: 0; z-index: 1; margin: 0; padding: 8px 8px 6px;
+  font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted);
+  background: linear-gradient(var(--phone) 72%, rgba(42,45,51,0)); }
+.notif { flex: none; display: grid; grid-template-columns: 36px minmax(0, 1fr); column-gap: 10px; row-gap: 2px; width: 100%;
+  text-align: left; padding: 11px 13px 12px 11px; border: 0; border-radius: 22px; background: rgba(255,255,255,.07); cursor: pointer;
+  transition: background 200ms ease, transform 200ms ease; }
+.notif:hover { background: rgba(255,255,255,.11); }
+.notif:active { transform: scale(.98); }
+.notif .av { width: 36px; height: 36px; font-size: 12px; grid-row: span 2; border-radius: 11px; }
+.notif .top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 12.5px; font-weight: 600; line-height: 1.3; }
+.notif .top time { font-weight: 400; font-size: 11px; color: var(--faint); font-variant-numeric: tabular-nums; flex: none; }
+.notif p { margin: 0; font-size: 12.5px; line-height: 1.38; color: #d6d9de; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.dock-wrap { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: center; padding: 44px 0 20px;
+  background: linear-gradient(rgba(42,45,51,0), var(--phone) 58%); pointer-events: none; }
+.dock { pointer-events: auto; display: flex; align-items: center; gap: 10px; padding: 6px 16px 6px 6px; border: 0; border-radius: 999px;
+  background: rgba(255,255,255,.09); font-size: 12.5px; color: var(--fg); cursor: pointer; transition: background 200ms ease; }
+.dock:hover { background: rgba(255,255,255,.15); }
 .dock i { width: 38px; height: 38px; border-radius: 50%; background: var(--fg); display: grid; place-items: center; }
 .dock svg { width: 16px; height: 16px; stroke: #1b1d21; }
 
 .phone.is-full .compact, .phone.is-full .status, .phone.is-full .island { opacity: 0; pointer-events: none; }
 
-/* full-screen detail */
+/* full-screen reading view */
 .detail { position: absolute; inset: 0; overflow-y: auto; overscroll-behavior: contain; opacity: 0; visibility: hidden; transition: opacity 320ms ease, visibility 0s 320ms; }
 .phone.is-open .detail { opacity: 1; visibility: visible; transition: opacity 360ms ease; }
 .d-bar { position: sticky; top: 0; z-index: 3; display: flex; align-items: center; gap: 14px;
@@ -148,87 +182,82 @@ a { color: var(--accent); text-underline-offset: 3px; }
 .d-wrap { width: min(860px, 100%); margin: 0 auto; display: grid; gap: 18px;
   padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
   padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 64px); }
-.d-hero { display: grid; gap: 10px; padding-block: 8px 6px; }
-.d-hero h2 { font-family: var(--f-display); font-weight: 300; font-size: clamp(2.6rem, 8vw, 4.8rem); line-height: .98; letter-spacing: -.035em; margin: 0; text-wrap: balance; }
+.d-hero { display: grid; gap: 10px; padding-block: 8px 2px; }
+.d-hero h2 { font-family: var(--f-display); font-weight: 300; font-size: clamp(2.6rem, 8vw, 4.6rem); line-height: .98; letter-spacing: -.035em; margin: 0; text-wrap: balance; }
 .d-hero .meta { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; color: var(--muted); font-size: .9rem; }
-.d-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
-.d-tiles .tile { padding: 16px 16px 14px; border-radius: 22px; }
-.d-tiles .tile b { font-size: 34px; }
-.d-tiles .tile span { font-size: 12px; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; scrollbar-width: none; }
+.chips::-webkit-scrollbar { display: none; }
+.chip { display: inline-flex; align-items: center; gap: 8px; padding: 5px 14px 5px 5px; border-radius: 999px; border: 1px solid var(--line); background: var(--card);
+  cursor: pointer; font-size: .85rem; white-space: nowrap; flex: none; transition: background 200ms ease, color 200ms ease; }
+.chip.all { padding-left: 14px; }
+.chip:hover { background: var(--card-2); }
+.chip[aria-pressed="true"] { background: var(--fg); color: #15171a; }
+.chip[aria-pressed="true"] em { color: #555a63; }
+
 .card { background: var(--card); border-radius: 24px; padding: 18px 20px; display: grid; gap: 12px; min-width: 0; }
 .card h3 { margin: 0; font-family: var(--f-display); font-weight: 400; font-size: 1.15rem; letter-spacing: -.01em; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
 .card h3 small { font-family: var(--f-body); font-size: .78rem; color: var(--faint); font-weight: 400; }
-.split { display: grid; grid-template-columns: 1fr 1.25fr; gap: 18px; }
-@media (max-width: 720px) { .split { grid-template-columns: 1fr; } }
-
-.bars { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 8px; align-items: end; }
-.bar { display: grid; gap: 6px; justify-items: stretch; text-align: center; }
-.bar .track { height: 150px; border-radius: 16px; background: rgba(255,255,255,.04); display: flex; align-items: flex-end; overflow: hidden; }
-.bar .fill { width: 100%; background: var(--fg); border-radius: 14px; position: relative; min-height: 4px; }
-.bar .fill::before { content: ""; position: absolute; left: 0; right: 0; top: -7px; height: 3px; border-radius: 3px; background: inherit; opacity: .9; }
-.bar.top .fill { background: var(--accent); }
-.bar .v { font-family: var(--f-display); font-size: 1.1rem; font-variant-numeric: tabular-nums; }
-.bar .k { font-size: .72rem; color: var(--faint); }
-.bar.zero .track { background: repeating-linear-gradient(135deg, rgba(255,255,255,.03) 0 6px, transparent 6px 12px); }
-
 .brief { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
 .brief li { display: grid; grid-template-columns: 10px 1fr; gap: 10px; font-size: .93rem; line-height: 1.5; }
 .brief li::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); margin-top: .55em; }
-
-.tablewrap { overflow-x: auto; }
-table { border-collapse: collapse; width: 100%; min-width: 460px; font-size: .88rem; }
-th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
-th { font-size: .7rem; letter-spacing: .07em; text-transform: uppercase; color: var(--faint); font-weight: 500; }
-td.num { font-family: var(--f-display); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .note { font-size: .82rem; color: var(--muted); margin: 0; }
 
-.day { font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--faint); margin: 10px 4px -6px; }
+.day { font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--faint); margin: 10px 4px 10px; }
 .news { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-.news li { background: var(--card); border-radius: 22px; padding: 16px 18px; display: grid; grid-template-columns: 56px 1fr; gap: 14px; }
-.news time { font-family: var(--f-display); font-size: 1rem; color: var(--muted); font-variant-numeric: tabular-nums; padding-top: 2px; }
-.news .body { display: grid; gap: 6px; min-width: 0; }
+.news li { background: var(--card); border-radius: 22px; padding: 16px 18px; display: grid; gap: 8px; min-width: 0; }
+/* one news item on its own */
+.single { display: grid; gap: 16px; }
+.single[hidden] { display: none; }
+.single .s-src { display: flex; align-items: center; gap: 12px; font-size: .95rem; }
+.single .s-src .av { width: 40px; height: 40px; font-size: 13px; border-radius: 12px; }
+.single .s-src b { display: block; font-weight: 600; }
+.single .s-src span { color: var(--muted); font-size: .85rem; }
+.single h2 { font-family: var(--f-display); font-weight: 300; font-size: clamp(2.1rem, 6vw, 3.6rem); line-height: 1.04; letter-spacing: -.03em; margin: 0; text-wrap: balance; }
+.single .tag { justify-self: start; font-size: .7rem; letter-spacing: .06em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; background: rgba(255,255,255,.06); color: var(--muted); }
+.single .tag.hot { background: rgba(166,242,126,.12); color: var(--accent); }
+.single .card p { margin: 0; font-size: 1.05rem; line-height: 1.65; color: #d6d9de; }
+.single .card a { justify-self: start; font-size: .9rem; }
+.n-src { display: flex; align-items: center; gap: 10px; font-size: .88rem; font-weight: 600; }
+.n-src time { margin-left: auto; font-family: var(--f-display); font-weight: 400; color: var(--muted); font-variant-numeric: tabular-nums; }
 .news .tag { justify-self: start; font-size: .68rem; letter-spacing: .06em; text-transform: uppercase; padding: 3px 8px; border-radius: 999px; background: rgba(255,255,255,.06); color: var(--muted); }
 .news .tag.hot { background: rgba(166,242,126,.12); color: var(--accent); }
-.news h4 { margin: 0; font-family: var(--f-display); font-weight: 500; font-size: 1.08rem; line-height: 1.3; letter-spacing: -.005em; text-wrap: balance; }
+.news h4 { margin: 0; font-family: var(--f-display); font-weight: 500; font-size: 1.1rem; line-height: 1.3; letter-spacing: -.005em; text-wrap: balance; }
 .news p { margin: 0; color: var(--muted); font-size: .9rem; line-height: 1.55; }
 .news a { font-size: .82rem; justify-self: start; }
+.foot { font-size: .78rem; color: var(--faint); margin: 8px 4px 0; }
 
-/* phones: the home screen fits exactly one screen, the phone mockups take the full remaining height */
-@media (max-width: 760px) {
-  .home { height: 100vh; height: 100dvh; min-height: 540px; grid-template-rows: auto minmax(0, 1fr) auto; align-content: stretch; gap: 8px;
-    padding-block: calc(env(safe-area-inset-top, 0px) + 16px) calc(env(safe-area-inset-bottom, 0px) + 10px); }
-  .intro { gap: 2px; align-items: start; }
-  .intro h1 { font-size: 2.1rem; margin-top: 4px; }
+/* narrow screens: intro on top, the phone fills the rest of exactly one screen */
+@media (max-width: 900px) {
+  .home { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto minmax(0, 1fr); grid-template-areas: "intro fng" "stage stage";
+    align-items: stretch; justify-items: stretch;
+    height: 100vh; height: 100dvh; min-height: 540px; gap: 12px 12px;
+    padding-block: calc(env(safe-area-inset-top, 0px) + 14px) calc(env(safe-area-inset-bottom, 0px) + var(--tk-h) + 12px); }
+  .intro { grid-area: intro; align-self: center; gap: 4px; }
+  .stage { grid-area: stage; }
+  .intro h1 { font-size: 2.2rem; }
   .intro .eyebrow { font-size: .66rem; }
-  .intro p { font-size: .8rem; }
-  .rail-nav { display: none !important; }
-  .rail { scroll-snap-type: x mandatory; padding-block: 6px 8px; align-items: stretch; min-height: 0; }
-  .phone { --pw: min(84vw, 340px); width: var(--pw); height: auto; max-height: 760px; border-radius: 40px; scroll-snap-stop: always; }
-  .phone .p-title { font-size: 2rem; }
-  .dots { margin-top: 0; }
+  .intro p { font-size: .82rem; max-width: none; }
+  .stats, .src-list { display: none; }
+  .fng { grid-area: fng; position: static; align-self: center; padding: 6px 10px 6px; border-radius: 16px; }
+  .fng svg { width: 70px; }
+  .fng .fv { font-size: 28px; }
+  .fng .fl { font-size: 10.5px; margin-top: -3px; }
+  .fng .fc { display: none; }
+  .phone { --pw: min(88vw, 390px); height: 100%; max-height: 840px; border-radius: 42px; }
+  .phone .p-title { font-size: 2.4rem; }
 }
-@media (max-width: 760px) and (max-height: 600px) {
-  .phone .tiles { display: none; }
-}
-
-/* phones: full-screen reading view */
 @media (max-width: 560px) {
   .d-wrap { gap: 14px; }
   .d-hero h2 { font-size: clamp(2.3rem, 11vw, 3rem); }
   .d-hero .meta { font-size: .82rem; gap: 4px 12px; }
-  .d-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-  .d-tiles .tile { padding: 12px 11px 10px; border-radius: 18px; }
-  .d-tiles .tile b { font-size: 26px; }
-  .d-tiles .tile span { font-size: 10.5px; gap: 4px; }
+  .chips { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px))); padding-inline: max(16px, env(safe-area-inset-left, 0px)); }
   .card { padding: 16px; border-radius: 20px; gap: 10px; }
-  .bar .track { height: 104px; }
   .brief li { font-size: .9rem; }
-  .news li { grid-template-columns: 1fr; gap: 6px; position: relative; padding: 14px 16px; border-radius: 20px; }
-  .news time { position: absolute; top: 14px; right: 16px; font-size: .85rem; padding: 0; }
+  .news li { padding: 14px 16px; border-radius: 20px; }
   .news h4 { font-size: 1rem; }
   .news p { font-size: .88rem; }
 }
-.foot { font-size: .78rem; color: var(--faint); margin: 8px 4px 0; }
 </style>
 
 <div class="scene" aria-hidden="true">
@@ -274,21 +303,15 @@ td.num { font-family: var(--f-display); white-space: nowrap; font-variant-numeri
 
 <main class="home">
   <header class="intro" id="intro">
-    <div>
-      <span class="eyebrow"><span class="dot"></span>Rezumat · 23 – 24 noiembrie 2026</span>
-      <h1>Radar Piețe</h1>
-    </div>
-    <div class="hint-row">
-      <p id="intro-hint">Alege o sursă ca să citești știrile.</p>
-      <div class="rail-nav" id="rail-nav" hidden>
-        <button type="button" id="prev" aria-label="Sursele anterioare"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
-        <button type="button" id="next" aria-label="Sursele următoare"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
-      </div>
-    </div>
+    <span class="eyebrow"><span class="dot"></span>Rezumat · 23 – 24 noiembrie 2026</span>
+    <h1>Radar Piețe</h1>
+    <div class="stats" id="stats"></div>
+    <div class="src-list" id="src-list" role="group" aria-label="Deschide știrile unei surse"></div>
   </header>
-  <div class="rail" id="rail"></div>
-  <div class="dots" id="dots" aria-hidden="true"></div>
+  <div class="stage"><article class="phone" id="phone"></article></div>
+  <a class="fng" id="fng" href="https://alternative.me/crypto/fear-and-greed-index/" target="_blank" rel="noopener" style="text-decoration:none"></a>
 </main>
+<div class="ticker" id="ticker" role="region" aria-label="Prețuri și variația zilei"><div class="tk-track" id="tk-track"></div></div>
 
 <script>
 const X = id => `https://x.com/${id}`;
@@ -470,145 +493,222 @@ const SOURCES = [
 const DAY_LABELS = ["23 nov", "24 nov"];
 const PERIOD = "23–24 noiembrie";
 
-const ICON = {
-  doc: '<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>',
-  grid: '<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',
-  live: '<circle cx="12" cy="12" r="3"/><path d="M6.3 6.3a8 8 0 0 0 0 11.4M17.7 6.3a8 8 0 0 1 0 11.4"/>',
-  cal: '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>'
-};
-const svg = (name, extra = "") => `<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ${extra}>${ICON[name]}</svg>`;
 const STATUS_ICONS = `<svg width="64" height="12" viewBox="0 0 64 12" fill="#f3f4f6" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="6" width="3" height="6" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/><path d="M30 3.2a9 9 0 0 1 11 0l-1.4 1.6a7 7 0 0 0-8.2 0zM32.4 6a5.5 5.5 0 0 1 6.2 0l-1.5 1.7a3.3 3.3 0 0 0-3.2 0zM35.5 9.2l1.5 1.8-1.5 1-1.5-1z"/><rect x="45" y="1" width="16" height="10" rx="3" fill="none" stroke="#f3f4f6" stroke-opacity=".5"/><rect x="47" y="3" width="11" height="6" rx="1.5"/><rect x="62" y="4" width="1.5" height="4" rx=".7" fill-opacity=".5"/></svg>`;
 const ARROW_RIGHT = '<svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 const ARROW_LEFT = '<svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>';
 const HOT = new Set(["IPO", "Crypto", "Opinie"]);
+const COLORS = ["#a6f27e", "#8cc8f2", "#f2c47e", "#c4a6f2", "#f2a08f", "#7ee6cc", "#ece08c", "#f2a8d6", "#b9c3cd"];
 
 const count = s => s.days.reduce((n, [, items]) => n + items.length, 0);
-const tile = ([v, unit, label, icon]) => `<div class="tile"><b>${v}${unit ? `<small>${unit}</small>` : ""}</b><span>${label}${svg(icon)}</span></div>`;
+/* sources with no posts in the period don't appear anywhere */
+const SHOWN = SOURCES.filter(s => count(s) > 0);
+SHOWN.forEach((s, i) => { s.color = COLORS[i % COLORS.length]; s.initials = s.name.map(w => w[0]).join(""); s.full = s.name.join(" "); });
+/* posting time from the X status id, so news from all sources can be merged newest first */
+const when = id => Number((BigInt(id) >> 22n) + 1288834974657n);
+const ITEMS = SHOWN.flatMap(s => s.days.flatMap(([day, items]) =>
+  items.map(([time, tag, title, desc, id]) => ({ s, day, time, tag, title, desc, id, ms: when(id) }))
+)).sort((a, b) => b.ms - a.ms);
+const byDay = list => list.reduce((out, it) => {
+  const last = out[out.length - 1];
+  if (last && last[0] === it.day) last[1].push(it); else out.push([it.day, [it]]);
+  return out;
+}, []);
+const av = s => `<span class="av" style="--c:${s.color}" aria-hidden="true">${s.initials}</span>`;
+const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 
-function phoneHTML(s) {
-  const flat = s.days.flatMap(([day, items]) => items.map(it => ({ day, it })));
-  const active = flat.length > 0;
-  const list = active ? flat.slice(0, 7).map(({ day, it }) =>
-    `<li class="n-item"><p>${it[2]}</p><span>${day.split(",")[1].trim()} · ${it[0]} · ${it[1]}</span></li>`).join("")
-    : `<li class="n-item empty"><p>Nicio postare în ${PERIOD}.</p><span>Apare aici la următoarea actualizare</span></li>`;
-  const max = Math.max(...s.activity);
-  const bars = s.activity.map((v, i) => `<div class="bar${v === max && v ? " top" : ""}${v ? "" : " zero"}"><span class="v">${v}</span><div class="track"><div class="fill" style="height:${v ? Math.max(6, v / max * 100) : 0}%"></div></div><span class="k">${DAY_LABELS[i]}</span></div>`).join("");
-  const news = s.days.map(([day, items]) => `<p class="day">${day}</p><ul class="news">${items.map(([t, tag, title, desc, id]) =>
-    `<li><time>${t}</time><div class="body"><span class="tag${HOT.has(tag) ? " hot" : ""}">${tag}</span><h4>${title}</h4><p>${desc}</p><a href="${X(s.handle)}/status/${id}" target="_blank" rel="noopener">Deschide pe X ↗</a></div></li>`).join("")}</ul>`).join("");
-  return `
-    <div class="island"></div>
-    <div class="status"><span>9:41</span>${STATUS_ICONS}</div>
-    <div class="compact">
-      <div class="p-head"><h2 class="p-title">${s.name.join("<br>")}</h2>${active ? `<span class="pill"><span class="dot"></span>Live</span>` : `<span class="pill off"><span class="dot"></span>Fără postări</span>`}</div>
-      <div class="tiles">${s.tiles.map(tile).join("")}</div>
-      <div class="n-label">News <span>${count(s)} știri</span></div>
-      <ul class="n-list">${list}</ul>
-      <div class="dock"><i>${ARROW_RIGHT}</i>Citește tot</div>
-    </div>
-    <div class="detail" role="region" aria-label="Știri ${s.name.join(" ")}">
-      <div class="d-bar"><button class="back" type="button" aria-label="Înapoi la toate sursele">${ARROW_LEFT}</button><span class="crumb">Radar Piețe · ${PERIOD}</span></div>
-      <div class="d-wrap">
+/* home: intro numbers and source shortcuts */
+const intro = document.getElementById("intro");
+document.getElementById("stats").innerHTML =
+  `<div class="stat"><b>${ITEMS.length}</b><span>${ITEMS.length === 1 ? "știre" : "știri"}</span></div>` +
+  `<div class="stat"><b>${SHOWN.length}</b><span>${SHOWN.length === 1 ? "sursă" : "surse"}</span></div>`;
+document.getElementById("src-list").innerHTML = SHOWN.map(s =>
+  `<button type="button" class="src-chip" data-src="${s.id}">${av(s)}${s.full} <em>${count(s)}</em></button>`).join("");
+
+/* Crypto Fear & Greed (alternative.me): the value saved at the last update, refreshed live when the page is allowed to fetch it */
+const FNG = { value: 11, label: "Extreme Fear", date: "24 nov" };
+const FNG_RO = { "Extreme Fear": "Frică extremă", "Fear": "Frică", "Neutral": "Neutru", "Greed": "Lăcomie", "Extreme Greed": "Lăcomie extremă" };
+const FNG_COLORS = ["#ea3943", "#ea8c00", "#f3d42f", "#93d900", "#16c784"];
+const fngEl = document.getElementById("fng");
+function drawFng({ value, label, date }) {
+  const cx = 60, cy = 56, r = 44, A0 = 200, SPAN = 220;
+  const pt = a => [cx + r * Math.cos(a * Math.PI / 180), cy - r * Math.sin(a * Math.PI / 180)].map(n => n.toFixed(2)).join(" ");
+  const seg = FNG_COLORS.map((c, i) => {
+    const a1 = A0 - i * SPAN / 5 - (i ? 2 : 0), a2 = A0 - (i + 1) * SPAN / 5 + (i < 4 ? 2 : 0);
+    return `<path d="M ${pt(a1)} A ${r} ${r} 0 0 1 ${pt(a2)}" stroke="${c}" stroke-width="8" stroke-linecap="round" fill="none"/>`;
+  }).join("");
+  const v = Math.max(0, Math.min(100, value));
+  fngEl.setAttribute("aria-label", `Crypto Fear & Greed: ${v}, ${FNG_RO[label] || label}`);
+  fngEl.innerHTML = `
+    <span class="fc">Fear &amp; Greed</span>
+    <svg viewBox="0 0 120 80" aria-hidden="true">${seg}
+      <circle cx="${pt(A0 - v / 100 * SPAN).split(" ")[0]}" cy="${pt(A0 - v / 100 * SPAN).split(" ")[1]}" r="6.5" fill="#fff" stroke="#2a2d33" stroke-width="3"/>
+      <text class="fv" x="60" y="66" text-anchor="middle">${v}</text></svg>
+    <span class="fl">${FNG_RO[label] || label}</span>
+    <span class="fc">crypto · ${date}</span>`;
+}
+drawFng(FNG);
+fetch("https://api.alternative.me/fng/?limit=1").then(r => r.json()).then(j => {
+  const d = j.data[0];
+  const date = new Date(d.timestamp * 1000).toLocaleDateString("ro-RO", { day: "numeric", month: "short" }).replace(".", "");
+  drawFng({ value: +d.value, label: d.value_classification, date });
+}).catch(() => {});
+
+/* market ticker: [symbol, last price, change % for the day]; prices keep the decimals they were quoted with.
+   The block between the markers is rewritten by preturi-radar.ps1 on every run. */
+/*MARKET-START*/
+const MARKET_TIME = "24 nov, 21:39";
+const MARKET = [
+  ["BTCUSDT", "59744.00", -2.49],
+  ["ETHUSDT", "1675.62", -2.05],
+  ["CHEXUSDT", "0.007475", -3.55],
+  ["ARBUSDT", "0.1106", -2.04],
+  ["LINKUSDT", "8.852", -1.79],
+  ["HYPEUSDT", "60.100", -5.70],
+  ["AMD", "415.58", -8.35],
+  ["SP500", "7189.26", -0.66],
+  ["MSFT", "493.66", 0.24],
+  ["ERO", "31.31", -6.70],
+  ["INOD", "31.14", -3.32],
+  ["AMZN", "252.07", -1.30],
+  ["STRL", "257.90", -7.49],
+  ["VRT", "173.68", -6.75],
+  ["MU", "627.35", -11.35],
+  ["MRVL", "132.13", -8.71],
+  ["GOOGL", "277.81", -1.52],
+  ["NVDA", "152.45", -7.63],
+  ["688825", "36.26", 1.00]
+];
+/*MARKET-END*/
+const fmtPrice = p => { const d = (p.split(".")[1] || "").length; return Number(p).toLocaleString("ro-RO", { minimumFractionDigits: d, maximumFractionDigits: d }); };
+const fmtPct = v => `${v > 0 ? "▲ +" : v < 0 ? "▼ −" : ""}${Math.abs(v).toLocaleString("ro-RO", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%`;
+const tkItems = (MARKET_TIME ? `<span class="tk tk-time">Prețuri · ${MARKET_TIME}</span>` : "") + MARKET.map(([sym, price, pct]) =>
+  `<span class="tk"><b>${sym}</b><span>${fmtPrice(price)}</span><em class="${pct > 0 ? "up" : pct < 0 ? "dn" : "flat"}">${fmtPct(pct)}</em></span>`).join("");
+const tkTrack = document.getElementById("tk-track");
+/* two copies side by side so the loop is seamless; the second copy is hidden from screen readers */
+tkTrack.innerHTML = tkItems + `<span style="display:contents" aria-hidden="true">${tkItems}</span>`;
+tkTrack.style.setProperty("--tk-dur", `${MARKET.length * 3.2}s`);
+
+/* the phone */
+const phone = document.getElementById("phone");
+phone.innerHTML = `
+  <div class="island"></div>
+  <div class="status"><span>9:41</span>${STATUS_ICONS}</div>
+  <div class="compact">
+    <div class="p-head"><div><small>${PERIOD}</small><h2 class="p-title">Știri</h2></div>
+      <div class="p-side"><span class="pill"><span class="dot"></span>${ITEMS.length} noi</span><button type="button" class="sort" id="sort" data-order="new" aria-label="Schimbă ordinea știrilor"></button></div></div>
+    <div class="feed" id="feed" tabindex="0" aria-label="Lista de știri"></div>
+    <div class="dock-wrap"><button type="button" class="dock" id="readall"><i>${ARROW_RIGHT}</i>Citește tot</button></div>
+  </div>
+  <div class="detail" id="detail" role="region" aria-label="Toate știrile">
+    <div class="d-bar"><button class="back" type="button" aria-label="Înapoi la telefon">${ARROW_LEFT}</button><span class="crumb">Radar Piețe · ${PERIOD}</span></div>
+    <div class="d-wrap">
+      <div class="single" id="d-single" hidden></div>
+      <div id="d-list" style="display:grid;gap:inherit">
         <div class="d-hero">
-          <span class="eyebrow"><span class="dot"></span>${s.role}</span>
-          <h2>${s.name.join(" ")}</h2>
-          <div class="meta"><a href="${X(s.handle)}" target="_blank" rel="noopener">@${s.handle} pe X ↗</a><span>${s.note}</span></div>
+          <span class="eyebrow"><span class="dot"></span>Rezumat din postările de pe X</span>
+          <h2 id="d-title">Toate știrile</h2>
+          <div class="meta" id="d-meta"></div>
         </div>
-        <div class="d-tiles">${[...s.tiles, s.extraTile].map(tile).join("")}</div>
-        <div class="split">
-          <div class="card"><h3>Activitate <small>postări pe zi</small></h3><div class="bars">${bars}</div></div>
-          <div class="card"><h3>Pe scurt</h3><ul class="brief">${s.brief.map(b => `<li>${b}</li>`).join("")}</ul></div>
-        </div>
-        ${s.extra || ""}
-        <div>${active ? news : `<div class="card"><p class="note">@${s.handle} nu a postat nimic pe X în ${PERIOD}.</p></div>`}</div>
-        <p class="foot">Rezumat din postările de pe X. Cifrele și opiniile aparțin autorilor. Nimic de aici nu este o recomandare de investiții.</p>
+        <div class="chips" id="chips" role="group" aria-label="Filtrează după sursă">${
+          `<button type="button" class="chip all" data-src="">Toate <em>${ITEMS.length}</em></button>` +
+          SHOWN.map(s => `<button type="button" class="chip" data-src="${s.id}">${av(s)}${s.full} <em>${count(s)}</em></button>`).join("")
+        }</div>
+        <div id="src-card"></div>
+        <div id="d-news"></div>
       </div>
-    </div>`;
+      <p class="foot">Rezumat din postările de pe X. Cifrele și opiniile aparțin autorilor. Nimic de aici nu este o recomandare de investiții.</p>
+    </div>
+  </div>`;
+
+const detail = document.getElementById("detail");
+const dTitle = document.getElementById("d-title"), dMeta = document.getElementById("d-meta");
+const srcCard = document.getElementById("src-card"), dNews = document.getElementById("d-news");
+const chips = [...document.querySelectorAll("#chips .chip")];
+
+const dSingle = document.getElementById("d-single"), dList = document.getElementById("d-list");
+
+/* phone list: all sources mixed, in time order; newest first by default, the button flips it */
+let order = "new";
+const ordered = () => order === "new" ? ITEMS : [...ITEMS].reverse();
+const sortBtn = document.getElementById("sort");
+const SORT_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg>';
+function renderFeed() {
+  const feed = document.getElementById("feed");
+  feed.innerHTML = ITEMS.length ? byDay(ordered()).map(([day, its]) => `<p class="f-day">${day}</p>` + its.map(it =>
+    `<button type="button" class="notif" data-id="${it.id}">${av(it.s)}<span class="top"><span>${it.s.full}</span><time>${it.time}</time></span><p>${it.title}</p></button>`
+  ).join("")).join("") : `<p class="note" style="padding:12px">Nicio știre în ${PERIOD}.</p>`;
+  feed.scrollTop = 0;
+  sortBtn.dataset.order = order;
+  sortBtn.innerHTML = `${SORT_ICON}${order === "new" ? "Cele mai noi" : "Cele mai vechi"}`;
+}
+sortBtn.addEventListener("click", () => { order = order === "new" ? "old" : "new"; renderFeed(); });
+renderFeed();
+
+/* one news item on its own (opened from the phone list) */
+function renderSingle(it) {
+  dSingle.innerHTML = `
+    <div class="s-src">${av(it.s)}<div><b>${it.s.full}</b><span>${it.day} · ${it.time}</span></div></div>
+    <span class="tag${HOT.has(it.tag) ? " hot" : ""}">${it.tag}</span>
+    <h2>${it.title}</h2>
+    <div class="card"><p>${it.desc}</p></div>`;
 }
 
-const rail = document.getElementById("rail");
-const intro = document.getElementById("intro");
+/* the reading view shows one news item, all the news, or only one source's (with its short summary) */
+function renderDetail({ src = null, id = null } = {}) {
+  const one = id && ITEMS.find(it => it.id === id);
+  dSingle.hidden = !one; dList.hidden = !!one;
+  dList.style.display = one ? "none" : "grid";
+  if (one) { renderSingle(one); return; }
+  const s = SHOWN.find(x => x.id === src) || null;
+  const list = s ? ordered().filter(it => it.s === s) : ordered();
+  dTitle.textContent = s ? s.full : "Toate știrile";
+  dMeta.innerHTML = s
+    ? `<a href="${X(s.handle)}" target="_blank" rel="noopener">@${s.handle} pe X ↗</a><span>${s.role}</span>`
+    : `<span>${plural(ITEMS.length, "știre", "știri")} de la ${plural(SHOWN.length, "sursă", "surse")} · ${PERIOD}</span>`;
+  chips.forEach(c => c.setAttribute("aria-pressed", String(c.dataset.src === (s ? s.id : ""))));
+  srcCard.innerHTML = s
+    ? `<div class="card"><h3>Pe scurt <small>${plural(list.length, "știre", "știri")}</small></h3><ul class="brief">${s.brief.map(b => `<li>${b}</li>`).join("")}</ul><p class="note">${s.note}</p></div>`
+    : "";
+  dNews.innerHTML = byDay(list).map(([day, its]) => `<p class="day">${day}</p><ul class="news">${its.map(it =>
+    `<li id="n-${it.id}"><div class="n-src">${av(it.s)}<span>${it.s.full}</span><time>${it.time}</time></div><span class="tag${HOT.has(it.tag) ? " hot" : ""}">${it.tag}</span><h4>${it.title}</h4><p>${it.desc}</p></li>`
+  ).join("")}</ul>`).join("");
+}
+chips.forEach(c => c.addEventListener("click", () => {
+  renderDetail({ src: c.dataset.src || null });
+  detail.scrollTop = 0;
+  history.replaceState(null, "", "#" + (c.dataset.src || "stiri"));
+}));
+
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const T = ms => reduce ? 0 : ms;
-/* sources with no posts in the period get no phone at all */
-const SHOWN = SOURCES.filter(s => count(s) > 0);
-const phones = SHOWN.map((s, i) => {
-  const el = document.createElement("article");
-  el.className = "phone";
-  el.tabIndex = 0;
-  el.setAttribute("role", "button");
-  el.dataset.label = `Deschide știrile ${s.name.join(" ")}`;
-  el.setAttribute("aria-label", el.dataset.label);
-  el.style.setProperty("--d", `${i * 90}ms`);
-  el.innerHTML = phoneHTML(s);
-  rail.appendChild(el);
-  return el;
-});
-if (!SHOWN.length) rail.innerHTML = `<p class="note" style="margin:auto">Niciuna dintre surse nu a postat în ${PERIOD}.</p>`;
-document.getElementById("intro-hint").textContent = `${SHOWN.length} ${SHOWN.length === 1 ? "sursă" : "surse"} cu știri. Alege una ca să le citești.`;
-
-/* sideways navigation, shown only when the phones don't fit */
-const nav = document.getElementById("rail-nav"), prev = document.getElementById("prev"), next = document.getElementById("next"), dots = document.getElementById("dots");
-dots.innerHTML = phones.map(() => "<i></i>").join("");
-const step = () => phones[0].getBoundingClientRect().width + parseFloat(getComputedStyle(rail).columnGap || 24);
-function syncNav() {
-  const overflow = rail.scrollWidth > rail.clientWidth + 2;
-  nav.hidden = !overflow; dots.hidden = !overflow;
-  prev.disabled = rail.scrollLeft <= 2;
-  next.disabled = rail.scrollLeft >= rail.scrollWidth - rail.clientWidth - 2;
-  const mid = rail.getBoundingClientRect().left + rail.clientWidth / 2;
-  let best = 0, bestD = Infinity;
-  phones.forEach((p, i) => { const r = p.getBoundingClientRect(); const d = Math.abs(r.left + r.width / 2 - mid); if (d < bestD) { bestD = d; best = i; } });
-  centre = best;
-  [...dots.children].forEach((d, i) => d.classList.toggle("on", i === best));
-}
-let centre = 0;
-function goTo(i) {
-  i = Math.max(0, Math.min(phones.length - 1, i));
-  const p = phones[i];
-  const left = Math.max(0, Math.min(rail.scrollWidth - rail.clientWidth, p.offsetLeft - (rail.clientWidth - p.offsetWidth) / 2));
-  rail.scrollTo({ left, behavior: reduce ? "auto" : "smooth" });
-}
-const perView = () => Math.max(1, Math.floor(rail.clientWidth / step()) - 1);
-prev.addEventListener("click", () => goTo(centre - perView()));
-next.addEventListener("click", () => goTo(centre + perView()));
-rail.addEventListener("scroll", syncNav, { passive: true });
-addEventListener("resize", syncNav);
-rail.addEventListener("wheel", e => {
-  if (current || rail.scrollWidth <= rail.clientWidth || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
-  rail.scrollLeft += e.deltaY; e.preventDefault();
-}, { passive: false });
-syncNav();
-
-let current = null, busy = false;
-
+let current = false, busy = false;
 function setRect(el, r) { Object.assign(el.style, { top: r.top + "px", left: r.left + "px", width: r.width + "px", height: r.height + "px" }); }
 
-function open(ph) {
+/* the phone grows from its place to full screen (FLIP); a ghost keeps its place in the layout */
+function open({ src = null, id = null } = {}) {
   if (current || busy) return;
-  busy = true; current = ph;
-  const r = ph.getBoundingClientRect();
+  busy = true; current = true;
+  renderDetail({ src, id });
+  const r = phone.getBoundingClientRect();
   const ghost = document.createElement("div");
   ghost.className = "phone-ghost";
   ghost.style.width = r.width + "px"; ghost.style.height = r.height + "px";
-  ph.after(ghost);
-  setRect(ph, r);
-  ph.classList.add("is-fixed");
-  ph.removeAttribute("role"); ph.removeAttribute("aria-label"); ph.tabIndex = -1;
-  ph.getBoundingClientRect();
-  let k = 0;
-  phones.forEach(p => { if (p !== ph) { p.style.setProperty("--d", `${k++ * 70}ms`); p.classList.add("away"); } });
+  phone.after(ghost);
+  setRect(phone, r);
+  phone.classList.add("is-fixed");
+  phone.getBoundingClientRect();
   intro.classList.add("is-hidden");
-  dots.style.opacity = "0";
+  fngEl.classList.add("is-hidden");
   document.body.classList.add("locked");
   requestAnimationFrame(() => {
-    ph.classList.add("is-full");
-    setRect(ph, { top: 0, left: 0, width: innerWidth, height: innerHeight });
-    ph.style.width = "100%"; ph.style.height = "100%";
+    phone.classList.add("is-full");
+    setRect(phone, { top: 0, left: 0, width: innerWidth, height: innerHeight });
+    phone.style.width = "100%"; phone.style.height = "100%";
   });
   setTimeout(() => {
-    ph.classList.add("is-open");
-    ph.querySelector(".detail").scrollTop = 0;
-    ph.querySelector(".back").focus({ preventScroll: true });
+    detail.scrollTop = 0;
+    phone.classList.add("is-open");
+    phone.querySelector(".back").focus({ preventScroll: true });
     busy = false;
   }, T(320));
 }
@@ -616,79 +716,78 @@ function open(ph) {
 function close() {
   if (!current || busy) return;
   busy = true;
-  const ph = current, ghost = ph.nextElementSibling;
-  ph.classList.remove("is-open");
+  const ghost = phone.nextElementSibling;
+  phone.classList.remove("is-open");
   setTimeout(() => {
-    setRect(ph, ghost.getBoundingClientRect());
-    ph.classList.remove("is-full");
-    phones.forEach(p => p.classList.remove("away"));
+    setRect(phone, ghost.getBoundingClientRect());
+    phone.classList.remove("is-full");
     intro.classList.remove("is-hidden");
-    dots.style.opacity = "";
+    fngEl.classList.remove("is-hidden");
     setTimeout(() => {
-      ph.classList.remove("is-fixed");
-      ph.removeAttribute("style");
-      ph.style.setProperty("--d", "0ms");
+      phone.classList.remove("is-fixed");
+      phone.removeAttribute("style");
       ghost.remove();
-      ph.setAttribute("role", "button");
-      ph.setAttribute("aria-label", ph.dataset.label);
-      ph.tabIndex = 0;
       document.body.classList.remove("locked");
-      ph.focus({ preventScroll: true });
-      current = null; busy = false;
+      current = false; busy = false;
     }, T(580));
   }, T(180));
 }
 
-/* each open source gets its own #id, so the phone's Back button (and browser back) returns to the home screen */
+/* the reading view gets #stiri, #<source id> or #stire-<status id>, so the phone's Back button returns to the list */
 let pushed = false;
-function openSource(ph) {
+function openView(opts = {}) {
   if (current || busy) return;
-  const id = SHOWN[phones.indexOf(ph)].id;
-  if (location.hash.slice(1) !== id) { pushed = true; location.hash = id; }
-  open(ph);
+  const hash = opts.id ? "stire-" + opts.id : opts.src || "stiri";
+  if (location.hash.slice(1) !== hash) { pushed = true; location.hash = hash; }
+  open(opts);
 }
-function closeSource() {
+function closeView() {
   if (!current || busy) return;
   if (pushed && location.hash) {
     history.back();
-    setTimeout(() => { if (current && !busy) { location.hash = ""; close(); } }, 400);
+    setTimeout(() => { if (current && !busy) { history.replaceState(null, "", location.pathname + location.search); close(); } }, 400);
   } else {
-    if (location.hash) location.hash = "";
+    if (location.hash) history.replaceState(null, "", location.pathname + location.search);
     close();
   }
   pushed = false;
 }
+const fromHash = h => {
+  if (h === "stiri") return {};
+  if (SHOWN.some(s => s.id === h)) return { src: h };
+  const m = /^stire-(\d+)$/.exec(h);
+  return m && ITEMS.some(it => it.id === m[1]) ? { id: m[1] } : null;
+};
 addEventListener("hashchange", () => {
-  const id = location.hash.slice(1);
-  const ph = phones[SHOWN.findIndex(s => s.id === id)];
-  if (!id && current) close();
-  else if (ph && !current) open(ph);
+  const h = location.hash.slice(1);
+  if (!h && current) close();
+  else if (h && !current && fromHash(h)) open(fromHash(h));
 });
 
-phones.forEach(ph => {
-  ph.addEventListener("click", e => {
-    if (e.target.closest(".back")) { closeSource(); return; }
-    if (!current) openSource(ph);
-  });
-  ph.addEventListener("keydown", e => {
-    if (!current && (e.key === "Enter" || e.key === " ") && e.target === ph) { e.preventDefault(); openSource(ph); }
-  });
-  /* swipe right from the left edge closes the reading view, like on a phone app */
-  let sx = null, sy = 0;
-  ph.addEventListener("touchstart", e => { if (current === ph && e.touches[0].clientX < 32) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; } else sx = null; }, { passive: true });
-  ph.addEventListener("touchend", e => {
-    if (sx === null) return;
-    const t = e.changedTouches[0];
-    if (t.clientX - sx > 80 && Math.abs(t.clientY - sy) < 60) closeSource();
-    sx = null;
-  }, { passive: true });
+document.getElementById("feed").addEventListener("click", e => {
+  const n = e.target.closest(".notif");
+  if (n) openView({ id: n.dataset.id });
 });
-addEventListener("keydown", e => { if (e.key === "Escape") closeSource(); });
+document.getElementById("readall").addEventListener("click", () => openView());
+document.getElementById("src-list").addEventListener("click", e => {
+  const c = e.target.closest(".src-chip");
+  if (c) openView({ src: c.dataset.src });
+});
+phone.querySelector(".back").addEventListener("click", closeView);
+addEventListener("keydown", e => { if (e.key === "Escape") closeView(); });
+/* swipe right from the left edge closes the reading view, like on a phone app */
+let sx = null, sy = 0;
+phone.addEventListener("touchstart", e => { if (current && e.touches[0].clientX < 32) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; } else sx = null; }, { passive: true });
+phone.addEventListener("touchend", e => {
+  if (sx === null) return;
+  const t = e.changedTouches[0];
+  if (t.clientX - sx > 80 && Math.abs(t.clientY - sy) < 60) closeView();
+  sx = null;
+}, { passive: true });
 
-/* a link that ends in #<source id> opens that source directly */
-const startId = location.hash.slice(1);
-const startPhone = phones[SHOWN.findIndex(s => s.id === startId)];
-if (startPhone) requestAnimationFrame(() => open(startPhone));
+/* a link ending in #stiri or #<source id> opens the reading view directly */
+const start = fromHash(location.hash.slice(1));
+if (start) requestAnimationFrame(() => open(start));
 </script>
 
 </html>
