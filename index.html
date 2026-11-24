@@ -1,0 +1,694 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Rezumat în română al știrilor de piață postate pe X.">
+<title>Radar Piețe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: one phone screen per source over a dim laptop scene; a tapped phone grows to full screen, the rest slide down */
+:root {
+  --bg: #0b0d10;
+  --phone: #2a2d33;
+  --card: #34373e;
+  --card-2: #3d4048;
+  --fg: #f3f4f6;
+  --muted: #a0a4ad;
+  --faint: #6f747e;
+  --line: rgba(255, 255, 255, .07);
+  --accent: #a6f27e;
+  --accent-ink: #16240e;
+  --f-display: "Inter Tight", "Segoe UI", system-ui, sans-serif;
+  --f-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ease: cubic-bezier(.22, .8, .24, 1);
+  --dur: 560ms;
+  color-scheme: dark;
+}
+@media (prefers-reduced-motion: reduce) { :root { --dur: 1ms; } }
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  background: var(--bg); color: var(--fg);
+  font-family: var(--f-body); font-size: 15px; line-height: 1.5;
+  overflow-x: hidden;
+}
+body.locked { overflow: hidden; }
+button { font: inherit; color: inherit; }
+a { color: var(--accent); text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* background scene */
+.scene { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.scene svg { width: 100%; height: 100%; display: block; filter: blur(2px) brightness(1.15) saturate(1.1); transform: scale(1.04); }
+.scene::after { content: ""; position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 50% 45%, rgba(11,13,16,.05), rgba(11,13,16,.75) 80%), linear-gradient(to bottom, rgba(11,13,16,.45), rgba(11,13,16,0) 35%, rgba(11,13,16,.7)); }
+
+/* home */
+.home {
+  position: relative; z-index: 1; min-height: 100%;
+  display: grid; align-content: center; gap: clamp(18px, 3vh, 32px);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 28px 36px;
+}
+.intro { width: min(1080px, 100%); margin: 0 auto; display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 8px 24px;
+  transition: opacity 320ms ease, transform var(--dur) var(--ease); }
+.intro.is-hidden { opacity: 0; transform: translateY(-16px); pointer-events: none; }
+.eyebrow { font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); display: flex; align-items: center; gap: 8px; }
+.dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); flex: none; }
+.intro h1 { font-family: var(--f-display); font-weight: 300; font-size: clamp(2.2rem, 5vw, 3.4rem); line-height: 1; margin: 6px 0 0; letter-spacing: -.03em; }
+.intro p { margin: 0; color: var(--muted); font-size: .9rem; }
+
+/* the rail centres the phones while they fit and scrolls sideways once they don't */
+.rail { position: relative; display: flex; justify-content: flex-start; gap: clamp(16px, 2.4vw, 32px); padding-block: 14px 34px;
+  overflow-x: auto; overflow-y: hidden; scrollbar-width: none;
+  margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px))); padding-inline: max(16px, env(safe-area-inset-left, 0px)); }
+.rail::-webkit-scrollbar { display: none; }
+.rail > :first-child { margin-left: auto; }
+.rail > :last-child { margin-right: auto; }
+.rail > .phone.is-fixed:first-child + .phone-ghost { margin-left: auto; }
+@media (max-width: 760px) { .rail { scroll-snap-type: x mandatory; } }
+.hint-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.rail-nav { display: flex; gap: 8px; }
+.rail-nav button { width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(255,255,255,.1); background: rgba(42,45,51,.85); display: grid; place-items: center; cursor: pointer; transition: background 200ms ease, opacity 200ms ease; }
+.rail-nav button:hover:not(:disabled) { background: var(--card-2); }
+.rail-nav button:disabled { opacity: .35; cursor: default; }
+.rail-nav svg { width: 18px; height: 18px; stroke: var(--fg); }
+.dots { display: flex; justify-content: center; gap: 6px; margin-top: -14px; }
+.dots { transition: opacity 300ms ease; }
+.dots i { width: 6px; height: 6px; border-radius: 3px; background: rgba(255,255,255,.18); transition: width 250ms ease, background 250ms ease; }
+.dots i.on { width: 18px; background: var(--accent); }
+
+/* phone */
+.phone {
+  --pw: clamp(250px, calc((100vh - 250px) / 2.06), 310px);
+  position: relative; flex: 0 0 auto; width: var(--pw); height: calc(var(--pw) * 2.06);
+  border-radius: 46px; background: var(--phone); overflow: hidden; cursor: pointer;
+  border: 1px solid rgba(255,255,255,.08);
+  box-shadow: 0 30px 60px -20px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.06);
+  transition: transform var(--dur) var(--ease), opacity 420ms ease, box-shadow 300ms ease;
+  transition-delay: var(--d, 0ms);
+  animation: rise 700ms var(--ease) both; animation-delay: var(--d, 0ms);
+  scroll-snap-align: center; text-align: left;
+}
+@keyframes rise { from { transform: translateY(28px); } }
+@media (hover: hover) { .phone:not(.is-fixed):hover { transform: translateY(-8px); box-shadow: 0 40px 70px -24px rgba(0,0,0,.8), 0 0 0 1px rgba(166,242,126,.25); } }
+.phone.away { transform: translateY(115vh); opacity: 0; pointer-events: none; }
+.phone.is-fixed { position: fixed; z-index: 40; margin: 0; animation: none; cursor: default; transform: none;
+  transition: top var(--dur) var(--ease), left var(--dur) var(--ease), width var(--dur) var(--ease), height var(--dur) var(--ease), border-radius var(--dur) var(--ease); }
+.phone.is-full { border-radius: 0; border-color: transparent; }
+.phone-ghost { flex: 0 0 auto; }
+
+.island { position: absolute; top: 11px; left: 50%; width: 92px; height: 27px; margin-left: -46px; border-radius: 20px; background: #050506; z-index: 2; transition: opacity 200ms ease; }
+.status { display: flex; justify-content: space-between; align-items: center; padding: 15px 26px 0 30px; font-size: 13px; font-weight: 600; transition: opacity 200ms ease; }
+.status svg { display: block; }
+
+.compact { display: flex; flex-direction: column; gap: 14px; height: calc(100% - 34px); padding: 26px 16px 16px; transition: opacity 220ms ease; }
+.p-head { display: flex; justify-content: space-between; align-items: start; gap: 8px; padding-inline: 4px; }
+.p-title { font-family: var(--f-display); font-weight: 300; font-size: calc(var(--pw) * .108); line-height: 1.02; letter-spacing: -.025em; margin: 0; }
+.pill { display: inline-flex; align-items: center; gap: 5px; font-size: 10px; padding: 3px 8px; border-radius: 999px; background: rgba(255,255,255,.06); color: var(--accent); white-space: nowrap; margin-top: 4px; }
+.pill .dot { width: 5px; height: 5px; box-shadow: none; }
+.pill.off { color: var(--muted); }
+.pill.off .dot { background: var(--faint); }
+.n-item.empty { background: transparent; border: 1px dashed rgba(255,255,255,.12); }
+.n-item.empty p { color: var(--muted); }
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.tile { background: var(--card); border-radius: 18px; padding: 12px 12px 10px; display: grid; gap: 6px; }
+.tile b { font-family: var(--f-display); font-weight: 300; font-size: 26px; line-height: 1; letter-spacing: -.02em; }
+.tile b small { font-size: 11px; color: var(--faint); margin-left: 3px; font-weight: 400; }
+.tile span { display: flex; justify-content: space-between; align-items: center; font-size: 10px; color: var(--muted); }
+.tile svg { width: 12px; height: 12px; stroke: var(--muted); }
+.n-label { font-size: 13px; padding-inline: 4px; display: flex; justify-content: space-between; color: var(--fg); }
+.n-label span { color: var(--faint); font-size: 11px; }
+.n-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; flex: 1; min-height: 0; overflow: hidden; align-content: start;
+  -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent); mask-image: linear-gradient(to bottom, #000 72%, transparent); }
+.n-item { background: var(--card); border-radius: 14px; padding: 9px 11px; display: grid; gap: 3px; }
+.n-item p { margin: 0; font-size: 12px; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.n-item span { font-size: 10px; color: var(--faint); }
+.dock { align-self: center; display: flex; align-items: center; gap: 10px; padding: 6px 14px 6px 6px; border-radius: 999px; background: rgba(255,255,255,.07); font-size: 12px; color: var(--muted); }
+.dock i { width: 38px; height: 38px; border-radius: 50%; background: var(--fg); display: grid; place-items: center; }
+.dock svg { width: 16px; height: 16px; stroke: #1b1d21; }
+
+.phone.is-full .compact, .phone.is-full .status, .phone.is-full .island { opacity: 0; pointer-events: none; }
+
+/* full-screen detail */
+.detail { position: absolute; inset: 0; overflow-y: auto; overscroll-behavior: contain; opacity: 0; visibility: hidden; transition: opacity 320ms ease, visibility 0s 320ms; }
+.phone.is-open .detail { opacity: 1; visibility: visible; transition: opacity 360ms ease; }
+.d-bar { position: sticky; top: 0; z-index: 3; display: flex; align-items: center; gap: 14px;
+  padding-top: calc(env(safe-area-inset-top, 0px) + 14px); padding-bottom: 14px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  background: linear-gradient(var(--phone) 65%, rgba(42,45,51,0)); }
+.back { width: 46px; height: 46px; border-radius: 50%; border: 0; background: var(--card); display: grid; place-items: center; cursor: pointer; flex: none; transition: background 200ms ease, transform 200ms ease; }
+.back:hover { background: var(--card-2); transform: translateX(-2px); }
+.back svg { width: 20px; height: 20px; stroke: var(--fg); }
+.d-bar .crumb { font-size: .85rem; color: var(--muted); }
+.d-wrap { width: min(860px, 100%); margin: 0 auto; display: grid; gap: 18px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 64px); }
+.d-hero { display: grid; gap: 10px; padding-block: 8px 6px; }
+.d-hero h2 { font-family: var(--f-display); font-weight: 300; font-size: clamp(2.6rem, 8vw, 4.8rem); line-height: .98; letter-spacing: -.035em; margin: 0; text-wrap: balance; }
+.d-hero .meta { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; color: var(--muted); font-size: .9rem; }
+.d-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.d-tiles .tile { padding: 16px 16px 14px; border-radius: 22px; }
+.d-tiles .tile b { font-size: 34px; }
+.d-tiles .tile span { font-size: 12px; }
+.card { background: var(--card); border-radius: 24px; padding: 18px 20px; display: grid; gap: 12px; min-width: 0; }
+.card h3 { margin: 0; font-family: var(--f-display); font-weight: 400; font-size: 1.15rem; letter-spacing: -.01em; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.card h3 small { font-family: var(--f-body); font-size: .78rem; color: var(--faint); font-weight: 400; }
+.split { display: grid; grid-template-columns: 1fr 1.25fr; gap: 18px; }
+@media (max-width: 720px) { .split { grid-template-columns: 1fr; } }
+
+.bars { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 8px; align-items: end; }
+.bar { display: grid; gap: 6px; justify-items: stretch; text-align: center; }
+.bar .track { height: 150px; border-radius: 16px; background: rgba(255,255,255,.04); display: flex; align-items: flex-end; overflow: hidden; }
+.bar .fill { width: 100%; background: var(--fg); border-radius: 14px; position: relative; min-height: 4px; }
+.bar .fill::before { content: ""; position: absolute; left: 0; right: 0; top: -7px; height: 3px; border-radius: 3px; background: inherit; opacity: .9; }
+.bar.top .fill { background: var(--accent); }
+.bar .v { font-family: var(--f-display); font-size: 1.1rem; font-variant-numeric: tabular-nums; }
+.bar .k { font-size: .72rem; color: var(--faint); }
+.bar.zero .track { background: repeating-linear-gradient(135deg, rgba(255,255,255,.03) 0 6px, transparent 6px 12px); }
+
+.brief { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.brief li { display: grid; grid-template-columns: 10px 1fr; gap: 10px; font-size: .93rem; line-height: 1.5; }
+.brief li::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); margin-top: .55em; }
+
+.tablewrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; min-width: 460px; font-size: .88rem; }
+th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: .7rem; letter-spacing: .07em; text-transform: uppercase; color: var(--faint); font-weight: 500; }
+td.num { font-family: var(--f-display); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.note { font-size: .82rem; color: var(--muted); margin: 0; }
+
+.day { font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--faint); margin: 10px 4px -6px; }
+.news { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.news li { background: var(--card); border-radius: 22px; padding: 16px 18px; display: grid; grid-template-columns: 56px 1fr; gap: 14px; }
+.news time { font-family: var(--f-display); font-size: 1rem; color: var(--muted); font-variant-numeric: tabular-nums; padding-top: 2px; }
+.news .body { display: grid; gap: 6px; min-width: 0; }
+.news .tag { justify-self: start; font-size: .68rem; letter-spacing: .06em; text-transform: uppercase; padding: 3px 8px; border-radius: 999px; background: rgba(255,255,255,.06); color: var(--muted); }
+.news .tag.hot { background: rgba(166,242,126,.12); color: var(--accent); }
+.news h4 { margin: 0; font-family: var(--f-display); font-weight: 500; font-size: 1.08rem; line-height: 1.3; letter-spacing: -.005em; text-wrap: balance; }
+.news p { margin: 0; color: var(--muted); font-size: .9rem; line-height: 1.55; }
+.news a { font-size: .82rem; justify-self: start; }
+
+/* phones: the home screen fits exactly one screen, the phone mockups take the full remaining height */
+@media (max-width: 760px) {
+  .home { height: 100vh; height: 100dvh; min-height: 540px; grid-template-rows: auto minmax(0, 1fr) auto; align-content: stretch; gap: 8px;
+    padding-block: calc(env(safe-area-inset-top, 0px) + 16px) calc(env(safe-area-inset-bottom, 0px) + 10px); }
+  .intro { gap: 2px; align-items: start; }
+  .intro h1 { font-size: 2.1rem; margin-top: 4px; }
+  .intro .eyebrow { font-size: .66rem; }
+  .intro p { font-size: .8rem; }
+  .rail-nav { display: none !important; }
+  .rail { scroll-snap-type: x mandatory; padding-block: 6px 8px; align-items: stretch; min-height: 0; }
+  .phone { --pw: min(84vw, 340px); width: var(--pw); height: auto; max-height: 760px; border-radius: 40px; scroll-snap-stop: always; }
+  .phone .p-title { font-size: 2rem; }
+  .dots { margin-top: 0; }
+}
+@media (max-width: 760px) and (max-height: 600px) {
+  .phone .tiles { display: none; }
+}
+
+/* phones: full-screen reading view */
+@media (max-width: 560px) {
+  .d-wrap { gap: 14px; }
+  .d-hero h2 { font-size: clamp(2.3rem, 11vw, 3rem); }
+  .d-hero .meta { font-size: .82rem; gap: 4px 12px; }
+  .d-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .d-tiles .tile { padding: 12px 11px 10px; border-radius: 18px; }
+  .d-tiles .tile b { font-size: 26px; }
+  .d-tiles .tile span { font-size: 10.5px; gap: 4px; }
+  .card { padding: 16px; border-radius: 20px; gap: 10px; }
+  .bar .track { height: 104px; }
+  .brief li { font-size: .9rem; }
+  .news li { grid-template-columns: 1fr; gap: 6px; position: relative; padding: 14px 16px; border-radius: 20px; }
+  .news time { position: absolute; top: 14px; right: 16px; font-size: .85rem; padding: 0; }
+  .news h4 { font-size: 1rem; }
+  .news p { font-size: .88rem; }
+}
+.foot { font-size: .78rem; color: var(--faint); margin: 8px 4px 0; }
+</style>
+
+<div class="scene" aria-hidden="true">
+  <svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <radialGradient id="room" cx="50%" cy="38%" r="75%"><stop offset="0" stop-color="#22262c"/><stop offset=".6" stop-color="#121418"/><stop offset="1" stop-color="#07080a"/></radialGradient>
+      <linearGradient id="desk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b1d21"/><stop offset="1" stop-color="#0c0d0f"/></linearGradient>
+      <linearGradient id="display" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#142019"/><stop offset=".55" stop-color="#0f1513"/><stop offset="1" stop-color="#0b0e10"/></linearGradient>
+      <linearGradient id="base" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3e45"/><stop offset="1" stop-color="#1d2024"/></linearGradient>
+      <radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#a6f27e" stop-opacity=".22"/><stop offset="1" stop-color="#a6f27e" stop-opacity="0"/></radialGradient>
+    </defs>
+    <rect width="1600" height="1000" fill="url(#room)"/>
+    <rect x="1180" y="120" width="260" height="360" rx="6" fill="#16191d" opacity=".7"/>
+    <rect x="1200" y="140" width="220" height="320" rx="4" fill="#1d2126" opacity=".6"/>
+    <polygon points="0,700 1600,660 1600,1000 0,1000" fill="url(#desk)"/>
+    <ellipse cx="800" cy="560" rx="560" ry="300" fill="url(#glow)"/>
+    <rect x="430" y="212" width="740" height="490" rx="22" fill="#111316" stroke="#2c3036" stroke-width="3"/>
+    <rect x="452" y="234" width="696" height="446" rx="6" fill="url(#display)"/>
+    <rect x="476" y="258" width="200" height="12" rx="6" fill="#2a3a30"/>
+    <rect x="476" y="282" width="120" height="8" rx="4" fill="#223027"/>
+    <rect x="476" y="316" width="300" height="160" rx="14" fill="#16221b"/>
+    <rect x="792" y="316" width="330" height="160" rx="14" fill="#16221b"/>
+    <polyline points="496,440 530,420 560,430 590,392 620,404 650,370 680,382 710,350 750,362" fill="none" stroke="#a6f27e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity=".8"/>
+    <g fill="#e9ecef" opacity=".55"><rect x="816" y="400" width="22" height="56" rx="4"/><rect x="852" y="372" width="22" height="84" rx="4"/><rect x="888" y="414" width="22" height="42" rx="4"/><rect x="924" y="388" width="22" height="68" rx="4"/></g>
+    <g fill="#a6f27e" opacity=".7"><rect x="960" y="352" width="22" height="104" rx="4"/></g>
+    <g fill="#e9ecef" opacity=".45"><rect x="996" y="396" width="22" height="60" rx="4"/><rect x="1032" y="408" width="22" height="48" rx="4"/><rect x="1068" y="380" width="22" height="76" rx="4"/></g>
+    <rect x="476" y="496" width="646" height="38" rx="10" fill="#141c18"/>
+    <rect x="476" y="544" width="646" height="38" rx="10" fill="#141c18"/>
+    <rect x="476" y="592" width="646" height="38" rx="10" fill="#141c18"/>
+    <rect x="496" y="510" width="260" height="10" rx="5" fill="#2c3b32"/>
+    <rect x="496" y="558" width="320" height="10" rx="5" fill="#2c3b32"/>
+    <rect x="496" y="606" width="220" height="10" rx="5" fill="#2c3b32"/>
+    <polygon points="360,702 1240,702 1330,770 270,770" fill="url(#base)"/>
+    <rect x="270" y="770" width="1060" height="14" rx="7" fill="#15171a"/>
+    <rect x="720" y="702" width="160" height="10" rx="5" fill="#2a2d33"/>
+    <ellipse cx="800" cy="800" rx="600" ry="26" fill="#000" opacity=".5"/>
+    <g opacity=".75">
+      <rect x="160" y="640" width="90" height="110" rx="14" fill="#1f2226"/>
+      <rect x="250" y="668" width="26" height="52" rx="13" fill="none" stroke="#1f2226" stroke-width="10"/>
+    </g>
+  </svg>
+</div>
+
+<main class="home">
+  <header class="intro" id="intro">
+    <div>
+      <span class="eyebrow"><span class="dot"></span>Rezumat · 23 – 24 noiembrie 2026</span>
+      <h1>Radar Piețe</h1>
+    </div>
+    <div class="hint-row">
+      <p id="intro-hint">Alege o sursă ca să citești știrile.</p>
+      <div class="rail-nav" id="rail-nav" hidden>
+        <button type="button" id="prev" aria-label="Sursele anterioare"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <button type="button" id="next" aria-label="Sursele următoare"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <div class="rail" id="rail"></div>
+  <div class="dots" id="dots" aria-hidden="true"></div>
+</main>
+
+<script>
+const X = id => `https://x.com/${id}`;
+const SOURCES = [
+  {
+    id: "cryptoaici", handle: "CryptoAici", name: ["Crypto", "Aici"],
+    role: "Știri din economie, crypto, bursă și geopolitică",
+    tiles: [["4", "", "Postări", "doc"], ["3", "", "Teme", "grid"]],
+    extraTile: ["1", "/2", "Zile active", "cal"],
+    activity: [4, 0],
+    brief: [
+      "Ziua de luni a fost dominată de NVIDIA: Jensen Huang ar fi revenit la conducere, iar acțiunea urca cu circa 25% în premarket.",
+      "Seara, angajații l-ar fi primit cu aplauze. Tot atunci, SUA au pus compania Megaspeed pe lista neagră pentru redirecționarea cipurilor NVIDIA către China.",
+      "CryptoAici marchează aproape toate informațiile ca neconfirmate independent, inclusiv o replică atribuită lui Trump."
+    ],
+    note: "Nu a postat pe 24 noiembrie, până la ora verificării.",
+    days: [
+      ["Luni, 23 noiembrie", [
+        ["23:30", "Companii", "NVIDIA: Jensen Huang, primit cu aplauze la revenire", "Potrivit unei alerte, angajații l-ar fi întâmpinat cu aplauze în picioare, iar Huang le-ar fi spus că va fi „un CEO mai bun a doua oară”. Relatarea și citatul nu au fost confirmate independent.", "2124978997754814669"],
+        ["23:27", "Geopolitică", "SUA pun Megaspeed pe lista neagră din cauza cipurilor NVIDIA", "Compania e suspectată că ar fi redirecționat cipuri AI avansate NVIDIA către China, ocolind restricțiile la export. Suspiciunile nu dovedesc o încălcare a legii de către NVIDIA. Se așteaptă documentele oficiale ale Departamentului Comerțului.", "2124978124115058953"],
+        ["18:21", "Politică", "Trump, replică controversată după revenirea lui Huang", "O alertă îi atribuie lui Trump replica „Sexul vinde, băieți!”. Nu există confirmare independentă a citatului. CryptoAici: perspectivele NVIDIA depind de rezultate și de cererea pentru AI, nu de declarații politice.", "2124901223245504696"],
+        ["16:00", "Companii", "NVIDIA: Jensen Huang ar fi revenit la conducere", "Huang ar fi fost reinstalat CEO și președinte, iar acțiunile urcau cu circa 25% în premarket. Concluzia CryptoAici: NVIDIA are potențial pe termen lung cât timp fundamentele rămân solide. Confirmarea oficială era încă așteptată.", "2124865652322193804"]
+      ]]
+    ]
+  },
+  {
+    id: "realdanielnita", handle: "realdanielnita", name: ["Daniel", "Nita"],
+    role: "Analist: crypto și bursa americană",
+    tiles: [["5", "", "Postări", "doc"], ["134", "K", "Afișări max.", "live"]],
+    extraTile: ["1", "/2", "Zile active", "cal"],
+    activity: [5, 0],
+    brief: [
+      "Crede că povestea revenirii lui Jensen Huang e „extrem de putredă”: boardul a refuzat întâi, apoi l-a repus în funcție în unanimitate, după intervenția lui Trump.",
+      "Amintește că, până la revenire, bursa scăzuse 12% de la maxim, iar NVIDIA 50%.",
+      "Spusese în Pulsul Pieței că bursa va deschide pe verde și așa a fost. Se întreabă, ironic, dacă au existat manipulări.",
+      "Pe crypto, glumește că pozițiile i-au revenit după scăderea de săptămâna trecută."
+    ],
+    note: "Nu a postat pe 24 noiembrie, până la ora verificării. O postare din 23 noiembrie e doar pentru abonați.",
+    days: [
+      ["Luni, 23 noiembrie", [
+        ["23:25", "Video", "Video nou: Jensen Huang revine la NVIDIA, bursa explodează", "Anunță un video nou despre revenirea lui Jensen Huang și reacția bursei.", "2124977748724850824"],
+        ["16:34", "Crypto", "„Am bani de chiloți din nou”", "Revine, în glumă, la postarea din 20 noiembrie, când spunea că ETH scade cu 100 $ pe oră. După revenirea piețelor, pozițiile lui și-au revenit: „Să vedem până când.”", "2124874189731484087"],
+        ["16:24", "Opinie", "Toate piețele cresc în tandem, inclusiv aurul", "Se amuză că, după revenirea lui Huang, urcă toate piețele, chiar și aurul.", "2124871664093495770"],
+        ["16:20", "Opinie", "„Ceva extrem de putred” la NVIDIA", "Boardul voia să-l dea afară, Huang a demisionat, iar Trump a tăcut zile la rând. După întâlnirea cu Xi, Trump a spus că Huang „și-a învățat lecția”. Câteva zile mai târziu, boardul l-a repus în funcție în unanimitate. A fost postarea lui cu cele mai multe afișări (134.000).", "2124870711768481934"],
+        ["16:03", "Piață", "Bursa deschide pe verde, cum anticipase", "Spusese în Pulsul Pieței că bursa va deschide pe verde. Se întreabă, ironic, dacă Trump a shortat înainte de plecarea lui Huang și a luat long acum: „Aflăm în câteva luni.”", "2124866311754826020"]
+      ]]
+    ]
+  },
+  {
+    id: "andreibratucu", handle: "andreibratucu", name: ["Andrei", "Bratucu"],
+    role: "Crypto, TradFi și macro · CryptoVineri",
+    tiles: [["5", "", "Postări", "doc"], ["1", "", "Live", "live"]],
+    extraTile: ["2", "/2", "Zile active", "cal"],
+    activity: [4, 1],
+    brief: [
+      "Descrie scandalul NVIDIA ca pe o telenovelă încheiată. După intervenția lui Trump, Jensen Huang a revenit, iar NVIDIA a urcat cu 31,48% într-o zi (Nasdaq +6,51%, S&P 500 +4,73%).",
+      "Bilanțul corecției până vineri, după el: NVIDIA −2,8 trilioane $ de la maximul din octombrie, S&P 500 −8 trilioane $ în circa șase săptămâni.",
+      "Întrebarea care rămâne: cât de profitabile vor fi sutele de miliarde investite în AI.",
+      "Pe crypto: a cumpărat în panica maximă, închide o parte din poziții și lasă spotul neatins."
+    ],
+    note: "A postat în ambele zile.",
+    days: [
+      ["Marți, 24 noiembrie", [
+        ["10:49", "Opinie", "„Testul iubirii s-a încheiat. NVIDIA rămâne cu Jensen”", "După două săptămâni de scandal, Huang a revenit la conducere în urma intervenției lui Trump: NVIDIA +31,48%, Nasdaq +6,51%, S&P 500 +4,73%, aproape un trilion de dolari recuperat într-o ședință. Andrei observă cât de dependentă a devenit piața de câteva companii și se întreabă cât de profitabile vor fi investițiile în AI.", "2125149807375155258"]
+      ]],
+      ["Luni, 23 noiembrie", [
+        ["16:23", "Crypto", "Cumpărat în panică, închide o parte din poziții", "„Cumpăratul în panică maximă are mereu șanse bune de reușită.” Închide câteva poziții, lasă altele deschise, iar spotul rămâne neatins. Citează postarea din 21 noiembrie în care recunoștea că s-a înșelat în privința minimului din vară.", "2124871553431040385"],
+        ["16:03", "Piață", "NVIDIA +27% în premarket", "Acțiunea urca cu 27% în premarket după anunțul revenirii lui Jensen Huang ca CEO.", "2124866355501679091"],
+        ["15:57", "Companii", "„Return of the King”", "Comentează știrea Bloomberg, preluată de Tree News, că boardul NVIDIA l-a reinstalat pe Huang președinte și CEO, după o scădere de 50% a acțiunii.", "2124864931262878123"],
+        ["14:01", "Piață", "Revenire normală după o săptămână horror", "Vede o revenire normală pe bursă și în crypto după o săptămână grea. Anunță un live la 19:00 despre ce trebuie urmărit în perioada următoare.", "2124835755713335513"]
+      ]]
+    ]
+  },
+  {
+    id: "blmihnea", handle: "blmihnea", name: ["BL", "Mihnea"],
+    role: "Crypto din 2017 · educație",
+    tiles: [["2", "", "Postări", "doc"], ["2", "", "Citări", "grid"]],
+    extraTile: ["1", "/2", "Zile active", "cal"],
+    activity: [2, 0],
+    brief: [
+      "Nu a publicat analize proprii în aceste două zile.",
+      "A redistribuit, cu reacții amuzate, un meme despre revenirea lui Jensen Huang la NVIDIA.",
+      "A citat un comentariu sceptic despre Bitcoin primit de la un urmăritor."
+    ],
+    note: "Doar citări, fără comentariu propriu, în 23–24 noiembrie.",
+    days: [
+      ["Luni, 23 noiembrie", [
+        ["17:29", "Companii", "Meme despre revenirea lui Jensen Huang", "Citează, cu emoji-uri amuzate, o postare care îl arată pe Huang „intrând în birou” după reinstalare.", "2124888071606874507"],
+        ["16:14", "Crypto", "Citează un comentariu sceptic despre Bitcoin", "Redistribuie răspunsul unui urmăritor, care spune că BTC va mai crește doar dacă apare o nouă utilitate practică. Nu adaugă un comentariu propriu.", "2124869138103341430"]
+      ]]
+    ]
+  },
+  {
+    id: "chifoicristian", handle: "ChifoiCristian", name: ["Cristian", "Chifoi"],
+    role: "Rapoarte săptămânale de piață · The Liquidity Map",
+    tiles: [["4", "", "Postări", "doc"], ["10", "k", "S&P 500 în 2028", "grid"]],
+    extraTile: ["1", "/2", "Zile active", "cal"],
+    activity: [4, 0],
+    brief: [
+      "Crede că scăderea puternică arată că piața prețuise deja mai multe creșteri de dobândă, nu doar una, și că asta e un lucru bun.",
+      "Se așteaptă la volatilitate și la încă o scădere de 10–15% a S&P 500 anul viitor, dar vede indicele la 10.000 de puncte în 2028.",
+      "Pe crypto: panica apare exact când reducerile sunt mai mari, iar raportul risc/câștig s-a dublat. Spune că cumpără Ethereum."
+    ],
+    note: "Postează în engleză. Nu a postat pe 24 noiembrie, până la ora verificării.",
+    days: [
+      ["Luni, 23 noiembrie", [
+        ["16:16", "Piață", "Revine la analiza S&P 500 din 2023", "Citează o analiză proprie din mai 2023 despre S&P 500 și Bitcoin, ca dovadă că scenariul de acum putea fi anticipat.", "2124869758961197199"],
+        ["16:11", "Opinie", "Piața prețuise deja mai multe creșteri de dobândă", "Răspunzând la o întrebare despre o creștere de dobândă în decembrie, spune că scăderea arată că piața prețuise deja mai multe. Se așteaptă la încă o scădere de 10–15% a S&P 500 anul viitor, dar vede 10.000 de puncte în 2028.", "2124868354355708226"],
+        ["12:47", "Crypto", "„Suntem acum în fereastra aceea”", "Pe X domină panica exact când apar reduceri mai mari, deși raportul risc/câștig s-a dublat. Compară cu Black Friday: toată lumea caută oferte, dar nu pe piețe.", "2124817064766685196"],
+        ["09:58", "Crypto", "Cumpără tot Ethereum-ul pe care îl poate", "Redistribuie un articol propriu din mai despre cumpărarea de Ethereum, cu mesajul că o face din nou.", "2124774600269582397"]
+      ]]
+    ]
+  },
+  {
+    id: "misterspread", handle: "MisterSpread", name: ["Mister", "Spread"],
+    role: "Trader de peste 16 ani: FX, indici și BTC · ParadigmShift",
+    tiles: [["4", "", "Postări", "doc"], ["185", "–200 $", "Intrare NVDA", "grid"]],
+    extraTile: ["2", "/2", "Zile active", "cal"],
+    activity: [3, 1],
+    brief: [
+      "Rămâne bearish după revenirea de luni: „cu un bounce nu se face primăvară”. Și-a publicat nivelurile la care rămâne bearish și la care se răzgândește.",
+      "Pentru el, NVIDIA rămâne bearish sub 200 $ pe acțiune. Ar vrea o intrare între 185 și 200 $.",
+      "Urmărește indicele dolarului (DXY), care după el face o spargere puternică în sus.",
+      "Ironizează legătura făcută între știrea NVIDIA și un posibil minim la Bitcoin."
+    ],
+    note: "Am lăsat deoparte postările promoționale (concurs, link de abonare).",
+    days: [
+      ["Marți, 24 noiembrie", [
+        ["08:30", "Crypto", "Legătura dintre NVIDIA și minimul Bitcoin, „hilară”", "Ironizează pe cei care au legat știrea NVIDIA de un minim la Bitcoin. Promite că va arăta din nou că știrile contează mai puțin decât prețul.", "2125114739827040692"]
+      ]],
+      ["Luni, 23 noiembrie", [
+        ["20:23", "Piață", "Dolarul (DXY) face o spargere puternică", "În timp ce mulți se bucură de revenirea NVIDIA, el urmărește indicele dolarului, care după el face un „runaway breakout”. Ironizează și ideea că Fed „tipărește bani”.", "2124931869594841526"],
+        ["17:06", "Companii", "NVIDIA rămâne bearish sub 200 $", "După drama Trump–Huang, consideră acțiunea tot bearish sub 200 $ și ar vrea o intrare între 185 și 200 $.", "2124882215276315076"],
+        ["11:39", "Opinie", "„Cu un bounce după selloff nu se face primăvară”", "După vânzări urmează o revenire pe activele riscante, dar și-a stabilit niveluri clare unde rămâne bearish și unde schimbă direcția. Ediția ParadigmShift a fost gratuită săptămâna aceasta.", "2124800000081215960"]
+      ]]
+    ]
+  },
+  {
+    id: "stefanstoean", handle: "stefanstoean", name: ["Stefan", "Stoean"],
+    role: "Co-fondator Pigli",
+    tiles: [["3", "", "Postări", "doc"], ["1", "", "Live", "live"]],
+    extraTile: ["1", "/2", "Zile active", "cal"],
+    activity: [3, 0],
+    brief: [
+      "A ținut un live pe 23 noiembrie: „Bitcoin și al 3-lea bottom într-un an, făcut de NVIDIA”.",
+      "Tema: este acesta ultimul minim al anului sau urmează al patrulea?",
+      "Invitați: @Andrei_ABCrypto și @cryptoaceyt, despre evenimentele care au dus la scăderile din piață."
+    ],
+    note: "Toate postările din 23 noiembrie sunt despre live.",
+    days: [
+      ["Luni, 23 noiembrie", [
+        ["20:31", "Live", "LIVE: Bitcoin și al 3-lea bottom într-un an, făcut de NVIDIA", "Transmisiunea live, publicată și ca video pe X.", "2124933952154567151"],
+        ["20:00", "Crypto", "Este ultimul minim sau urmează al patrulea?", "Anunță live-ul de la 20:30 despre evenimentele care au dus la „dezastrul din piață”, cu invitații @Andrei_ABCrypto și @cryptoaceyt.", "2124925975410733486"],
+        ["19:54", "Video", "Înregistrarea live-ului", "Video de 1 oră și 18 minute cu discuția despre Bitcoin.", "2124924686106599725"]
+      ]]
+    ]
+  },
+  {
+    id: "hobincus", handle: "hobincus", name: ["Alexandru", "Hobincu"],
+    role: "Trader · Market Opportunist",
+    tiles: [["0", "", "Postări", "doc"], ["15,4", "K", "Urmăritori", "grid"]],
+    extraTile: ["0", "/2", "Zile active", "cal"],
+    activity: [0, 0],
+    brief: ["Nu a postat nimic în 23–24 noiembrie."],
+    note: "Nicio postare în 23–24 noiembrie.",
+    days: []
+  },
+  {
+    id: "gbuhnici", handle: "gbuhnici", name: ["George", "Buhnici"],
+    role: "Jurnalist din 1997 · tehnologie, inovație, sustenabilitate",
+    tiles: [["0", "", "Postări", "doc"], ["662", "K", "Urmăritori", "grid"]],
+    extraTile: ["0", "/2", "Zile active", "cal"],
+    activity: [0, 0],
+    brief: ["Nu a postat nimic în 23–24 noiembrie."],
+    note: "Nicio postare în 23–24 noiembrie.",
+    days: []
+  }
+];
+const DAY_LABELS = ["23 nov", "24 nov"];
+const PERIOD = "23–24 noiembrie";
+
+const ICON = {
+  doc: '<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>',
+  grid: '<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',
+  live: '<circle cx="12" cy="12" r="3"/><path d="M6.3 6.3a8 8 0 0 0 0 11.4M17.7 6.3a8 8 0 0 1 0 11.4"/>',
+  cal: '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>'
+};
+const svg = (name, extra = "") => `<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ${extra}>${ICON[name]}</svg>`;
+const STATUS_ICONS = `<svg width="64" height="12" viewBox="0 0 64 12" fill="#f3f4f6" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="6" width="3" height="6" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/><path d="M30 3.2a9 9 0 0 1 11 0l-1.4 1.6a7 7 0 0 0-8.2 0zM32.4 6a5.5 5.5 0 0 1 6.2 0l-1.5 1.7a3.3 3.3 0 0 0-3.2 0zM35.5 9.2l1.5 1.8-1.5 1-1.5-1z"/><rect x="45" y="1" width="16" height="10" rx="3" fill="none" stroke="#f3f4f6" stroke-opacity=".5"/><rect x="47" y="3" width="11" height="6" rx="1.5"/><rect x="62" y="4" width="1.5" height="4" rx=".7" fill-opacity=".5"/></svg>`;
+const ARROW_RIGHT = '<svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+const ARROW_LEFT = '<svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>';
+const HOT = new Set(["IPO", "Crypto", "Opinie"]);
+
+const count = s => s.days.reduce((n, [, items]) => n + items.length, 0);
+const tile = ([v, unit, label, icon]) => `<div class="tile"><b>${v}${unit ? `<small>${unit}</small>` : ""}</b><span>${label}${svg(icon)}</span></div>`;
+
+function phoneHTML(s) {
+  const flat = s.days.flatMap(([day, items]) => items.map(it => ({ day, it })));
+  const active = flat.length > 0;
+  const list = active ? flat.slice(0, 7).map(({ day, it }) =>
+    `<li class="n-item"><p>${it[2]}</p><span>${day.split(",")[1].trim()} · ${it[0]} · ${it[1]}</span></li>`).join("")
+    : `<li class="n-item empty"><p>Nicio postare în ${PERIOD}.</p><span>Apare aici la următoarea actualizare</span></li>`;
+  const max = Math.max(...s.activity);
+  const bars = s.activity.map((v, i) => `<div class="bar${v === max && v ? " top" : ""}${v ? "" : " zero"}"><span class="v">${v}</span><div class="track"><div class="fill" style="height:${v ? Math.max(6, v / max * 100) : 0}%"></div></div><span class="k">${DAY_LABELS[i]}</span></div>`).join("");
+  const news = s.days.map(([day, items]) => `<p class="day">${day}</p><ul class="news">${items.map(([t, tag, title, desc, id]) =>
+    `<li><time>${t}</time><div class="body"><span class="tag${HOT.has(tag) ? " hot" : ""}">${tag}</span><h4>${title}</h4><p>${desc}</p><a href="${X(s.handle)}/status/${id}" target="_blank" rel="noopener">Deschide pe X ↗</a></div></li>`).join("")}</ul>`).join("");
+  return `
+    <div class="island"></div>
+    <div class="status"><span>9:41</span>${STATUS_ICONS}</div>
+    <div class="compact">
+      <div class="p-head"><h2 class="p-title">${s.name.join("<br>")}</h2>${active ? `<span class="pill"><span class="dot"></span>Live</span>` : `<span class="pill off"><span class="dot"></span>Fără postări</span>`}</div>
+      <div class="tiles">${s.tiles.map(tile).join("")}</div>
+      <div class="n-label">News <span>${count(s)} știri</span></div>
+      <ul class="n-list">${list}</ul>
+      <div class="dock"><i>${ARROW_RIGHT}</i>Citește tot</div>
+    </div>
+    <div class="detail" role="region" aria-label="Știri ${s.name.join(" ")}">
+      <div class="d-bar"><button class="back" type="button" aria-label="Înapoi la toate sursele">${ARROW_LEFT}</button><span class="crumb">Radar Piețe · ${PERIOD}</span></div>
+      <div class="d-wrap">
+        <div class="d-hero">
+          <span class="eyebrow"><span class="dot"></span>${s.role}</span>
+          <h2>${s.name.join(" ")}</h2>
+          <div class="meta"><a href="${X(s.handle)}" target="_blank" rel="noopener">@${s.handle} pe X ↗</a><span>${s.note}</span></div>
+        </div>
+        <div class="d-tiles">${[...s.tiles, s.extraTile].map(tile).join("")}</div>
+        <div class="split">
+          <div class="card"><h3>Activitate <small>postări pe zi</small></h3><div class="bars">${bars}</div></div>
+          <div class="card"><h3>Pe scurt</h3><ul class="brief">${s.brief.map(b => `<li>${b}</li>`).join("")}</ul></div>
+        </div>
+        ${s.extra || ""}
+        <div>${active ? news : `<div class="card"><p class="note">@${s.handle} nu a postat nimic pe X în ${PERIOD}.</p></div>`}</div>
+        <p class="foot">Rezumat din postările de pe X. Cifrele și opiniile aparțin autorilor. Nimic de aici nu este o recomandare de investiții.</p>
+      </div>
+    </div>`;
+}
+
+const rail = document.getElementById("rail");
+const intro = document.getElementById("intro");
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const T = ms => reduce ? 0 : ms;
+/* sources with no posts in the period get no phone at all */
+const SHOWN = SOURCES.filter(s => count(s) > 0);
+const phones = SHOWN.map((s, i) => {
+  const el = document.createElement("article");
+  el.className = "phone";
+  el.tabIndex = 0;
+  el.setAttribute("role", "button");
+  el.dataset.label = `Deschide știrile ${s.name.join(" ")}`;
+  el.setAttribute("aria-label", el.dataset.label);
+  el.style.setProperty("--d", `${i * 90}ms`);
+  el.innerHTML = phoneHTML(s);
+  rail.appendChild(el);
+  return el;
+});
+if (!SHOWN.length) rail.innerHTML = `<p class="note" style="margin:auto">Niciuna dintre surse nu a postat în ${PERIOD}.</p>`;
+document.getElementById("intro-hint").textContent = `${SHOWN.length} ${SHOWN.length === 1 ? "sursă" : "surse"} cu știri. Alege una ca să le citești.`;
+
+/* sideways navigation, shown only when the phones don't fit */
+const nav = document.getElementById("rail-nav"), prev = document.getElementById("prev"), next = document.getElementById("next"), dots = document.getElementById("dots");
+dots.innerHTML = phones.map(() => "<i></i>").join("");
+const step = () => phones[0].getBoundingClientRect().width + parseFloat(getComputedStyle(rail).columnGap || 24);
+function syncNav() {
+  const overflow = rail.scrollWidth > rail.clientWidth + 2;
+  nav.hidden = !overflow; dots.hidden = !overflow;
+  prev.disabled = rail.scrollLeft <= 2;
+  next.disabled = rail.scrollLeft >= rail.scrollWidth - rail.clientWidth - 2;
+  const mid = rail.getBoundingClientRect().left + rail.clientWidth / 2;
+  let best = 0, bestD = Infinity;
+  phones.forEach((p, i) => { const r = p.getBoundingClientRect(); const d = Math.abs(r.left + r.width / 2 - mid); if (d < bestD) { bestD = d; best = i; } });
+  centre = best;
+  [...dots.children].forEach((d, i) => d.classList.toggle("on", i === best));
+}
+let centre = 0;
+function goTo(i) {
+  i = Math.max(0, Math.min(phones.length - 1, i));
+  const p = phones[i];
+  const left = Math.max(0, Math.min(rail.scrollWidth - rail.clientWidth, p.offsetLeft - (rail.clientWidth - p.offsetWidth) / 2));
+  rail.scrollTo({ left, behavior: reduce ? "auto" : "smooth" });
+}
+const perView = () => Math.max(1, Math.floor(rail.clientWidth / step()) - 1);
+prev.addEventListener("click", () => goTo(centre - perView()));
+next.addEventListener("click", () => goTo(centre + perView()));
+rail.addEventListener("scroll", syncNav, { passive: true });
+addEventListener("resize", syncNav);
+rail.addEventListener("wheel", e => {
+  if (current || rail.scrollWidth <= rail.clientWidth || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+  rail.scrollLeft += e.deltaY; e.preventDefault();
+}, { passive: false });
+syncNav();
+
+let current = null, busy = false;
+
+function setRect(el, r) { Object.assign(el.style, { top: r.top + "px", left: r.left + "px", width: r.width + "px", height: r.height + "px" }); }
+
+function open(ph) {
+  if (current || busy) return;
+  busy = true; current = ph;
+  const r = ph.getBoundingClientRect();
+  const ghost = document.createElement("div");
+  ghost.className = "phone-ghost";
+  ghost.style.width = r.width + "px"; ghost.style.height = r.height + "px";
+  ph.after(ghost);
+  setRect(ph, r);
+  ph.classList.add("is-fixed");
+  ph.removeAttribute("role"); ph.removeAttribute("aria-label"); ph.tabIndex = -1;
+  ph.getBoundingClientRect();
+  let k = 0;
+  phones.forEach(p => { if (p !== ph) { p.style.setProperty("--d", `${k++ * 70}ms`); p.classList.add("away"); } });
+  intro.classList.add("is-hidden");
+  dots.style.opacity = "0";
+  document.body.classList.add("locked");
+  requestAnimationFrame(() => {
+    ph.classList.add("is-full");
+    setRect(ph, { top: 0, left: 0, width: innerWidth, height: innerHeight });
+    ph.style.width = "100%"; ph.style.height = "100%";
+  });
+  setTimeout(() => {
+    ph.classList.add("is-open");
+    ph.querySelector(".detail").scrollTop = 0;
+    ph.querySelector(".back").focus({ preventScroll: true });
+    busy = false;
+  }, T(320));
+}
+
+function close() {
+  if (!current || busy) return;
+  busy = true;
+  const ph = current, ghost = ph.nextElementSibling;
+  ph.classList.remove("is-open");
+  setTimeout(() => {
+    setRect(ph, ghost.getBoundingClientRect());
+    ph.classList.remove("is-full");
+    phones.forEach(p => p.classList.remove("away"));
+    intro.classList.remove("is-hidden");
+    dots.style.opacity = "";
+    setTimeout(() => {
+      ph.classList.remove("is-fixed");
+      ph.removeAttribute("style");
+      ph.style.setProperty("--d", "0ms");
+      ghost.remove();
+      ph.setAttribute("role", "button");
+      ph.setAttribute("aria-label", ph.dataset.label);
+      ph.tabIndex = 0;
+      document.body.classList.remove("locked");
+      ph.focus({ preventScroll: true });
+      current = null; busy = false;
+    }, T(580));
+  }, T(180));
+}
+
+/* each open source gets its own #id, so the phone's Back button (and browser back) returns to the home screen */
+let pushed = false;
+function openSource(ph) {
+  if (current || busy) return;
+  const id = SHOWN[phones.indexOf(ph)].id;
+  if (location.hash.slice(1) !== id) { pushed = true; location.hash = id; }
+  open(ph);
+}
+function closeSource() {
+  if (!current || busy) return;
+  if (pushed && location.hash) {
+    history.back();
+    setTimeout(() => { if (current && !busy) { location.hash = ""; close(); } }, 400);
+  } else {
+    if (location.hash) location.hash = "";
+    close();
+  }
+  pushed = false;
+}
+addEventListener("hashchange", () => {
+  const id = location.hash.slice(1);
+  const ph = phones[SHOWN.findIndex(s => s.id === id)];
+  if (!id && current) close();
+  else if (ph && !current) open(ph);
+});
+
+phones.forEach(ph => {
+  ph.addEventListener("click", e => {
+    if (e.target.closest(".back")) { closeSource(); return; }
+    if (!current) openSource(ph);
+  });
+  ph.addEventListener("keydown", e => {
+    if (!current && (e.key === "Enter" || e.key === " ") && e.target === ph) { e.preventDefault(); openSource(ph); }
+  });
+  /* swipe right from the left edge closes the reading view, like on a phone app */
+  let sx = null, sy = 0;
+  ph.addEventListener("touchstart", e => { if (current === ph && e.touches[0].clientX < 32) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; } else sx = null; }, { passive: true });
+  ph.addEventListener("touchend", e => {
+    if (sx === null) return;
+    const t = e.changedTouches[0];
+    if (t.clientX - sx > 80 && Math.abs(t.clientY - sy) < 60) closeSource();
+    sx = null;
+  }, { passive: true });
+});
+addEventListener("keydown", e => { if (e.key === "Escape") closeSource(); });
+
+/* a link that ends in #<source id> opens that source directly */
+const startId = location.hash.slice(1);
+const startPhone = phones[SHOWN.findIndex(s => s.id === startId)];
+if (startPhone) requestAnimationFrame(() => open(startPhone));
+</script>
+
+</html>
