@@ -303,7 +303,7 @@ a { color: var(--accent); text-underline-offset: 3px; }
 
 <main class="home">
   <header class="intro" id="intro">
-    <span class="eyebrow"><span class="dot"></span>Rezumat · 23 – 24 noiembrie 2026</span>
+    <span class="eyebrow"><span class="dot"></span>Rezumat · 24 – 25 noiembrie 2026</span>
     <h1>Radar Piețe</h1>
     <div class="stats" id="stats"></div>
     <div class="src-list" id="src-list" role="group" aria-label="Deschide știrile unei surse"></div>
@@ -319,153 +319,141 @@ const SOURCES = [
   {
     id: "cryptoaici", handle: "CryptoAici", name: ["Crypto", "Aici"],
     role: "Știri din economie, crypto, bursă și geopolitică",
-    tiles: [["4", "", "Postări", "doc"], ["3", "", "Teme", "grid"]],
-    extraTile: ["1", "/2", "Zile active", "cal"],
-    activity: [4, 0],
+    tiles: [["5", "", "Postări", "doc"], ["3", "", "Teme", "grid"]],
+    extraTile: ["2", "/2", "Zile active", "cal"],
+    activity: [4, 1],
     brief: [
-      "Ziua de luni a fost dominată de NVIDIA: Jensen Huang ar fi revenit la conducere, iar acțiunea urca cu circa 25% în premarket.",
-      "Seara, angajații l-ar fi primit cu aplauze. Tot atunci, SUA au pus compania Megaspeed pe lista neagră pentru redirecționarea cipurilor NVIDIA către China.",
-      "CryptoAici marchează aproape toate informațiile ca neconfirmate independent, inclusiv o replică atribuită lui Trump."
+      "Marți, piețele au întors: SUA ar pregăti tarife vamale mai mari pentru China, UE și alte 14 țări, iar futures pe Nasdaq 100 au scăzut cu circa 2,5%.",
+      "Seria de atacuri cibernetice asupra instituțiilor americane continuă: după FBI și USDA, ar fi fost vizate CIA și ODNI (potrivit NYT), iar miercuri dimineață FinCEN, din cadrul Trezoreriei.",
+      "Microsoft ar fi declarat „Cod roșu” intern după o întrerupere a serviciilor de 24 de ore.",
+      "CryptoAici marchează toate aceste informații ca neconfirmate independent."
     ],
-    note: "Nu a postat pe 24 noiembrie, până la ora verificării.",
+    note: "Toate cele 5 postări sunt alerte de știri, cu mențiunea că așteaptă confirmare.",
     days: [
-      ["Luni, 23 noiembrie", [
-        ["23:30", "Companii", "NVIDIA: Jensen Huang, primit cu aplauze la revenire", "Potrivit unei alerte, angajații l-ar fi întâmpinat cu aplauze în picioare, iar Huang le-ar fi spus că va fi „un CEO mai bun a doua oară”. Relatarea și citatul nu au fost confirmate independent.", "2124978997754814669"],
-        ["23:27", "Geopolitică", "SUA pun Megaspeed pe lista neagră din cauza cipurilor NVIDIA", "Compania e suspectată că ar fi redirecționat cipuri AI avansate NVIDIA către China, ocolind restricțiile la export. Suspiciunile nu dovedesc o încălcare a legii de către NVIDIA. Se așteaptă documentele oficiale ale Departamentului Comerțului.", "2124978124115058953"],
-        ["18:21", "Politică", "Trump, replică controversată după revenirea lui Huang", "O alertă îi atribuie lui Trump replica „Sexul vinde, băieți!”. Nu există confirmare independentă a citatului. CryptoAici: perspectivele NVIDIA depind de rezultate și de cererea pentru AI, nu de declarații politice.", "2124901223245504696"],
-        ["16:00", "Companii", "NVIDIA: Jensen Huang ar fi revenit la conducere", "Huang ar fi fost reinstalat CEO și președinte, iar acțiunile urcau cu circa 25% în premarket. Concluzia CryptoAici: NVIDIA are potențial pe termen lung cât timp fundamentele rămân solide. Confirmarea oficială era încă așteptată.", "2124865652322193804"]
+      ["Miercuri, 25 noiembrie", [
+        ["08:45", "Securitate", "Trezoreria SUA, vizată de un atac cibernetic", "FinCEN, agenția Trezoreriei care combate spălarea banilor, investighează o breșă de securitate. Mai multe sisteme au fost oprite preventiv. Amploarea atacului nu se cunoaște și nu s-a stabilit o legătură cu incidentele recente de la CIA și FBI. Informația așteaptă confirmare independentă.", "2125480926633226562"]
+      ]],
+      ["Marți, 24 noiembrie", [
+        ["22:20", "Securitate", "CIA și serviciile de informații ale SUA, vizate de un atac cibernetic", "Potrivit The New York Times, CIA și Biroul Directorului Serviciilor Naționale de Informații (ODNI) ar fi fost compromise, iar informații neclasificate ar fi fost expuse. Vine după atacurile asupra FBI și USDA. Atacatorii nu sunt cunoscuți și nu există dovezi că incidentele sunt coordonate.", "2125323639906074712"],
+        ["18:45", "Companii", "Microsoft ar fi declarat „Cod roșu” după o pană de 24 de ore", "Întreruperea serviciilor, care a durat o zi întreagă, ar fi scos la iveală deficiențe majore în sistemele companiei. Cauza și amploarea problemelor nu au fost confirmate independent.", "2125269648169926825"],
+        ["15:50", "Piață", "Futures pe Nasdaq 100 scad cu 2,5% pe fondul amenințărilor tarifare", "Presiunea la vânzare crește pe Wall Street după informațiile despre noi tarife. Investitorii se tem de efectele asupra inflației, creșterii economice și profiturilor companiilor. Tarifele nu sunt încă confirmate oficial.", "2125225438775533579"],
+        ["15:17", "Geopolitică", "SUA pregătesc tarife mai mari pentru China, UE și alte 14 țări", "Potrivit unei alerte de ultimă oră, SUA ar urma să majoreze taxele vamale la importuri. Nivelul tarifelor și data intrării în vigoare nu sunt precizate. Informația așteaptă confirmarea oficială.", "2125217235341824007"]
       ]]
     ]
   },
   {
     id: "realdanielnita", handle: "realdanielnita", name: ["Daniel", "Nita"],
     role: "Analist: crypto și bursa americană",
-    tiles: [["5", "", "Postări", "doc"], ["134", "K", "Afișări max.", "live"]],
+    tiles: [["2", "", "Postări", "doc"], ["6,8", "K", "Afișări max.", "live"]],
     extraTile: ["1", "/2", "Zile active", "cal"],
-    activity: [5, 0],
+    activity: [2, 0],
     brief: [
-      "Crede că povestea revenirii lui Jensen Huang e „extrem de putredă”: boardul a refuzat întâi, apoi l-a repus în funcție în unanimitate, după intervenția lui Trump.",
-      "Amintește că, până la revenire, bursa scăzuse 12% de la maxim, iar NVIDIA 50%.",
-      "Spusese în Pulsul Pieței că bursa va deschide pe verde și așa a fost. Se întreabă, ironic, dacă au existat manipulări.",
-      "Pe crypto, glumește că pozițiile i-au revenit după scăderea de săptămâna trecută."
+      "Marți dimineață anunța că bursa va deschide pe roșu, din cauza noilor tarife ale lui Trump. Spune că era clar că revenirea de luni nu va rezista, pentru că Bitcoin o corectase deja.",
+      "În ediția 41 a Pulsului Pieței: S&P 500 a intrat în corecție, iar Nasdaq a avut cea mai slabă săptămână din 2020. A analizat 45 de ani de date ca să vadă dacă e corecție sau piață bear.",
+      "Bitcoin a făcut un minim nou la 55.127 $, Ethereum nu. Aceeași divergență a văzut-o în 2022, chiar înainte de minimul macro.",
+      "Se gândește la un long pe Anthropic, care a coborât sub prețul de listare de 83 $. Trade-ul lui pe ETH s-a închis pe stop, cu −8,26%."
     ],
-    note: "Nu a postat pe 24 noiembrie, până la ora verificării. O postare din 23 noiembrie e doar pentru abonați.",
+    note: "O postare din 24 noiembrie (despre BNB, OKB, CRO și BGB) e doar pentru abonați. Nu a postat pe 25 noiembrie, până la ora verificării.",
     days: [
-      ["Luni, 23 noiembrie", [
-        ["23:25", "Video", "Video nou: Jensen Huang revine la NVIDIA, bursa explodează", "Anunță un video nou despre revenirea lui Jensen Huang și reacția bursei.", "2124977748724850824"],
-        ["16:34", "Crypto", "„Am bani de chiloți din nou”", "Revine, în glumă, la postarea din 20 noiembrie, când spunea că ETH scade cu 100 $ pe oră. După revenirea piețelor, pozițiile lui și-au revenit: „Să vedem până când.”", "2124874189731484087"],
-        ["16:24", "Opinie", "Toate piețele cresc în tandem, inclusiv aurul", "Se amuză că, după revenirea lui Huang, urcă toate piețele, chiar și aurul.", "2124871664093495770"],
-        ["16:20", "Opinie", "„Ceva extrem de putred” la NVIDIA", "Boardul voia să-l dea afară, Huang a demisionat, iar Trump a tăcut zile la rând. După întâlnirea cu Xi, Trump a spus că Huang „și-a învățat lecția”. Câteva zile mai târziu, boardul l-a repus în funcție în unanimitate. A fost postarea lui cu cele mai multe afișări (134.000).", "2124870711768481934"],
-        ["16:03", "Piață", "Bursa deschide pe verde, cum anticipase", "Spusese în Pulsul Pieței că bursa va deschide pe verde. Se întreabă, ironic, dacă Trump a shortat înainte de plecarea lui Huang și a luat long acum: „Aflăm în câteva luni.”", "2124866311754826020"]
+      ["Marți, 24 noiembrie", [
+        ["22:00", "Piață", "Ediția 41 a Pulsului Pieței, gratuită", "Corecție sau piață bear? Pornește de la 45 de ani de date. Despre NVIDIA: acțiunea a pierdut jumătate din valoare, CEO-ul a plecat și s-a întors, apoi a urcat 31% într-o zi, iar el crede că „ceva nu miroase bine”. Anthropic a coborât sub prețul de listare de 83 $ și ia în calcul un long. Bitcoin a făcut un minim nou la 55.127 $, Ethereum nu, ca în 2022. Trade-ul pe ETH s-a închis pe stop, cu −8,26%.", "2125318543679898007"],
+        ["15:56", "Piață", "„Casinoul bursier se deschide pe roșu”", "Comentează noile tarife anunțate de Trump. Spune că era clar că revenirea de luni nu va ține, fiindcă Bitcoin corectase deja toată mișcarea. Crede că Bitcoin și crypto arată în ultima vreme încotro merg și celelalte piețe.", "2125226989304914014"]
       ]]
     ]
   },
   {
     id: "andreibratucu", handle: "andreibratucu", name: ["Andrei", "Bratucu"],
     role: "Crypto, TradFi și macro · CryptoVineri",
-    tiles: [["5", "", "Postări", "doc"], ["1", "", "Live", "live"]],
-    extraTile: ["2", "/2", "Zile active", "cal"],
-    activity: [4, 1],
+    tiles: [["1", "", "Postări", "doc"], ["31,48", "%", "NVDA într-o zi", "grid"]],
+    extraTile: ["1", "/2", "Zile active", "cal"],
+    activity: [1, 0],
     brief: [
       "Descrie scandalul NVIDIA ca pe o telenovelă încheiată. După intervenția lui Trump, Jensen Huang a revenit, iar NVIDIA a urcat cu 31,48% într-o zi (Nasdaq +6,51%, S&P 500 +4,73%).",
-      "Bilanțul corecției până vineri, după el: NVIDIA −2,8 trilioane $ de la maximul din octombrie, S&P 500 −8 trilioane $ în circa șase săptămâni.",
-      "Întrebarea care rămâne: cât de profitabile vor fi sutele de miliarde investite în AI.",
-      "Pe crypto: a cumpărat în panica maximă, închide o parte din poziții și lasă spotul neatins."
+      "Observă cât de dependentă a devenit piața de câteva companii.",
+      "Întrebarea care rămâne, după el: cât de profitabile vor fi sutele de miliarde investite în AI."
     ],
-    note: "A postat în ambele zile.",
+    note: "Nu a postat pe 25 noiembrie, până la ora verificării.",
     days: [
       ["Marți, 24 noiembrie", [
         ["10:49", "Opinie", "„Testul iubirii s-a încheiat. NVIDIA rămâne cu Jensen”", "După două săptămâni de scandal, Huang a revenit la conducere în urma intervenției lui Trump: NVIDIA +31,48%, Nasdaq +6,51%, S&P 500 +4,73%, aproape un trilion de dolari recuperat într-o ședință. Andrei observă cât de dependentă a devenit piața de câteva companii și se întreabă cât de profitabile vor fi investițiile în AI.", "2125149807375155258"]
-      ]],
-      ["Luni, 23 noiembrie", [
-        ["16:23", "Crypto", "Cumpărat în panică, închide o parte din poziții", "„Cumpăratul în panică maximă are mereu șanse bune de reușită.” Închide câteva poziții, lasă altele deschise, iar spotul rămâne neatins. Citează postarea din 21 noiembrie în care recunoștea că s-a înșelat în privința minimului din vară.", "2124871553431040385"],
-        ["16:03", "Piață", "NVIDIA +27% în premarket", "Acțiunea urca cu 27% în premarket după anunțul revenirii lui Jensen Huang ca CEO.", "2124866355501679091"],
-        ["15:57", "Companii", "„Return of the King”", "Comentează știrea Bloomberg, preluată de Tree News, că boardul NVIDIA l-a reinstalat pe Huang președinte și CEO, după o scădere de 50% a acțiunii.", "2124864931262878123"],
-        ["14:01", "Piață", "Revenire normală după o săptămână horror", "Vede o revenire normală pe bursă și în crypto după o săptămână grea. Anunță un live la 19:00 despre ce trebuie urmărit în perioada următoare.", "2124835755713335513"]
       ]]
     ]
   },
   {
     id: "blmihnea", handle: "blmihnea", name: ["BL", "Mihnea"],
     role: "Crypto din 2017 · educație",
-    tiles: [["2", "", "Postări", "doc"], ["2", "", "Citări", "grid"]],
-    extraTile: ["1", "/2", "Zile active", "cal"],
-    activity: [2, 0],
+    tiles: [["7", "", "Postări", "doc"], ["3,4", "K", "Afișări max.", "live"]],
+    extraTile: ["2", "/2", "Zile active", "cal"],
+    activity: [3, 4],
     brief: [
-      "Nu a publicat analize proprii în aceste două zile.",
-      "A redistribuit, cu reacții amuzate, un meme despre revenirea lui Jensen Huang la NVIDIA.",
-      "A citat un comentariu sceptic despre Bitcoin primit de la un urmăritor."
+      "Urmărește Anthropic după scăderea de după listare. Nu spune că e o cumpărare bună, dar crede că, dacă bula AI se sparge, Anthropic e una dintre cele două-trei companii care ar rezista.",
+      "Critică ideea promovată de șeful Coinbase că investitorii obișnuiți ar trebui să aibă acces la companii nelistate. Pentru el e un exemplu clasic de bias de supraviețuire.",
+      "Se întreabă de ce lumea cumpără prima scădere într-un trend de creștere, dar se teme să cumpere după luni de scădere.",
+      "Critică noua limită de desene pe grafic de la TradingView și glumește despre noii veniți pe crypto Twitter."
     ],
-    note: "Doar citări, fără comentariu propriu, în 23–24 noiembrie.",
+    note: "Postează în engleză. Unele postări sunt scurte reacții sau glume.",
     days: [
-      ["Luni, 23 noiembrie", [
-        ["17:29", "Companii", "Meme despre revenirea lui Jensen Huang", "Citează, cu emoji-uri amuzate, o postare care îl arată pe Huang „intrând în birou” după reinstalare.", "2124888071606874507"],
-        ["16:14", "Crypto", "Citează un comentariu sceptic despre Bitcoin", "Redistribuie răspunsul unui urmăritor, care spune că BTC va mai crește doar dacă apare o nouă utilitate practică. Nu adaugă un comentariu propriu.", "2124869138103341430"]
+      ["Miercuri, 25 noiembrie", [
+        ["04:32", "Opinie", "TradingView pune graficele de bază în spatele unui abonament", "Reacționează la vestea că TradingView limitează desenele la 30 pe grafic. Crede că mulți utilizatori vor pleca și că e momentul ca platformele concurente să-i atragă.", "2125417420169109885"],
+        ["03:05", "Crypto", "Ce s-a întâmplat cu $KNTQ?", "Întreabă dacă scăderea tokenului are o cauză anume sau e doar retragere generală din risc, cu toată piața în cădere.", "2125395419660189831"],
+        ["02:47", "Crypto", "Meme: noua generație pe crypto Twitter", "O glumă, cu imagine, despre cei care intră acum pe crypto Twitter.", "2125390834753306837"],
+        ["01:21", "Opinie", "Private equity pentru toată lumea? „Bias de supraviețuire”", "Răspunde șefului Coinbase, care cere relaxarea regulilor pentru investitorii acreditați. Accesul la o clasă de active cu câștigători uriași nu înseamnă că îi poți identifica dinainte. Pentru fiecare rundă de finanțare de 50x, crede că există cel puțin 200 care au pierdut bani.", "2125369120308789515"]
+      ]],
+      ["Marți, 24 noiembrie", [
+        ["19:38", "Opinie", "De ce ne e frică să cumpărăm după luni de scădere?", "Observă că într-un trend de creștere toată lumea cumpără prima scădere, dar după luni de scădere oamenilor le e teamă că prețul poate coborî și mai mult.", "2125282984660025646"],
+        ["17:06", "IPO", "Anthropic, mai ieftin decât înainte de listare", "Ironizează: cine a ratat Anthropic înainte de IPO îl poate cumpăra acum, chiar mai ieftin.", "2125244789599969508"],
+        ["16:53", "IPO", "Urmărește Anthropic după scădere", "Nu spune că acțiunea e o cumpărare bună acum, dar a scăzut destul cât s-o urmărească. Dacă bula AI se sparge, crede că doar două-trei companii vor rezista, iar Anthropic e una dintre ele.", "2125241456973566415"]
       ]]
     ]
   },
   {
     id: "chifoicristian", handle: "ChifoiCristian", name: ["Cristian", "Chifoi"],
     role: "Rapoarte săptămânale de piață · The Liquidity Map",
-    tiles: [["4", "", "Postări", "doc"], ["10", "k", "S&P 500 în 2028", "grid"]],
-    extraTile: ["1", "/2", "Zile active", "cal"],
-    activity: [4, 0],
-    brief: [
-      "Crede că scăderea puternică arată că piața prețuise deja mai multe creșteri de dobândă, nu doar una, și că asta e un lucru bun.",
-      "Se așteaptă la volatilitate și la încă o scădere de 10–15% a S&P 500 anul viitor, dar vede indicele la 10.000 de puncte în 2028.",
-      "Pe crypto: panica apare exact când reducerile sunt mai mari, iar raportul risc/câștig s-a dublat. Spune că cumpără Ethereum."
-    ],
-    note: "Postează în engleză. Nu a postat pe 24 noiembrie, până la ora verificării.",
-    days: [
-      ["Luni, 23 noiembrie", [
-        ["16:16", "Piață", "Revine la analiza S&P 500 din 2023", "Citează o analiză proprie din mai 2023 despre S&P 500 și Bitcoin, ca dovadă că scenariul de acum putea fi anticipat.", "2124869758961197199"],
-        ["16:11", "Opinie", "Piața prețuise deja mai multe creșteri de dobândă", "Răspunzând la o întrebare despre o creștere de dobândă în decembrie, spune că scăderea arată că piața prețuise deja mai multe. Se așteaptă la încă o scădere de 10–15% a S&P 500 anul viitor, dar vede 10.000 de puncte în 2028.", "2124868354355708226"],
-        ["12:47", "Crypto", "„Suntem acum în fereastra aceea”", "Pe X domină panica exact când apar reduceri mai mari, deși raportul risc/câștig s-a dublat. Compară cu Black Friday: toată lumea caută oferte, dar nu pe piețe.", "2124817064766685196"],
-        ["09:58", "Crypto", "Cumpără tot Ethereum-ul pe care îl poate", "Redistribuie un articol propriu din mai despre cumpărarea de Ethereum, cu mesajul că o face din nou.", "2124774600269582397"]
-      ]]
-    ]
+    tiles: [["0", "", "Postări", "doc"], ["10", "k", "S&P 500 în 2028", "grid"]],
+    extraTile: ["0", "/2", "Zile active", "cal"],
+    activity: [0, 0],
+    brief: ["Nu a postat nimic în 24–25 noiembrie."],
+    note: "Nicio postare în 24–25 noiembrie.",
+    days: []
   },
   {
     id: "misterspread", handle: "MisterSpread", name: ["Mister", "Spread"],
     role: "Trader de peste 16 ani: FX, indici și BTC · ParadigmShift",
-    tiles: [["4", "", "Postări", "doc"], ["185", "–200 $", "Intrare NVDA", "grid"]],
+    tiles: [["3", "", "Postări", "doc"], ["−37", "%", "BTC din septembrie", "grid"]],
     extraTile: ["2", "/2", "Zile active", "cal"],
-    activity: [3, 1],
+    activity: [2, 1],
     brief: [
-      "Rămâne bearish după revenirea de luni: „cu un bounce nu se face primăvară”. Și-a publicat nivelurile la care rămâne bearish și la care se răzgândește.",
-      "Pentru el, NVIDIA rămâne bearish sub 200 $ pe acțiune. Ar vrea o intrare între 185 și 200 $.",
-      "Urmărește indicele dolarului (DXY), care după el face o spargere puternică în sus.",
-      "Ironizează legătura făcută între știrea NVIDIA și un posibil minim la Bitcoin."
+      "Își face bilanțul de la avertismentele din septembrie: Nasdaq −19%, S&P 500 −11%, Bitcoin −37%, Ethereum −44%.",
+      "Susține că prețul și structura graficului contează mai mult decât știrile: „regimul e arma, știrile doar grăbesc glonțul”.",
+      "Spune că nu a prins vârful de 126.000 $ al Bitcoin. A trecut pe bearish abia pe la 98.000 $, după ce structura s-a rupt.",
+      "Ironizează pe cei care au legat știrea NVIDIA de un minim la Bitcoin."
     ],
-    note: "Am lăsat deoparte postările promoționale (concurs, link de abonare).",
+    note: "Postează în engleză. Am lăsat deoparte răspunsurile scurte către urmăritori.",
     days: [
-      ["Marți, 24 noiembrie", [
-        ["08:30", "Crypto", "Legătura dintre NVIDIA și minimul Bitcoin, „hilară”", "Ironizează pe cei care au legat știrea NVIDIA de un minim la Bitcoin. Promite că va arăta din nou că știrile contează mai puțin decât prețul.", "2125114739827040692"]
+      ["Miercuri, 25 noiembrie", [
+        ["09:28", "Piață", "„Ceva miroase urât”: scăderea pe care „nimeni” n-a văzut-o", "Amintește că la final de septembrie, când mulți visau la Bitcoin peste 100.000 $ și ETH la 4.000 $, el semnala semne de deteriorare. De atunci: Nasdaq −19%, S&P 500 −11%, BTC −37%, ETH −44%. Îndeamnă să nu urmezi doar pe cine îți spune ce vrei să auzi.", "2125491763825590780"]
       ]],
-      ["Luni, 23 noiembrie", [
-        ["20:23", "Piață", "Dolarul (DXY) face o spargere puternică", "În timp ce mulți se bucură de revenirea NVIDIA, el urmărește indicele dolarului, care după el face un „runaway breakout”. Ironizează și ideea că Fed „tipărește bani”.", "2124931869594841526"],
-        ["17:06", "Companii", "NVIDIA rămâne bearish sub 200 $", "După drama Trump–Huang, consideră acțiunea tot bearish sub 200 $ și ar vrea o intrare între 185 și 200 $.", "2124882215276315076"],
-        ["11:39", "Opinie", "„Cu un bounce după selloff nu se face primăvară”", "După vânzări urmează o revenire pe activele riscante, dar și-a stabilit niveluri clare unde rămâne bearish și unde schimbă direcția. Ediția ParadigmShift a fost gratuită săptămâna aceasta.", "2124800000081215960"]
+      ["Marți, 24 noiembrie", [
+        ["16:52", "Opinie", "„Traderii slabi spun povești slabe”", "Un text lung despre ideea că știrile dau un avantaj față de grafic. Recunoaște că nu a prins vârful de 126.000 $ și că a trecut pe bearish abia la 98.000 $, după confirmare. Mulți conturi care strigau „supercycle” cumpără încă fiecare scădere și mută țintele. Concluzia lui: știrile contează, dar doar grăbesc o mișcare pe care structura o pregătise deja.", "2125241141075341772"],
+        ["08:30", "Crypto", "Legătura dintre NVIDIA și minimul Bitcoin, „hilară”", "Ironizează pe cei care au legat știrea NVIDIA de un minim la Bitcoin. Promite că va arăta din nou că prețul contează mai mult decât știrile.", "2125114739827040692"]
       ]]
     ]
   },
   {
     id: "stefanstoean", handle: "stefanstoean", name: ["Stefan", "Stoean"],
     role: "Co-fondator Pigli",
-    tiles: [["3", "", "Postări", "doc"], ["1", "", "Live", "live"]],
+    tiles: [["1", "", "Postări", "doc"], ["570", "M $", "Ieșiri ETF BTC", "grid"]],
     extraTile: ["1", "/2", "Zile active", "cal"],
-    activity: [3, 0],
+    activity: [1, 0],
     brief: [
-      "A ținut un live pe 23 noiembrie: „Bitcoin și al 3-lea bottom într-un an, făcut de NVIDIA”.",
-      "Tema: este acesta ultimul minim al anului sau urmează al patrulea?",
-      "Invitați: @Andrei_ABCrypto și @cryptoaceyt, despre evenimentele care au dus la scăderile din piață."
+      "Optimismul de luni, după revenirea lui Jensen Huang, a ținut foarte puțin pentru crypto: BTC a urcat odată cu S&P 500, apoi a coborât sub punctul de plecare.",
+      "Cea mai mare problemă, după el: interesul slab prin ETF-uri. Luni au ieșit circa 570 mil. $ din ETF-urile spot pe Bitcoin.",
+      "Revenirea lui Huang nu rezolvă investigația SEC privind contabilitatea NVIDIA. Concluziile ei pot aduce fie un nou sell-off, fie o creștere puternică."
     ],
-    note: "Toate postările din 23 noiembrie sunt despre live.",
+    note: "Am lăsat deoparte comentariul cu link de afiliere. Nu a postat pe 25 noiembrie, până la ora verificării.",
     days: [
-      ["Luni, 23 noiembrie", [
-        ["20:31", "Live", "LIVE: Bitcoin și al 3-lea bottom într-un an, făcut de NVIDIA", "Transmisiunea live, publicată și ca video pe X.", "2124933952154567151"],
-        ["20:00", "Crypto", "Este ultimul minim sau urmează al patrulea?", "Anunță live-ul de la 20:30 despre evenimentele care au dus la „dezastrul din piață”, cu invitații @Andrei_ABCrypto și @cryptoaceyt.", "2124925975410733486"],
-        ["19:54", "Video", "Înregistrarea live-ului", "Video de 1 oră și 18 minute cu discuția despre Bitcoin.", "2124924686106599725"]
+      ["Marți, 24 noiembrie", [
+        ["13:28", "Crypto", "BTC reacționează la știri, dar lipsește cererea", "Luni, BTC a urcat câteva ore pe fondul revenirii lui Huang, apoi a coborât sub nivelul de plecare. Din ETF-urile spot au ieșit din nou circa 570 mil. $, opusul a ce se întâmpla la prețuri similare în trecut. Crede că lichidările masive de long-uri au afectat încrederea marilor investitori. Investigația SEC la NVIDIA rămâne o sursă de incertitudine.", "2125189747836400011"]
       ]]
     ]
   },
@@ -475,23 +463,30 @@ const SOURCES = [
     tiles: [["0", "", "Postări", "doc"], ["15,4", "K", "Urmăritori", "grid"]],
     extraTile: ["0", "/2", "Zile active", "cal"],
     activity: [0, 0],
-    brief: ["Nu a postat nimic în 23–24 noiembrie."],
-    note: "Nicio postare în 23–24 noiembrie.",
+    brief: ["Nu a postat nimic în 24–25 noiembrie."],
+    note: "Nicio postare în 24–25 noiembrie.",
     days: []
   },
   {
     id: "gbuhnici", handle: "gbuhnici", name: ["George", "Buhnici"],
     role: "Jurnalist din 1997 · tehnologie, inovație, sustenabilitate",
-    tiles: [["0", "", "Postări", "doc"], ["662", "K", "Urmăritori", "grid"]],
-    extraTile: ["0", "/2", "Zile active", "cal"],
-    activity: [0, 0],
-    brief: ["Nu a postat nimic în 23–24 noiembrie."],
-    note: "Nicio postare în 23–24 noiembrie.",
-    days: []
+    tiles: [["1", "", "Postări", "doc"], ["662", "K", "Urmăritori", "grid"]],
+    extraTile: ["1", "/2", "Zile active", "cal"],
+    activity: [1, 0],
+    brief: [
+      "A testat Lepas L8, un SUV plug-in hibrid chinezesc: 279 CP, baterie de 18,4 kWh, până la 90 km pe electric, 45.500 € cu TVA (42.500 € la lansare).",
+      "Discută și plafonul de 350.000 de hibride chinezești pe an cu care Europa ar vrea să limiteze importurile."
+    ],
+    note: "Nu a postat pe 25 noiembrie, până la ora verificării.",
+    days: [
+      ["Marți, 24 noiembrie", [
+        ["19:00", "Video", "Test Lepas L8: SUV plug-in hibrid din China", "279 CP, baterie LFP de 18,4 kWh, până la 90 km pe electric (WLTP), 45.500 € cu TVA. Îl compară cu Tiggo 8, îl conduce prin oraș și calculează costul la 100 km. Vorbește și despre plafonul european de 350.000 de hibride chinezești pe an.", "2125273252108939504"]
+      ]]
+    ]
   }
 ];
-const DAY_LABELS = ["23 nov", "24 nov"];
-const PERIOD = "23–24 noiembrie";
+const DAY_LABELS = ["24 nov", "25 nov"];
+const PERIOD = "24–25 noiembrie";
 
 const STATUS_ICONS = `<svg width="64" height="12" viewBox="0 0 64 12" fill="#f3f4f6" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="6" width="3" height="6" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/><path d="M30 3.2a9 9 0 0 1 11 0l-1.4 1.6a7 7 0 0 0-8.2 0zM32.4 6a5.5 5.5 0 0 1 6.2 0l-1.5 1.7a3.3 3.3 0 0 0-3.2 0zM35.5 9.2l1.5 1.8-1.5 1-1.5-1z"/><rect x="45" y="1" width="16" height="10" rx="3" fill="none" stroke="#f3f4f6" stroke-opacity=".5"/><rect x="47" y="3" width="11" height="6" rx="1.5"/><rect x="62" y="4" width="1.5" height="4" rx=".7" fill-opacity=".5"/></svg>`;
 const ARROW_RIGHT = '<svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
