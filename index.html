@@ -305,8 +305,6 @@ a { color: var(--accent); text-underline-offset: 3px; }
   <header class="intro" id="intro">
     <span class="eyebrow"><span class="dot"></span>Rezumat · 27 – 28 noiembrie 2026</span>
     <h1>Radar Piețe</h1>
-    <div class="stats" id="stats"></div>
-    <div class="src-list" id="src-list" role="group" aria-label="Deschide știrile unei surse"></div>
   </header>
   <div class="stage"><article class="phone" id="phone"></article></div>
   <a class="fng" id="fng" href="https://alternative.me/crypto/fear-and-greed-index/" target="_blank" rel="noopener" style="text-decoration:none"></a>
@@ -517,13 +515,8 @@ const byDay = list => list.reduce((out, it) => {
 const av = s => `<span class="av" style="--c:${s.color}" aria-hidden="true">${s.initials}</span>`;
 const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 
-/* home: intro numbers and source shortcuts */
+/* home: only the title; no source names or news counts (the user's decision, 28 Nov 2026) */
 const intro = document.getElementById("intro");
-document.getElementById("stats").innerHTML =
-  `<div class="stat"><b>${ITEMS.length}</b><span>${ITEMS.length === 1 ? "știre" : "știri"}</span></div>` +
-  `<div class="stat"><b>${SHOWN.length}</b><span>${SHOWN.length === 1 ? "sursă" : "surse"}</span></div>`;
-document.getElementById("src-list").innerHTML = SHOWN.map(s =>
-  `<button type="button" class="src-chip" data-src="${s.id}">${av(s)}${s.full} <em>${count(s)}</em></button>`).join("");
 
 /* Crypto Fear & Greed (alternative.me): the value saved at the last update, refreshed live when the page is allowed to fetch it */
 const FNG = { value: 10, label: "Extreme Fear", date: "28 nov" };
@@ -596,7 +589,7 @@ phone.innerHTML = `
   <div class="status"><span>9:41</span>${STATUS_ICONS}</div>
   <div class="compact">
     <div class="p-head"><div><small>${PERIOD}</small><h2 class="p-title">Știri</h2></div>
-      <div class="p-side"><span class="pill"><span class="dot"></span>${ITEMS.length} noi</span><button type="button" class="sort" id="sort" data-order="new" aria-label="Schimbă ordinea știrilor"></button></div></div>
+      <div class="p-side"><button type="button" class="sort" id="sort" data-order="old" aria-label="Schimbă ordinea știrilor"></button></div></div>
     <div class="feed" id="feed" tabindex="0" aria-label="Lista de știri"></div>
     <div class="dock-wrap"><button type="button" class="dock" id="readall"><i>${ARROW_RIGHT}</i>Citește tot</button></div>
   </div>
@@ -611,8 +604,8 @@ phone.innerHTML = `
           <div class="meta" id="d-meta"></div>
         </div>
         <div class="chips" id="chips" role="group" aria-label="Filtrează după sursă">${
-          `<button type="button" class="chip all" data-src="">Toate <em>${ITEMS.length}</em></button>` +
-          SHOWN.map(s => `<button type="button" class="chip" data-src="${s.id}">${av(s)}${s.full} <em>${count(s)}</em></button>`).join("")
+          `<button type="button" class="chip all" data-src="">Toate</button>` +
+          SHOWN.map(s => `<button type="button" class="chip" data-src="${s.id}">${av(s)}${s.full}</button>`).join("")
         }</div>
         <div id="src-card"></div>
         <div id="d-news"></div>
@@ -629,7 +622,7 @@ const chips = [...document.querySelectorAll("#chips .chip")];
 const dSingle = document.getElementById("d-single"), dList = document.getElementById("d-list");
 
 /* phone list: all sources mixed, in time order; newest first by default, the button flips it */
-let order = "new";
+let order = "old";   /* chronological by default: oldest first (the user's decision, 28 Nov 2026) */
 const ordered = () => order === "new" ? ITEMS : [...ITEMS].reverse();
 const sortBtn = document.getElementById("sort");
 const SORT_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg>';
@@ -665,10 +658,10 @@ function renderDetail({ src = null, id = null } = {}) {
   dTitle.textContent = s ? s.full : "Toate știrile";
   dMeta.innerHTML = s
     ? `<a href="${X(s.handle)}" target="_blank" rel="noopener">@${s.handle} pe X ↗</a><span>${s.role}</span>`
-    : `<span>${plural(ITEMS.length, "știre", "știri")} de la ${plural(SHOWN.length, "sursă", "surse")} · ${PERIOD}</span>`;
+    : `<span>${PERIOD}</span>`;
   chips.forEach(c => c.setAttribute("aria-pressed", String(c.dataset.src === (s ? s.id : ""))));
   srcCard.innerHTML = s
-    ? `<div class="card"><h3>Pe scurt <small>${plural(list.length, "știre", "știri")}</small></h3><ul class="brief">${s.brief.map(b => `<li>${b}</li>`).join("")}</ul><p class="note">${s.note}</p></div>`
+    ? `<div class="card"><h3>Pe scurt</h3><ul class="brief">${s.brief.map(b => `<li>${b}</li>`).join("")}</ul><p class="note">${s.note}</p></div>`
     : "";
   dNews.innerHTML = byDay(list).map(([day, its]) => `<p class="day">${day}</p><ul class="news">${its.map(it =>
     `<li id="n-${it.id}"><div class="n-src">${av(it.s)}<span>${it.s.full}</span><time>${it.time}</time></div><span class="tag${HOT.has(it.tag) ? " hot" : ""}">${it.tag}</span><h4>${it.title}</h4><p>${it.desc}</p></li>`
@@ -770,10 +763,6 @@ document.getElementById("feed").addEventListener("click", e => {
   if (n) openView({ id: n.dataset.id });
 });
 document.getElementById("readall").addEventListener("click", () => openView());
-document.getElementById("src-list").addEventListener("click", e => {
-  const c = e.target.closest(".src-chip");
-  if (c) openView({ src: c.dataset.src });
-});
 phone.querySelector(".back").addEventListener("click", closeView);
 addEventListener("keydown", e => { if (e.key === "Escape") closeView(); });
 /* swipe right from the left edge closes the reading view, like on a phone app */
