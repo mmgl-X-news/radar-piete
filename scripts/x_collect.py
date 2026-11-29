@@ -10,7 +10,8 @@ Setup (once per machine/container):
 
 Usage:
     python3 scripts/x_collect.py --since 2026-11-27T00:00+02:00 CryptoAici realdanielnita ...
-    (with no handles, reads them from .claude/skills/radar-piete/sources.md)
+    python3 scripts/x_collect.py --since 2026-11-23T00:00+02:00 --sources sources-ai.md
+    (with no handles, reads them from .claude/skills/radar-piete/sources.md, or from the --sources file there)
 Writes JSON to stdout (or --out file). Only reads public pages; never logs in.
 """
 import argparse
@@ -31,8 +32,8 @@ def when(status_id):
     return datetime.fromtimestamp(((int(status_id) >> 22) + EPOCH) / 1000, tz=timezone.utc)
 
 
-def handles_from_sources():
-    f = Path(__file__).resolve().parent.parent / ".claude/skills/radar-piete/sources.md"
+def handles_from_sources(name="sources.md"):
+    f = Path(__file__).resolve().parent.parent / ".claude/skills/radar-piete" / name
     return re.findall(r"^\| @(\w+) \|", f.read_text(encoding="utf-8"), re.M)
 
 
@@ -100,10 +101,11 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--since", required=True, help="start of the period, ISO with offset")
     ap.add_argument("--out")
+    ap.add_argument("--sources", default="sources.md", help="sources table in .claude/skills/radar-piete/ (sources-ai.md for the AI phone)")
     ap.add_argument("handles", nargs="*")
     args = ap.parse_args()
     since = datetime.fromisoformat(args.since).astimezone(timezone.utc)
-    handles = args.handles or handles_from_sources()
+    handles = args.handles or handles_from_sources(args.sources)
     results = []
     with sync_playwright() as pw:
         # the full Chromium in new headless mode; the default headless shell gets an empty page from X
