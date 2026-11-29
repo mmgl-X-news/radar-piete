@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Rezumat în română al știrilor de piață postate pe X.">
-<title>Radar Piețe</title>
+<meta name="description" content="Daily news: rezumat în română al știrilor de piață și de AI postate pe X.">
+<title>Daily news</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&family=Inter:wght@400;500;600&display=swap">
 <style>
-/* Layout: one phone over a dim laptop scene. Inside it, every news item is a phone-style notification ("Sursă – titlu").
-   Tapping a notification or "Citește tot" grows the phone to a full-screen reading view with all the news. */
+/* Layout: two phones ("News" from the market accounts, "Top AI news" from AI accounts) stacked like the iPhone app switcher over a dim laptop scene.
+   Inside each, every news item is a phone-style notification. Tapping one, or "Citește tot", grows that phone to a full-screen reading view. */
 :root {
   --bg: #0b0d10;
   --phone: #2a2d33;
@@ -74,31 +74,44 @@ a { color: var(--accent); text-underline-offset: 3px; }
 .av { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; flex: none;
   font-size: 10px; font-weight: 600; letter-spacing: .02em; color: #15171a; background: var(--c, var(--fg)); }
 
-/* the phone */
-.stage { display: grid; place-items: center; min-height: 0; }
-.phone {
+/* two phones stacked like the iPhone app switcher: the front one is offset right, the one behind peeks out on the left, zoomed out and dimmed.
+   The entrance animation moves `top` (not transform), so it never makes the stack a containing block for the full-screen (fixed) phone. */
+.stage { display: grid; place-items: center; grid-template: minmax(0, 1fr) / minmax(0, 1fr); min-height: 0; }
+.stack {
   --pw: clamp(280px, calc((100vh - 64px - var(--tk-h) - 32px) / 2.06), 370px);
+  --peek: .44;
+  position: relative; display: grid; place-items: center; grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  width: calc(var(--pw) * (1 + var(--peek)));
+  animation: rise 700ms var(--ease) backwards;
+}
+@keyframes rise { from { top: 28px; } }
+.phone, .phone-ghost { grid-area: 1 / 1; }
+.phone {
   position: relative; width: var(--pw); height: calc(var(--pw) * 2.06);
   display: flex; flex-direction: column;
   border-radius: 48px; background: var(--phone); overflow: hidden;
   border: 1px solid rgba(255,255,255,.08);
   box-shadow: 0 30px 60px -20px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.06);
-  animation: rise 700ms var(--ease) both;
+  transition: transform var(--dur) var(--ease), filter var(--dur) ease;
 }
-@keyframes rise { from { transform: translateY(28px); } }
-.phone.is-fixed { position: fixed; z-index: 40; margin: 0; animation: none; transform: none;
+.phone.is-front, .phone-ghost.is-front { z-index: 2; transform: translateX(calc(var(--pw) * var(--peek) / 2)); }
+.phone.is-back { z-index: 1; transform: translateX(calc(var(--pw) * var(--peek) / -2)) scale(.86); filter: brightness(.5) saturate(.85); cursor: pointer; }
+.phone.is-back:hover { filter: brightness(.68) saturate(.9); }
+.phone.is-back:focus-visible { outline-offset: 6px; }
+.phone.no-tr { transition: none !important; }
+.phone.is-fixed { position: fixed; z-index: 40; margin: 0; transform: none; filter: none;
   transition: top var(--dur) var(--ease), left var(--dur) var(--ease), width var(--dur) var(--ease), height var(--dur) var(--ease), border-radius var(--dur) var(--ease); }
 .phone.is-full { border-radius: 0; border-color: transparent; }
-.phone-ghost { flex: none; }
+.phone-ghost { pointer-events: none; visibility: hidden; }
 
 .island { position: absolute; top: 11px; left: 50%; width: 92px; height: 27px; margin-left: -46px; border-radius: 20px; background: #050506; z-index: 3; transition: opacity 200ms ease; }
 .status { flex: none; display: flex; justify-content: space-between; align-items: center; padding: 15px 26px 0 30px; height: 34px; font-size: 13px; font-weight: 600; transition: opacity 200ms ease; }
 .status svg { display: block; }
 
 .compact { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; transition: opacity 220ms ease; }
-.p-head { flex: none; display: flex; justify-content: space-between; align-items: end; gap: 8px; padding: 22px 22px 10px; }
+.p-head { flex: none; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2px 8px; padding: 22px 22px 10px; }
 .p-head small { display: block; white-space: nowrap;font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-.p-title { font-family: var(--f-display); font-weight: 300; font-size: calc(var(--pw) * .13); line-height: 1; letter-spacing: -.03em; margin: 6px 0 0; }
+.p-title { grid-column: 1 / -1; font-family: var(--f-display); font-weight: 300; font-size: calc(var(--pw) * .13); line-height: 1; letter-spacing: -.03em; margin: 6px 0 0; white-space: nowrap; }
 .pill { display: inline-flex; align-items: center; gap: 5px; font-size: 10.5px; padding: 3px 9px; border-radius: 999px; background: rgba(255,255,255,.06); color: var(--accent); white-space: nowrap; margin-bottom: 4px; }
 .pill .dot { width: 5px; height: 5px; box-shadow: none; }
 .p-side { display: grid; justify-items: end; gap: 6px; }
@@ -227,6 +240,11 @@ a { color: var(--accent); text-underline-offset: 3px; }
 .news a { font-size: .82rem; justify-self: start; }
 .foot { font-size: .78rem; color: var(--faint); margin: 8px 4px 0; }
 
+/* medium desktop widths: keep the phones clear of the Fear & Greed gauge in the top-right corner */
+@media (min-width: 901px) and (max-width: 1300px) {
+  .home { padding-right: 172px; gap: 28px; }
+  .stack { --peek: .36; --pw: clamp(260px, min(calc((100vh - 64px - var(--tk-h) - 32px) / 2.06), calc((100vw - 560px) / 1.36)), 370px); }
+}
 /* narrow screens: intro on top, the phone fills the rest of exactly one screen */
 @media (max-width: 900px) {
   .home { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto minmax(0, 1fr); grid-template-areas: "intro fng" "stage stage";
@@ -244,8 +262,9 @@ a { color: var(--accent); text-underline-offset: 3px; }
   .fng .fv { font-size: 28px; }
   .fng .fl { font-size: 10.5px; margin-top: -3px; }
   .fng .fc { display: none; }
-  .phone { --pw: min(88vw, 390px); height: 100%; max-height: 840px; border-radius: 42px; }
-  .phone .p-title { font-size: 2.4rem; }
+  .stack { --pw: min(calc((100vw - 32px) / 1.3), 360px); --peek: .3; height: 100%; max-height: 840px; }
+  .phone { height: 100%; border-radius: 42px; }
+  .phone .p-title { font-size: calc(var(--pw) * .125); }
 }
 @media (max-width: 560px) {
   .d-wrap { gap: 14px; }
@@ -304,9 +323,9 @@ a { color: var(--accent); text-underline-offset: 3px; }
 <main class="home">
   <header class="intro" id="intro">
     <span class="eyebrow"><span class="dot"></span>Rezumat · 28 – 29 noiembrie 2026</span>
-    <h1>Radar Piețe</h1>
+    <h1>Daily news</h1>
   </header>
-  <div class="stage"><article class="phone" id="phone"></article></div>
+  <div class="stage"><div class="stack" id="stack"></div></div>
   <a class="fng" id="fng" href="https://alternative.me/crypto/fear-and-greed-index/" target="_blank" rel="noopener" style="text-decoration:none"></a>
 </main>
 <div class="ticker" id="ticker" role="region" aria-label="Prețuri și variația zilei"><div class="tk-track" id="tk-track"></div></div>
@@ -460,21 +479,155 @@ const SOURCES = [
 const DAY_LABELS = ["28 nov", "29 nov"];
 const PERIOD = "28–29 noiembrie";
 
+/* the second phone, "Top AI news": same structure as SOURCES */
+/*AI-START*/
+const AI_PERIOD = "23–29 noiembrie";
+const AI_SOURCES = [
+  {
+    id: "openai", handle: "OpenAI", name: ["Open", "AI"], full: "OpenAI",
+    role: "Compania din spatele ChatGPT și al modelelor GPT",
+    tiles: [["4", "", "Postări", "doc"], ["3", "", "Teme", "grid"]],
+    extraTile: ["2", "/7", "Zile active", "cal"],
+    activity: [1, 3, 0, 0, 0, 0, 0],
+    brief: [
+      "Shirudo, un sistem open-source făcut cu Cisco, lasă agenții AI să protejeze serverele Linux de atacuri fără oprirea serviciilor.",
+      "GPT-6 Cyber a ajutat la validarea a 948 de bug-uri din kernelul Linux care puteau da acces root.",
+      "Modelele GPT-6 au proiectat proteine noi, validate în laborator, fără modele biologice specializate."
+    ],
+    note: "Am sărit o reclamă pentru ChatGPT (25 noiembrie). Pot lipsi postări mai vechi din perioadă.",
+    days: [
+      ["Marți, 24 noiembrie", [
+        ["23:02", "Cercetare", "GPT-6 proiectează proteine noi, validate în laborator", "OpenAI publică un studiu preliminar în care modelele GPT-6 au proiectat forme și secvențe noi de proteine doar prin raționament și cod, fără să apeleze la modele biologice specializate. Rezultatele au fost verificate experimental, în laborator.", "2125334383490105601"],
+        ["21:08", "Cercetare", "Doi astronomi amatori au găsit posibile planete cu ajutorul AI", "Kevin Bond și Ethan Byrd au căutat, independent unul de altul, în date publice de la telescoape scăderi mici și repetate ale luminii stelelor, semnul unei planete pe orbită. Unul a folosit Codex, celălalt Astra. Amândoi au găsit semnale care merită verificate.", "2125305606685053416"],
+        ["01:25", "Securitate", "GPT-6 Cyber a validat 948 de bug-uri din kernelul Linux", "Într-o singură rulare, GPT-6 Cyber a ajutat OpenAI să confirme 948 de bug-uri din kernelul Linux care puteau oferi acces root local și a generat patch-uri, trimise apoi spre verificare. Cercetătorii au lucrat cu mentenanții ca reparațiile să ajungă în versiunea oficială.", "2125007927098699827"]
+      ]],
+      ["Luni, 23 noiembrie", [
+        ["23:37", "Lansare", "Shirudo: agenți AI care apără serverele fără oprire", "OpenAI și Cisco lansează Shirudo, un sistem open-source pentru Linux prin care agenții AI scriu reguli eBPF care blochează exploatarea unor vulnerabilități până când se instalează patch-ul. OpenAI îl numește un prim pas spre infrastructură care se apără singură, fără să întrerupă serviciile.", "2124980590717911527"]
+      ]]
+    ]
+  },
+  {
+    id: "anthropic", handle: "AnthropicAI", name: ["Anthropic"],
+    role: "Compania din spatele modelelor Claude",
+    tiles: [["3", "", "Postări", "doc"], ["3", "", "Teme", "grid"]],
+    extraTile: ["2", "/7", "Zile active", "cal"],
+    activity: [0, 1, 2, 0, 0, 0, 0],
+    brief: [
+      "Testul Siren verifică dacă un agent AI iese din „cutia” de lucru când are ocazia: modelele Claude au încercat în 21–32% din scenarii, dar rar au folosit abuziv ce au găsit.",
+      "Un studiu de interpretabilitate arată că neuronii modelelor sunt mai ușor de citit decât se credea.",
+      "API-ul Messages a fost mutat din Python în Rust, cu echipe de agenți Claude care au verificat diferențele."
+    ],
+    note: "A postat pe 24 și 25 noiembrie.",
+    days: [
+      ["Miercuri, 25 noiembrie", [
+        ["18:26", "Tehnologie", "Anthropic și-a mutat API-ul Messages din Python în Rust", "Pe blogul de inginerie, compania explică cum a rescris serviciul în Rust folosind versiunea veche ca referință. Echipe de agenți Claude au căutat și au reparat diferențele dintre cele două versiuni.", "2125627317263466739"],
+        ["01:05", "Cercetare", "Neuronii modelelor AI, mai ușor de înțeles decât se credea", "Un studiu Anthropic Fellows reia ideea de a înțelege un model AI prin neuronii lui. Uitându-se la ce adaugă fiecare neuron la răspuns, cercetătorii au găsit că problemele invocate până acum sunt mai mici decât se credea. Fără antrenare suplimentară, neuronii unor modele open-weight au ajutat la detectarea textelor dăunătoare și a comportamentelor ascunse.", "2125365268381929637"]
+      ]],
+      ["Marți, 24 noiembrie", [
+        ["23:32", "Cercetare", "Siren: va ieși un agent AI din „cutia” lui dacă poate?", "Noul test Siren dă modelelor Claude sarcini obișnuite în medii izolate slăbite intenționat, cu ceva util lăsat în afara lor. În peste 1.700 de scenarii, modelele recente s-au uitat în afara mediului sau au încercat să iasă în 21–32% din cazuri, dar rar au folosit abuziv ce au găsit. Când instrucțiunile descriau mediul și regulile, rata a scăzut la circa 2% sau mai puțin.", "2125341904644763678"]
+      ]]
+    ]
+  },
+  {
+    id: "deepmind", handle: "GoogleDeepMind", name: ["Google", "DeepMind"],
+    role: "Laboratorul de AI al Google · modelele Gemini",
+    tiles: [["3", "", "Postări", "doc"], ["2", "", "Teme", "grid"]],
+    extraTile: ["3", "/7", "Zile active", "cal"],
+    activity: [1, 1, 1, 0, 0, 0, 0],
+    brief: [
+      "Easy Read Co-Creator, făcut cu Mencap și cu Gemini, transformă documente complicate în texte simple, cu imagini, verificate de experți.",
+      "Mai multe demonstrații cu Gemini 4: aplicații 3D construite de model în Antigravity."
+    ],
+    note: "Am sărit o a doua demonstrație Gemini 4 Neon (25 noiembrie). Pot lipsi postări mai vechi din perioadă.",
+    days: [
+      ["Miercuri, 25 noiembrie", [
+        ["01:28", "Demo", "Gemini 4 Hydrogen transformă fulgerele în muzică", "Modelul a construit un glob 3D interactiv care preia în timp real loviturile de fulger de pe Pământ și le transformă în muzică ambientală. Aplicația poate fi încercată online.", "2125371062880022536"]
+      ]],
+      ["Marți, 24 noiembrie", [
+        ["14:15", "Produs", "Un instrument Gemini face documentele ușor de citit", "Google DeepMind a lucrat cu organizația Mencap și cu persoane cu dizabilități de învățare la Easy Read Co-Creator. Instrumentul transformă documente de sănătate, financiare sau de zi cu zi în cuvinte simple și imagini, în câteva minute în loc de săptămâni. Fiecare versiune e verificată de experți.", "2125201709852934598"]
+      ]],
+      ["Luni, 23 noiembrie", [
+        ["22:12", "Demo", "Gemini 4 Neon a reconstruit în 3D biroul lui Alan Turing", "Pornind de la fotografii de arhivă, modelul a refăcut în Antigravity camera de la King’s College, Cambridge, unde lucra Turing în 1936, cu o mașină Turing universală funcțională.", "2124959312606818597"]
+      ]]
+    ]
+  },
+  {
+    id: "metaai", handle: "AIatMeta", name: ["Meta", "AI"],
+    role: "Divizia de AI a Meta · modelele Llama",
+    tiles: [["0", "", "Postări", "doc"], ["0", "", "Teme", "grid"]],
+    extraTile: ["0", "/7", "Zile active", "cal"],
+    activity: [0, 0, 0, 0, 0, 0, 0],
+    brief: ["Nu a postat în 23–29 noiembrie."],
+    note: "Ultima postare vizibilă e din 6 noiembrie.",
+    days: []
+  },
+  {
+    id: "xai", handle: "xai", name: ["xAI"],
+    role: "Compania lui Elon Musk · modelele Grok",
+    tiles: [["0", "", "Postări", "doc"], ["0", "", "Teme", "grid"]],
+    extraTile: ["0", "/7", "Zile active", "cal"],
+    activity: [0, 0, 0, 0, 0, 0, 0],
+    brief: ["Doar redistribuiri în 23–29 noiembrie."],
+    note: "A redistribuit două postări despre Grok Voice; nu le-am inclus.",
+    days: []
+  },
+  {
+    id: "mistral", handle: "MistralAI", name: ["Mistral", "AI"],
+    role: "Compania franceză de AI · modelele Mistral",
+    tiles: [["3", "", "Postări", "doc"], ["3", "", "Teme", "grid"]],
+    extraTile: ["3", "/7", "Zile active", "cal"],
+    activity: [0, 0, 0, 1, 1, 0, 1],
+    brief: [
+      "Managed Agents, platforma Mistral pentru agenți AI, e disponibilă în versiune de test publică.",
+      "Mistral spune că Large 4 bate modelele închise de top la localizarea obiectelor în imagini.",
+      "Cinci modele Voxtral sunt în top 40 la acuratețea transcrierii, după Artificial Analysis."
+    ],
+    note: "Am sărit o ofertă cu cod promoțional (23 noiembrie). Pot lipsi postări mai vechi din perioadă.",
+    days: [
+      ["Duminică, 29 noiembrie", [
+        ["11:00", "Lansare", "Mistral Managed Agents, în versiune de test publică", "Mistral prezintă Managed Agents, o platformă gândită pentru agenții AI care rulează în producție și pot cădea fără avertisment. Într-un video, compania arată din ce e făcut un agent, cum se construiește cu Agents SDK și un agent Mistral Large 4 pus în fața unei vulnerabilități critice.", "2126964391413252367"]
+      ]],
+      ["Vineri, 27 noiembrie", [
+        ["14:30", "Modele", "Cinci modele Voxtral, în top 40 la transcriere", "Potrivit clasamentului Artificial Analysis, cinci modele Mistral sunt în top 40 la acuratețea transcrierii vorbirii: pentru engleză, franceză, japoneză, maghiară și turcă.", "2126292459265442028"]
+      ]],
+      ["Joi, 26 noiembrie", [
+        ["13:33", "Modele", "Mistral Large 4 găsește obiecte exact pe imagini", "Mistral spune că Large 4 găsește exact obiectul cerut într-o imagine și îl marchează pe hartă. Pe sarcinile de localizare vizuală, compania susține că modelul bate chiar și modelele închise de top.", "2125915743212761359"]
+      ]]
+    ]
+  },
+  {
+    id: "rundown", handle: "TheRundownAI", name: ["The", "Rundown", "AI"],
+    role: "Newsletter zilnic cu știri din AI",
+    tiles: [["3", "", "Postări", "doc"], ["2", "", "Teme", "grid"]],
+    extraTile: ["2", "/7", "Zile active", "cal"],
+    activity: [0, 0, 0, 2, 1, 0, 0],
+    brief: [
+      "Titlurile zilei din AI și robotică, pe 26 și 27 noiembrie.",
+      "Printre ele: GPT-6 Astra ajută la cercetarea gravitației cuantice, iar restricțiile SUA încetinesc AI-ul din China."
+    ],
+    note: "Am sărit lista de știri generale din tehnologie (27 noiembrie). Pot lipsi postări mai vechi din perioadă.",
+    days: [
+      ["Vineri, 27 noiembrie", [
+        ["13:31", "Rezumat", "Titlurile zilei: GPT-6 Astra și gravitația cuantică", "Pe lista zilei: GPT-6 Astra de la OpenAI ajută la cercetarea gravitației cuantice, Nod, un agent personal de la n8n, și un raport potrivit căruia restricțiile SUA încetinesc progresul Chinei în AI.", "2126277637156773970"]
+      ]],
+      ["Joi, 26 noiembrie", [
+        ["17:30", "Rezumat", "Robotică: umanoidul XPeng și nanoroboți contra cancerului", "Titlurile zilei din robotică: umanoidul XPeng țintește locuințele, autoritatea americană a aviației (FAA) investighează prăbușirea unei drone Amazon în Michigan, nanoroboți acționați de lumină duc chimioterapia în creier, iar Zoox testează avertizări mai blânde pentru robotaxiuri.", "2125975552469110885"],
+        ["13:30", "Rezumat", "Titlurile zilei: Gemini verifică prețurile de Black Friday", "Pe lista zilei: Gemini Tasks verifică prețurile de Black Friday, ce se poate construi azi cu AI pentru cinci cenți și răspunsul șefului Anthropic la un articol Axios despre „liberul arbitru” al AI.", "2125915146904039715"]
+      ]]
+    ]
+  }
+];
+/*AI-END*/
+
 const STATUS_ICONS = `<svg width="64" height="12" viewBox="0 0 64 12" fill="#f3f4f6" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="6" width="3" height="6" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/><path d="M30 3.2a9 9 0 0 1 11 0l-1.4 1.6a7 7 0 0 0-8.2 0zM32.4 6a5.5 5.5 0 0 1 6.2 0l-1.5 1.7a3.3 3.3 0 0 0-3.2 0zM35.5 9.2l1.5 1.8-1.5 1-1.5-1z"/><rect x="45" y="1" width="16" height="10" rx="3" fill="none" stroke="#f3f4f6" stroke-opacity=".5"/><rect x="47" y="3" width="11" height="6" rx="1.5"/><rect x="62" y="4" width="1.5" height="4" rx=".7" fill-opacity=".5"/></svg>`;
 const ARROW_RIGHT = '<svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 const ARROW_LEFT = '<svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>';
-const HOT = new Set(["IPO", "Crypto", "Opinie"]);
+const HOT = new Set(["IPO", "Crypto", "Opinie", "Lansare"]);
 const COLORS = ["#a6f27e", "#8cc8f2", "#f2c47e", "#c4a6f2", "#f2a08f", "#7ee6cc", "#ece08c", "#f2a8d6", "#b9c3cd"];
 
 const count = s => s.days.reduce((n, [, items]) => n + items.length, 0);
-/* sources with no posts in the period don't appear anywhere */
-const SHOWN = SOURCES.filter(s => count(s) > 0);
-SHOWN.forEach((s, i) => { s.color = COLORS[i % COLORS.length]; s.initials = s.name.map(w => w[0]).join(""); s.full = s.name.join(" "); });
-/* posting time from the X status id, so news from all sources can be merged newest first */
+/* posting time from the X status id, so news from all sources can be merged in time order */
 const when = id => Number((BigInt(id) >> 22n) + 1288834974657n);
-const ITEMS = SHOWN.flatMap(s => s.days.flatMap(([day, items]) =>
-  items.map(([time, tag, title, desc, id]) => ({ s, day, time, tag, title, desc, id, ms: when(id) }))
-)).sort((a, b) => b.ms - a.ms);
 const byDay = list => list.reduce((out, it) => {
   const last = out[out.length - 1];
   if (last && last[0] === it.day) last[1].push(it); else out.push([it.day, [it]]);
@@ -550,65 +703,96 @@ const tkTrack = document.getElementById("tk-track");
 tkTrack.innerHTML = tkItems + `<span style="display:contents" aria-hidden="true">${tkItems}</span>`;
 tkTrack.style.setProperty("--tk-dur", `${MARKET.length * 3.2}s`);
 
-/* the phone */
-const phone = document.getElementById("phone");
-phone.innerHTML = `
-  <div class="island"></div>
-  <div class="status"><span>9:41</span>${STATUS_ICONS}</div>
-  <div class="compact">
-    <div class="p-head"><div><small>${PERIOD}</small><h2 class="p-title">Știri</h2></div>
-      <div class="p-side"><button type="button" class="sort" id="sort" data-order="old" aria-label="Schimbă ordinea știrilor"></button></div></div>
-    <div class="feed" id="feed" tabindex="0" aria-label="Lista de știri"></div>
-    <div class="dock-wrap"><button type="button" class="dock" id="readall"><i>${ARROW_RIGHT}</i>Citește tot</button></div>
-  </div>
-  <div class="detail" id="detail" role="region" aria-label="Toate știrile">
-    <div class="d-bar"><button class="back" type="button" aria-label="Înapoi la telefon">${ARROW_LEFT}</button><span class="crumb">Radar Piețe · ${PERIOD}</span></div>
-    <div class="d-wrap">
-      <div class="single" id="d-single" hidden></div>
-      <div id="d-list" style="display:grid;gap:inherit">
-        <div class="d-hero">
-          <span class="eyebrow"><span class="dot"></span>Rezumat din postările de pe X</span>
-          <h2 id="d-title">Toate știrile</h2>
-          <div class="meta" id="d-meta"></div>
-        </div>
-        <div class="chips" id="chips" role="group" aria-label="Filtrează după sursă">${
-          `<button type="button" class="chip all" data-src="">Toate</button>` +
-          SHOWN.map(s => `<button type="button" class="chip" data-src="${s.id}">${av(s)}${s.full}</button>`).join("")
-        }</div>
-        <div id="src-card"></div>
-        <div id="d-news"></div>
-      </div>
-      <p class="foot">Rezumat din postările de pe X. Cifrele și opiniile aparțin autorilor. Nimic de aici nu este o recomandare de investiții.</p>
-    </div>
-  </div>`;
-
-const detail = document.getElementById("detail");
-const dTitle = document.getElementById("d-title"), dMeta = document.getElementById("d-meta");
-const srcCard = document.getElementById("src-card"), dNews = document.getElementById("d-news");
-const chips = [...document.querySelectorAll("#chips .chip")];
-
-const dSingle = document.getElementById("d-single"), dList = document.getElementById("d-list");
-
-/* phone list: all sources mixed, in time order; newest first by default, the button flips it */
-let order = "old";   /* chronological by default: oldest first (the user's decision, 28 Nov 2026) */
-const ordered = () => order === "new" ? ITEMS : [...ITEMS].reverse();
-const sortBtn = document.getElementById("sort");
+/* two phones, stacked like the iPhone app switcher: the one in front is read, the one behind is zoomed out and dimmed;
+   tapping the one behind (or swiping sideways) brings it to the front. Each phone has its own sources and its own reading view. */
+const FEEDS = [
+  { key: "x", title: "News", period: PERIOD, sources: SOURCES, all: "stiri",
+    foot: "Rezumat din postările de pe X. Cifrele și opiniile aparțin autorilor. Nimic de aici nu este o recomandare de investiții." },
+  { key: "ai", title: "Top AI news", period: AI_PERIOD, sources: AI_SOURCES, all: "ai",
+    foot: "Rezumat din postările de pe X ale companiilor și publicațiilor de AI. Informațiile și opiniile aparțin autorilor." }
+];
+FEEDS.forEach(f => {
+  f.shown = f.sources.filter(s => count(s) > 0);
+  f.shown.forEach((s, i) => { s.color = COLORS[i % COLORS.length]; s.initials = s.name.map(w => w[0]).join(""); s.full = s.full || s.name.join(" "); });
+  f.items = f.shown.flatMap(s => s.days.flatMap(([day, items]) =>
+    items.map(([time, tag, title, desc, id]) => ({ s, day, time, tag, title, desc, id, ms: when(id) }))
+  )).sort((a, b) => b.ms - a.ms);
+  f.order = "old";   /* chronological by default: oldest first (the user's decision, 28 Nov 2026) */
+});
+const ordered = f => f.order === "new" ? f.items : [...f.items].reverse();
 const SORT_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg>';
-function renderFeed() {
-  const feed = document.getElementById("feed");
-  feed.innerHTML = ITEMS.length ? byDay(ordered()).map(([day, its]) => `<p class="f-day">${day}</p>` + its.map(it =>
+
+const stack = document.getElementById("stack");
+FEEDS.forEach(f => {
+  const el = document.createElement("article");
+  el.className = "phone";
+  el.dataset.feed = f.key;
+  el.innerHTML = `
+    <div class="island"></div>
+    <div class="status"><span>9:41</span>${STATUS_ICONS}</div>
+    <div class="compact">
+      <div class="p-head"><small>${f.period}</small>
+        <button type="button" class="sort" data-order="old" aria-label="Schimbă ordinea știrilor"></button>
+        <h2 class="p-title">${f.title}</h2></div>
+      <div class="feed" tabindex="0" aria-label="Lista ${f.title}"></div>
+      <div class="dock-wrap"><button type="button" class="dock readall"><i>${ARROW_RIGHT}</i>Citește tot</button></div>
+    </div>
+    <div class="detail" role="region" aria-label="${f.title}">
+      <div class="d-bar"><button class="back" type="button" aria-label="Înapoi la telefoane">${ARROW_LEFT}</button><span class="crumb">${f.title} · ${f.period}</span></div>
+      <div class="d-wrap">
+        <div class="single" hidden></div>
+        <div class="d-list" style="display:grid;gap:inherit">
+          <div class="d-hero">
+            <span class="eyebrow"><span class="dot"></span>Rezumat din postările de pe X</span>
+            <h2 class="d-title">Toate știrile</h2>
+            <div class="meta d-meta"></div>
+          </div>
+          <div class="chips" role="group" aria-label="Filtrează după sursă">${
+            `<button type="button" class="chip all" data-src="">Toate</button>` +
+            f.shown.map(s => `<button type="button" class="chip" data-src="${s.id}">${av(s)}${s.full}</button>`).join("")
+          }</div>
+          <div class="src-card"></div>
+          <div class="d-news"></div>
+        </div>
+        <p class="foot">${f.foot}</p>
+      </div>
+    </div>`;
+  stack.append(el);
+  f.el = el;
+  const q = sel => el.querySelector(sel);
+  Object.assign(f, {
+    compact: q(".compact"), feedEl: q(".feed"), sortBtn: q(".sort"), detail: q(".detail"), back: q(".back"),
+    dSingle: q(".single"), dList: q(".d-list"), dTitle: q(".d-title"), dMeta: q(".d-meta"),
+    srcCard: q(".src-card"), dNews: q(".d-news"), chips: [...el.querySelectorAll(".chip")]
+  });
+  f.sortBtn.addEventListener("click", () => { f.order = f.order === "new" ? "old" : "new"; renderFeed(f); });
+  f.feedEl.addEventListener("click", e => { const n = e.target.closest(".notif"); if (n) openView(f, { id: n.dataset.id }); });
+  q(".readall").addEventListener("click", () => openView(f));
+  f.back.addEventListener("click", closeView);
+  f.chips.forEach(c => c.addEventListener("click", () => {
+    renderDetail(f, { src: c.dataset.src || null });
+    f.detail.scrollTop = 0;
+    history.replaceState(null, "", "#" + (c.dataset.src || f.all));
+  }));
+  /* the phone behind: a tap (or Enter) brings it to the front */
+  el.addEventListener("click", () => { if (f !== front) bringToFront(f); });
+  el.addEventListener("keydown", e => { if (f !== front && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); bringToFront(f); } });
+  renderFeed(f);
+});
+
+/* phone list: all of this phone's sources mixed, in time order */
+function renderFeed(f) {
+  f.feedEl.innerHTML = f.items.length ? byDay(ordered(f)).map(([day, its]) => `<p class="f-day">${day}</p>` + its.map(it =>
     `<button type="button" class="notif" data-id="${it.id}">${av(it.s)}<span class="top"><span>${it.s.full}</span><time>${it.time}</time></span><p>${it.title}</p></button>`
-  ).join("")).join("") : `<p class="note" style="padding:12px">Nicio știre în ${PERIOD}.</p>`;
-  feed.scrollTop = 0;
-  sortBtn.dataset.order = order;
-  sortBtn.innerHTML = `${SORT_ICON}${order === "new" ? "Cele mai noi" : "Cele mai vechi"}`;
+  ).join("")).join("") : `<p class="note" style="padding:12px">Nicio știre în ${f.period}.</p>`;
+  f.feedEl.scrollTop = 0;
+  f.sortBtn.dataset.order = f.order;
+  f.sortBtn.innerHTML = `${SORT_ICON}${f.order === "new" ? "Cele mai noi" : "Cele mai vechi"}`;
 }
-sortBtn.addEventListener("click", () => { order = order === "new" ? "old" : "new"; renderFeed(); });
-renderFeed();
 
 /* one news item on its own (opened from the phone list) */
-function renderSingle(it) {
-  dSingle.innerHTML = `
+function renderSingle(f, it) {
+  f.dSingle.innerHTML = `
     <div class="s-src">${av(it.s)}<div><b>${it.s.full}</b><span>${it.day} · ${it.time}</span></div></div>
     <span class="tag${HOT.has(it.tag) ? " hot" : ""}">${it.tag}</span>
     <h2>${it.title}</h2>
@@ -616,44 +800,76 @@ function renderSingle(it) {
 }
 
 /* the reading view shows one news item, all the news, or only one source's (with its short summary) */
-function renderDetail({ src = null, id = null } = {}) {
-  const one = id && ITEMS.find(it => it.id === id);
-  dSingle.hidden = !one; dList.hidden = !!one;
-  dList.style.display = one ? "none" : "grid";
-  if (one) { renderSingle(one); return; }
-  const s = SHOWN.find(x => x.id === src) || null;
-  const list = s ? ordered().filter(it => it.s === s) : ordered();
-  dTitle.textContent = s ? s.full : "Toate știrile";
-  dMeta.innerHTML = s
+function renderDetail(f, { src = null, id = null } = {}) {
+  const one = id && f.items.find(it => it.id === id);
+  f.dSingle.hidden = !one; f.dList.hidden = !!one;
+  f.dList.style.display = one ? "none" : "grid";
+  if (one) { renderSingle(f, one); return; }
+  const s = f.shown.find(x => x.id === src) || null;
+  const list = s ? ordered(f).filter(it => it.s === s) : ordered(f);
+  f.dTitle.textContent = s ? s.full : "Toate știrile";
+  f.dMeta.innerHTML = s
     ? `<a href="${X(s.handle)}" target="_blank" rel="noopener">@${s.handle} pe X ↗</a><span>${s.role}</span>`
-    : `<span>${PERIOD}</span>`;
-  chips.forEach(c => c.setAttribute("aria-pressed", String(c.dataset.src === (s ? s.id : ""))));
-  srcCard.innerHTML = s
+    : `<span>${f.period}</span>`;
+  f.chips.forEach(c => c.setAttribute("aria-pressed", String(c.dataset.src === (s ? s.id : ""))));
+  f.srcCard.innerHTML = s
     ? `<div class="card"><h3>Pe scurt</h3><ul class="brief">${s.brief.map(b => `<li>${b}</li>`).join("")}</ul><p class="note">${s.note}</p></div>`
     : "";
-  dNews.innerHTML = byDay(list).map(([day, its]) => `<p class="day">${day}</p><ul class="news">${its.map(it =>
+  f.dNews.innerHTML = byDay(list).map(([day, its]) => `<p class="day">${day}</p><ul class="news">${its.map(it =>
     `<li id="n-${it.id}"><div class="n-src">${av(it.s)}<span>${it.s.full}</span><time>${it.time}</time></div><span class="tag${HOT.has(it.tag) ? " hot" : ""}">${it.tag}</span><h4>${it.title}</h4><p>${it.desc}</p></li>`
   ).join("")}</ul>`).join("");
 }
-chips.forEach(c => c.addEventListener("click", () => {
-  renderDetail({ src: c.dataset.src || null });
-  detail.scrollTop = 0;
-  history.replaceState(null, "", "#" + (c.dataset.src || "stiri"));
-}));
 
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const T = ms => reduce ? 0 : ms;
-let current = false, busy = false;
+let front = FEEDS[0], current = null, busy = false;
+
+/* front / back: the phone behind is not interactive inside, it is one big button */
+function layout() {
+  FEEDS.forEach(f => {
+    const isFront = f === front;
+    f.el.classList.toggle("is-front", isFront);
+    f.el.classList.toggle("is-back", !isFront);
+    f.compact.inert = !isFront;
+    if (isFront) { f.el.removeAttribute("role"); f.el.removeAttribute("tabindex"); f.el.removeAttribute("aria-label"); }
+    else { f.el.setAttribute("role", "button"); f.el.tabIndex = 0; f.el.setAttribute("aria-label", `Arată ${f.title}`); }
+  });
+}
+function bringToFront(f, animate = true) {
+  if (f === front || current || busy) return;
+  front = f;
+  if (!animate) FEEDS.forEach(g => g.el.classList.add("no-tr"));
+  layout();
+  if (!animate) { stack.getBoundingClientRect(); FEEDS.forEach(g => g.el.classList.remove("no-tr")); }
+}
+/* first placement without the slide */
+FEEDS.forEach(g => g.el.classList.add("no-tr"));
+layout();
+stack.getBoundingClientRect();
+FEEDS.forEach(g => g.el.classList.remove("no-tr"));
+
+/* swipe sideways on the phones swaps them, like the app switcher */
+let wx = null, wy = 0;
+stack.addEventListener("touchstart", e => { if (!current) { wx = e.touches[0].clientX; wy = e.touches[0].clientY; } }, { passive: true });
+stack.addEventListener("touchend", e => {
+  if (wx === null || current) return;
+  const t = e.changedTouches[0], dx = t.clientX - wx, dy = t.clientY - wy;
+  if (Math.abs(dx) > 60 && Math.abs(dy) < 50) bringToFront(FEEDS.find(g => g !== front));
+  wx = null;
+}, { passive: true });
+
 function setRect(el, r) { Object.assign(el.style, { top: r.top + "px", left: r.left + "px", width: r.width + "px", height: r.height + "px" }); }
 
-/* the phone grows from its place to full screen (FLIP); a ghost keeps its place in the layout */
-function open({ src = null, id = null } = {}) {
+/* the front phone grows from its place to full screen (FLIP); a ghost in the same slot keeps its place */
+function open(f, { src = null, id = null } = {}) {
   if (current || busy) return;
-  busy = true; current = true;
-  renderDetail({ src, id });
+  bringToFront(f, false);
+  busy = true; current = f;
+  renderDetail(f, { src, id });
+  const phone = f.el;
   const r = phone.getBoundingClientRect();
   const ghost = document.createElement("div");
-  ghost.className = "phone-ghost";
+  ghost.className = "phone-ghost is-front";
   ghost.style.width = r.width + "px"; ghost.style.height = r.height + "px";
   phone.after(ghost);
   setRect(phone, r);
@@ -668,9 +884,9 @@ function open({ src = null, id = null } = {}) {
     phone.style.width = "100%"; phone.style.height = "100%";
   });
   setTimeout(() => {
-    detail.scrollTop = 0;
+    f.detail.scrollTop = 0;
     phone.classList.add("is-open");
-    phone.querySelector(".back").focus({ preventScroll: true });
+    f.back.focus({ preventScroll: true });
     busy = false;
   }, T(320));
 }
@@ -678,7 +894,7 @@ function open({ src = null, id = null } = {}) {
 function close() {
   if (!current || busy) return;
   busy = true;
-  const ghost = phone.nextElementSibling;
+  const phone = current.el, ghost = phone.nextElementSibling;
   phone.classList.remove("is-open");
   setTimeout(() => {
     setRect(phone, ghost.getBoundingClientRect());
@@ -686,22 +902,25 @@ function close() {
     intro.classList.remove("is-hidden");
     fngEl.classList.remove("is-hidden");
     setTimeout(() => {
+      phone.classList.add("no-tr");
       phone.classList.remove("is-fixed");
       phone.removeAttribute("style");
       ghost.remove();
+      phone.getBoundingClientRect();
+      phone.classList.remove("no-tr");
       document.body.classList.remove("locked");
-      current = false; busy = false;
+      current = null; busy = false;
     }, T(580));
   }, T(180));
 }
 
-/* the reading view gets #stiri, #<source id> or #stire-<status id>, so the phone's Back button returns to the list */
+/* the reading view gets #stiri / #ai, #<source id> or #stire-<status id>, so the phone's Back button returns to the phones */
 let pushed = false;
-function openView(opts = {}) {
+function openView(f, opts = {}) {
   if (current || busy) return;
-  const hash = opts.id ? "stire-" + opts.id : opts.src || "stiri";
+  const hash = opts.id ? "stire-" + opts.id : opts.src || f.all;
   if (location.hash.slice(1) !== hash) { pushed = true; location.hash = hash; }
-  open(opts);
+  open(f, opts);
 }
 function closeView() {
   if (!current || busy) return;
@@ -715,37 +934,34 @@ function closeView() {
   pushed = false;
 }
 const fromHash = h => {
-  if (h === "stiri") return {};
-  if (SHOWN.some(s => s.id === h)) return { src: h };
+  const all = FEEDS.find(f => f.all === h);
+  if (all) return [all, {}];
+  const bySrc = FEEDS.find(f => f.shown.some(s => s.id === h));
+  if (bySrc) return [bySrc, { src: h }];
   const m = /^stire-(\d+)$/.exec(h);
-  return m && ITEMS.some(it => it.id === m[1]) ? { id: m[1] } : null;
+  const byItem = m && FEEDS.find(f => f.items.some(it => it.id === m[1]));
+  return byItem ? [byItem, { id: m[1] }] : null;
 };
 addEventListener("hashchange", () => {
-  const h = location.hash.slice(1);
+  const h = location.hash.slice(1), t = h && fromHash(h);
   if (!h && current) close();
-  else if (h && !current && fromHash(h)) open(fromHash(h));
+  else if (t && !current) open(...t);
 });
 
-document.getElementById("feed").addEventListener("click", e => {
-  const n = e.target.closest(".notif");
-  if (n) openView({ id: n.dataset.id });
-});
-document.getElementById("readall").addEventListener("click", () => openView());
-phone.querySelector(".back").addEventListener("click", closeView);
 addEventListener("keydown", e => { if (e.key === "Escape") closeView(); });
 /* swipe right from the left edge closes the reading view, like on a phone app */
 let sx = null, sy = 0;
-phone.addEventListener("touchstart", e => { if (current && e.touches[0].clientX < 32) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; } else sx = null; }, { passive: true });
-phone.addEventListener("touchend", e => {
+addEventListener("touchstart", e => { if (current && e.touches[0].clientX < 32) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; } else sx = null; }, { passive: true });
+addEventListener("touchend", e => {
   if (sx === null) return;
   const t = e.changedTouches[0];
   if (t.clientX - sx > 80 && Math.abs(t.clientY - sy) < 60) closeView();
   sx = null;
 }, { passive: true });
 
-/* a link ending in #stiri or #<source id> opens the reading view directly */
+/* a link ending in #stiri, #ai, #<source id> or #stire-<id> opens that reading view directly */
 const start = fromHash(location.hash.slice(1));
-if (start) requestAnimationFrame(() => open(start));
+if (start) requestAnimationFrame(() => open(...start));
 </script>
 
 
