@@ -9,8 +9,8 @@ Setup (once per machine/container):
     pip install playwright && python -m playwright install --with-deps chromium
 
 Usage:
-    python3 scripts/x_collect.py --since 2026-11-27T00:00+02:00 CryptoAici realdanielnita ...
-    python3 scripts/x_collect.py --since 2026-11-23T00:00+02:00 --sources sources-ai.md
+    python3 scripts/x_collect.py --since 2026-11-28T00:00+02:00 --until 2026-11-29T00:00+02:00 CryptoAici realdanielnita ...
+    python3 scripts/x_collect.py --since 2026-11-28T00:00+02:00 --until 2026-11-29T00:00+02:00 --sources sources-ai.md
     (with no handles, reads them from .claude/skills/radar-piete/sources.md, or from the --sources file there)
 Writes JSON to stdout (or --out file). Only reads public pages; never logs in.
 """
@@ -53,7 +53,7 @@ MAIN_TEXT = """
 """
 
 
-def collect(page, handle, since):
+def collect(page, handle, since, until=None):
     page.goto(f"https://x.com/{handle}", wait_until="domcontentloaded", timeout=45000)
     try:
         page.wait_for_selector("article", timeout=20000)
@@ -72,7 +72,7 @@ def collect(page, handle, since):
         t = when(sid)
         if not pinned:
             oldest = t if oldest is None or t < oldest else oldest
-        if pinned or t < since:
+        if pinned or t < since or (until and t >= until):
             continue
         posts.append({"id": sid, "author": author, "repost": author.lower() != handle.lower(),
                       "utc": t.isoformat(timespec="minutes"), "preview": item["text"][:200]})
@@ -100,11 +100,13 @@ def collect(page, handle, since):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--since", required=True, help="start of the period, ISO with offset")
+    ap.add_argument("--until", help="end of the period (exclusive), ISO with offset; posts after it are left out")
     ap.add_argument("--out")
     ap.add_argument("--sources", default="sources.md", help="sources table in .claude/skills/radar-piete/ (sources-ai.md for the AI phone)")
     ap.add_argument("handles", nargs="*")
     args = ap.parse_args()
     since = datetime.fromisoformat(args.since).astimezone(timezone.utc)
+    until = datetime.fromisoformat(args.until).astimezone(timezone.utc) if args.until else None
     handles = args.handles or handles_from_sources(args.sources)
     results = []
     with sync_playwright() as pw:
@@ -114,7 +116,7 @@ def main():
         page = ctx.new_page()
         for h in handles:
             try:
-                results.append(collect(page, h, since))
+                results.append(collect(page, h, since, until))
             except Exception as e:
                 results.append({"handle": h, "error": f"{e.__class__.__name__}: {e}"[:300], "posts": []})
             print(f"{h}: {len(results[-1]['posts'])} posts" + (f" ({results[-1].get('error')})" if results[-1].get("error") else ""),
