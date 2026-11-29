@@ -111,7 +111,17 @@ def main():
     results = []
     with sync_playwright() as pw:
         # the full Chromium in new headless mode; the default headless shell gets an empty page from X
-        browser = pw.chromium.launch(headless=True, channel="chromium")
+        try:
+            browser = pw.chromium.launch(headless=True, channel="chromium")
+        except Exception:
+            # the installed Playwright may expect another Chromium build than the one preinstalled
+            # (cloud images ship one under PLAYWRIGHT_BROWSERS_PATH, e.g. /opt/pw-browsers): use the newest found
+            import glob, os
+            base = os.environ.get("PLAYWRIGHT_BROWSERS_PATH", "/opt/pw-browsers")
+            found = sorted(glob.glob(f"{base}/chromium-*/chrome-linux*/chrome") + glob.glob(f"{base}/chromium-*/chrome-win*/chrome.exe"))
+            if not found:
+                raise
+            browser = pw.chromium.launch(headless=True, executable_path=found[-1], args=["--headless=new"])
         ctx = browser.new_context(user_agent=UA, locale="en-US", viewport={"width": 1280, "height": 2000})
         page = ctx.new_page()
         for h in handles:
