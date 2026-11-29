@@ -322,7 +322,7 @@ a { color: var(--accent); text-underline-offset: 3px; }
 
 <main class="home">
   <header class="intro" id="intro">
-    <span class="eyebrow"><span class="dot"></span>Rezumat · 28 – 29 noiembrie 2026</span>
+    <span class="eyebrow"><span class="dot"></span>Rezumat · 28 noiembrie 2026</span>
     <h1>Daily news</h1>
   </header>
   <div class="stage"><div class="stack" id="stack"></div></div>
@@ -337,14 +337,14 @@ const SOURCES = [
     id: "cryptoaici", handle: "CryptoAici", name: ["Crypto", "Aici"],
     role: "Știri din economie, crypto, bursă și geopolitică",
     tiles: [["3", "", "Postări", "doc"], ["2", "", "Teme", "grid"]],
-    extraTile: ["1", "/2", "Zile active", "cal"],
-    activity: [3, 0],
+    extraTile: ["1", "/1", "Zile active", "cal"],
+    activity: [3],
     brief: [
       "Sâmbătă dimineață, WLFI, tokenul proiectului asociat familiei Trump, a scăzut cu peste 53% într-o oră pe piața contractelor perpetue.",
       "Justin Sun, fondatorul TRON, acuză World Liberty Financial că și-a fraudat investitorii și cere delistarea WLFI și a stablecoinului USD1. Acuzațiile nu sunt confirmate independent.",
       "Autoritățile americane au închis United Fidelity Bank, o bancă cu active de circa 6 miliarde de dolari."
     ],
-    note: "Nu a postat pe 29 noiembrie, până la ora verificării (09:00).",
+    note: "A postat sâmbătă, 28 noiembrie.",
     days: [
       ["Sâmbătă, 28 noiembrie", [
         ["09:45", "Crypto", "Justin Sun acuză World Liberty Financial de fraudă", "Fondatorul TRON acuză proiectul crypto asociat familiei Trump că și-a fraudat investitorii și cere platformelor să delisteze tokenul WLFI și stablecoinul USD1. Sun spune că membrii echipei șterg masiv postări și comunicări. WLFI scade cu 45% în ziua respectivă, iar USD1 și-a pierdut paritatea cu dolarul. Acuzațiile nu au fost confirmate independent.", "2126583337263194490"],
@@ -357,23 +357,23 @@ const SOURCES = [
     id: "realdanielnita", handle: "realdanielnita", name: ["Daniel", "Nita"],
     role: "Analist: crypto și bursa americană",
     tiles: [["0", "", "Postări", "doc"], ["0", "", "Afișări max.", "live"]],
-    extraTile: ["0", "/2", "Zile active", "cal"],
-    activity: [0, 0],
-    brief: ["Nu a postat nimic în 28–29 noiembrie, până la ora verificării."],
-    note: "Nicio postare (nici răspunsuri) în 28–29 noiembrie, până la 09:00. Ultima e din 27 noiembrie.",
+    extraTile: ["0", "/1", "Zile active", "cal"],
+    activity: [0],
+    brief: ["Nu a postat nimic în 28 noiembrie, până la ora verificării."],
+    note: "Nicio postare (nici răspunsuri) pe 28 noiembrie. Ultima e din 27 noiembrie.",
     days: []
   },
   {
     id: "andreibratucu", handle: "andreibratucu", name: ["Andrei", "Bratucu"],
     role: "Crypto, TradFi și macro · CryptoVineri",
     tiles: [["1", "", "Postări", "doc"], ["32", "", "Răspunsuri max.", "grid"]],
-    extraTile: ["1", "/2", "Zile active", "cal"],
-    activity: [1, 0],
+    extraTile: ["1", "/1", "Zile active", "cal"],
+    activity: [1],
     brief: [
       "O singură postare scurtă, de sâmbătă dimineață, fără analize lungi.",
       "A glumit că e „încă o zi frumoasă” în crypto, citând o postare despre o scădere de la 0,997 la 0,95."
     ],
-    note: "Nu a postat pe 29 noiembrie, până la ora verificării (09:00).",
+    note: "O singură postare pe 28 noiembrie; am sărit o repostare.",
     days: [
       ["Sâmbătă, 28 noiembrie", [
         ["10:54", "Crypto", "„Încă o zi frumoasă ca vremea de afară în crypto”", "Mesaj ironic de dimineață, cu o citare a unei postări care arată o scădere de la 0,997 la 0,95.", "2126600718589030453"]
@@ -383,20 +383,17 @@ const SOURCES = [
   {
     id: "blmihnea", handle: "blmihnea", name: ["BL", "Mihnea"],
     role: "Crypto din 2017 · educație",
-    tiles: [["5", "", "Postări", "doc"], ["1", "", "Meme", "grid"]],
-    extraTile: ["2", "/2", "Zile active", "cal"],
-    activity: [4, 1],
+    tiles: [["4", "", "Postări", "doc"], ["1", "", "Meme", "grid"]],
+    extraTile: ["2", "/1", "Zile active", "cal"],
+    activity: [4],
     brief: [
       "Avertizează că o monedă care a scăzut mult nu e automat ieftină: dacă nimeni nu o folosește, poate fi supraevaluată și la 8 cenți.",
-      "Cere perspectivă: acum 10 ani ETH era între 6 și 10 dolari, iar azi e declarat „mort” la 1.600 de dolari.",
       "Ironizează World Liberty Financial, care pune pe seama Binance închiderea forțată a pozițiilor după prăbușirea WLFI.",
-      "Spune că timeline-ul a ajuns un grafic scris în cuvinte: nu mai trebuie să verifici prețul."
+      "Spune că timeline-ul a ajuns un grafic scris în cuvinte: nu mai trebuie să verifici prețul.",
+      "Râde de „strategia câștigătoare”: să nu faci nimic."
     ],
     note: "Am lăsat deoparte un GIF fără comentariu propriu (citarea unei postări despre sentimentul din 2018–2020).",
     days: [
-      ["Duminică, 29 noiembrie", [
-        ["02:21", "Opinie", "ETH „mort” la 1.600 $? Contează perspectiva", "Acum 10 ani, ETH intra în decembrie într-un interval de 6–10 dolari. Mihnea întreabă cine ar fi crezut atunci că peste 10 ani ETH va fi declarat mort la 1.600 de dolari și cum ne-am simți dacă peste încă 10 ani am vedea postări pesimiste la 30–40 de mii pe monedă.", "2126833874697138291"]
-      ]],
       ["Sâmbătă, 28 noiembrie", [
         ["16:30", "Crypto", "Timeline-ul, un grafic scris în cuvinte", "Spune că nu mai e nevoie să verifici prețul: e de ajuns să derulezi 1–2 minute prin timeline ca să știi exact unde e piața.", "2126685104277799262"],
         ["16:21", "Crypto", "„Cinema”: WLFI dă vina pe Binance", "Comentează ironic explicația World Liberty Financial despre pozițiile WLFI închise automat de Binance: întâi o vânzare de 20 de milioane care duce prețul la -50% și declanșează închideri forțate pe burse, apoi încercarea de a da vina pe burse. Nota comunității X de sub postarea WLFI spune că Binance a reacționat la volatilitatea extremă.", "2126682989018902616"],
@@ -409,23 +406,23 @@ const SOURCES = [
     id: "chifoicristian", handle: "ChifoiCristian", name: ["Cristian", "Chifoi"],
     role: "Rapoarte săptămânale de piață · The Liquidity Map",
     tiles: [["0", "", "Postări", "doc"], ["10", "k", "S&P 500 în 2028", "grid"]],
-    extraTile: ["0", "/2", "Zile active", "cal"],
-    activity: [0, 0],
-    brief: ["Nu a postat nimic în 28–29 noiembrie."],
-    note: "Nicio postare în 28–29 noiembrie. Ultima e din 23 noiembrie.",
+    extraTile: ["0", "/1", "Zile active", "cal"],
+    activity: [0],
+    brief: ["Nu a postat nimic în 28 noiembrie."],
+    note: "Nicio postare pe 28 noiembrie. Ultima e din 23 noiembrie.",
     days: []
   },
   {
     id: "misterspread", handle: "MisterSpread", name: ["Mister", "Spread"],
     role: "Trader de peste 16 ani: FX, indici și BTC · ParadigmShift",
     tiles: [["2", "", "Postări", "doc"], ["2", "", "Meme", "grid"]],
-    extraTile: ["1", "/2", "Zile active", "cal"],
-    activity: [2, 0],
+    extraTile: ["1", "/1", "Zile active", "cal"],
+    activity: [2],
     brief: [
       "Sâmbătă a ironizat de două ori prăbușirea WLFI, tokenul proiectului asociat familiei Trump.",
       "Prima dată citând Coin Bureau despre vânzarea a 12.121 ETH de către un portofel legat de World Liberty, a doua oară cu un meme despre pozițiile închise de Binance."
     ],
-    note: "Nu a postat pe 29 noiembrie, până la ora verificării (09:00).",
+    note: "A postat sâmbătă, 28 noiembrie; am sărit repostările. Pot lipsi postări mai vechi din perioadă.",
     days: [
       ["Sâmbătă, 28 noiembrie", [
         ["16:48", "Crypto", "Meme: „Binance a închis pozițiile WLFI”", "Răspunde explicației World Liberty Financial despre pozițiile WLFI închise automat de Binance cu un meme în care un grup de oameni râde la gluma „Binance a închis pozițiile perpetue WLFI”. Nota comunității X spune că Binance a reacționat la volatilitatea extremă, după vânzarea de ETH cu pierdere de 19 milioane de dolari.", "2126689741709963653"],
@@ -437,29 +434,24 @@ const SOURCES = [
     id: "stefanstoean", handle: "stefanstoean", name: ["Stefan", "Stoean"],
     role: "Co-fondator Pigli",
     tiles: [["0", "", "Postări", "doc"], ["66", "k $", "Prag de trend", "grid"]],
-    extraTile: ["0", "/2", "Zile active", "cal"],
-    activity: [0, 0],
-    brief: ["Nu a postat nimic în 28–29 noiembrie, până la ora verificării."],
-    note: "Nicio postare în 28–29 noiembrie, până la 09:00. Ultima e din 27 noiembrie.",
+    extraTile: ["0", "/1", "Zile active", "cal"],
+    activity: [0],
+    brief: ["Nu a postat nimic în 28 noiembrie, până la ora verificării."],
+    note: "Nicio postare pe 28 noiembrie. Ultima e din 27 noiembrie.",
     days: []
   },
   {
     id: "hobincus", handle: "hobincus", name: ["Alexandru", "Hobincu"],
     role: "Trader · Market Opportunist",
-    tiles: [["3", "", "Postări", "doc"], ["3", "luni", "Schimbare de piață", "grid"]],
-    extraTile: ["2", "/2", "Zile active", "cal"],
-    activity: [1, 2],
+    tiles: [["1", "", "Postări", "doc"], ["38", "mld $", "Piață tokenizată", "grid"]],
+    extraTile: ["2", "/1", "Zile active", "cal"],
+    activity: [1],
     brief: [
       "Crede că Trump a accelerat, fără să vrea, tokenizarea piețelor: piața urmărită de el a crescut de la aproape 2 miliarde la începutul lui 2025 la 38 de miliarde.",
-      "Observă că piața s-a schimbat puternic pe la jumătatea lui 2025: strategiile bune de dinainte merg acum prost, iar cele slabe au început să facă profit.",
-      "Concluzia lui: „alpha decay” e real, iar schimbările de piață durează cam 2–3 luni."
+      "Spune că, odată cu piața deschisă 24/7, a observat deja schimbări în tiparele de tranzacționare."
     ],
-    note: "A postat în ambele zile.",
+    note: "O singură postare pe 28 noiembrie. Pot lipsi postări mai vechi din perioadă.",
     days: [
-      ["Duminică, 29 noiembrie", [
-        ["01:49", "Piață", "Piața s-a schimbat la jumătatea lui 2025", "În strategiile pe care le rulează vede doar două tipuri: unele care mergeau prost înainte de mijlocul lui 2025 și acum fac profit, altele care mergeau foarte bine și acum sunt în cel mai mare drawdown, poate în degradare completă. Trage două concluzii: „alpha decay” e real, iar schimbările de piață durează cam 2–3 luni, așa că metrici pe 3 luni ar ajuta la scoaterea la timp a strategiilor care se degradează.", "2126825876029690149"],
-        ["00:46", "Opinie", "Un podcast de trading pe care îl recomandă", "Spune că nu e de obicei fan al podcasturilor de trading, pentru că se concentrează pe persoană, dar recomandă unul cu Linda, pe care o consideră deja o legendă, pentru că e chiar despre trading.", "2126809919613538763"]
-      ]],
       ["Sâmbătă, 28 noiembrie", [
         ["09:31", "Opinie", "Tokenizarea piețelor, accelerată de Trump", "Spune că a început să adune date la începutul lui 2025, când piața tokenizată era aproape de 2 miliarde, iar acum a ajuns la 38 de miliarde. A observat deja schimbări în tiparele de tranzacționare din cauza pieței deschise 24/7 și se simte ca în 2017, când Bitcoin era aproape de 100 $.", "2126579819366294005"]
       ]]
@@ -469,152 +461,89 @@ const SOURCES = [
     id: "gbuhnici", handle: "gbuhnici", name: ["George", "Buhnici"],
     role: "Jurnalist din 1997 · tehnologie, inovație, sustenabilitate",
     tiles: [["0", "", "Postări", "doc"], ["662", "K", "Urmăritori", "grid"]],
-    extraTile: ["0", "/2", "Zile active", "cal"],
-    activity: [0, 0],
-    brief: ["Nu a postat despre piețe în 28–29 noiembrie."],
+    extraTile: ["0", "/1", "Zile active", "cal"],
+    activity: [0],
+    brief: ["Nu a postat despre piețe în 28 noiembrie."],
     note: "Singura postare din perioadă e un link spre o melodie, fără legătură cu piețele.",
     days: []
   }
 ];
-const DAY_LABELS = ["28 nov", "29 nov"];
-const PERIOD = "28–29 noiembrie";
+const DAY_LABELS = ["28 nov"];
+const PERIOD = "28 noiembrie";
 
 /* the second phone, "Top AI news": same structure as SOURCES */
 /*AI-START*/
-const AI_PERIOD = "23–29 noiembrie";
+const AI_PERIOD = "28 noiembrie";
 const AI_SOURCES = [
   {
     id: "openai", handle: "OpenAI", name: ["Open", "AI"], full: "OpenAI",
     role: "Compania din spatele ChatGPT și al modelelor GPT",
-    tiles: [["4", "", "Postări", "doc"], ["3", "", "Teme", "grid"]],
-    extraTile: ["2", "/7", "Zile active", "cal"],
-    activity: [1, 3, 0, 0, 0, 0, 0],
-    brief: [
-      "Shirudo, un sistem open-source făcut cu Cisco, lasă agenții AI să protejeze serverele Linux de atacuri fără oprirea serviciilor.",
-      "GPT-6 Cyber a ajutat la validarea a 948 de bug-uri din kernelul Linux care puteau da acces root.",
-      "Modelele GPT-6 au proiectat proteine noi, validate în laborator, fără modele biologice specializate."
-    ],
-    note: "Am sărit o reclamă pentru ChatGPT (25 noiembrie). Pot lipsi postări mai vechi din perioadă.",
-    days: [
-      ["Marți, 24 noiembrie", [
-        ["23:02", "Cercetare", "GPT-6 proiectează proteine noi, validate în laborator", "OpenAI publică un studiu preliminar în care modelele GPT-6 au proiectat forme și secvențe noi de proteine doar prin raționament și cod, fără să apeleze la modele biologice specializate. Rezultatele au fost verificate experimental, în laborator.", "2125334383490105601"],
-        ["21:08", "Cercetare", "Doi astronomi amatori au găsit posibile planete cu ajutorul AI", "Kevin Bond și Ethan Byrd au căutat, independent unul de altul, în date publice de la telescoape scăderi mici și repetate ale luminii stelelor, semnul unei planete pe orbită. Unul a folosit Codex, celălalt Astra. Amândoi au găsit semnale care merită verificate.", "2125305606685053416"],
-        ["01:25", "Securitate", "GPT-6 Cyber a validat 948 de bug-uri din kernelul Linux", "Într-o singură rulare, GPT-6 Cyber a ajutat OpenAI să confirme 948 de bug-uri din kernelul Linux care puteau oferi acces root local și a generat patch-uri, trimise apoi spre verificare. Cercetătorii au lucrat cu mentenanții ca reparațiile să ajungă în versiunea oficială.", "2125007927098699827"]
-      ]],
-      ["Luni, 23 noiembrie", [
-        ["23:37", "Lansare", "Shirudo: agenți AI care apără serverele fără oprire", "OpenAI și Cisco lansează Shirudo, un sistem open-source pentru Linux prin care agenții AI scriu reguli eBPF care blochează exploatarea unor vulnerabilități până când se instalează patch-ul. OpenAI îl numește un prim pas spre infrastructură care se apără singură, fără să întrerupă serviciile.", "2124980590717911527"]
-      ]]
-    ]
+    tiles: [["0", "", "Postări", "doc"], ["0", "", "Teme", "grid"]],
+    extraTile: ["0", "/1", "Zile active", "cal"],
+    activity: [0],
+    brief: ["Nu a postat nimic pe 28 noiembrie."],
+    note: "Nicio postare pe 28 noiembrie (sâmbătă).",
+    days: []
   },
   {
     id: "anthropic", handle: "AnthropicAI", name: ["Anthropic"],
     role: "Compania din spatele modelelor Claude",
-    tiles: [["3", "", "Postări", "doc"], ["3", "", "Teme", "grid"]],
-    extraTile: ["2", "/7", "Zile active", "cal"],
-    activity: [0, 1, 2, 0, 0, 0, 0],
-    brief: [
-      "Testul Siren verifică dacă un agent AI iese din „cutia” de lucru când are ocazia: modelele Claude au încercat în 21–32% din scenarii, dar rar au folosit abuziv ce au găsit.",
-      "Un studiu de interpretabilitate arată că neuronii modelelor sunt mai ușor de citit decât se credea.",
-      "API-ul Messages a fost mutat din Python în Rust, cu echipe de agenți Claude care au verificat diferențele."
-    ],
-    note: "A postat pe 24 și 25 noiembrie.",
-    days: [
-      ["Miercuri, 25 noiembrie", [
-        ["18:26", "Tehnologie", "Anthropic și-a mutat API-ul Messages din Python în Rust", "Pe blogul de inginerie, compania explică cum a rescris serviciul în Rust folosind versiunea veche ca referință. Echipe de agenți Claude au căutat și au reparat diferențele dintre cele două versiuni.", "2125627317263466739"],
-        ["01:05", "Cercetare", "Neuronii modelelor AI, mai ușor de înțeles decât se credea", "Un studiu Anthropic Fellows reia ideea de a înțelege un model AI prin neuronii lui. Uitându-se la ce adaugă fiecare neuron la răspuns, cercetătorii au găsit că problemele invocate până acum sunt mai mici decât se credea. Fără antrenare suplimentară, neuronii unor modele open-weight au ajutat la detectarea textelor dăunătoare și a comportamentelor ascunse.", "2125365268381929637"]
-      ]],
-      ["Marți, 24 noiembrie", [
-        ["23:32", "Cercetare", "Siren: va ieși un agent AI din „cutia” lui dacă poate?", "Noul test Siren dă modelelor Claude sarcini obișnuite în medii izolate slăbite intenționat, cu ceva util lăsat în afara lor. În peste 1.700 de scenarii, modelele recente s-au uitat în afara mediului sau au încercat să iasă în 21–32% din cazuri, dar rar au folosit abuziv ce au găsit. Când instrucțiunile descriau mediul și regulile, rata a scăzut la circa 2% sau mai puțin.", "2125341904644763678"]
-      ]]
-    ]
+    tiles: [["0", "", "Postări", "doc"], ["0", "", "Teme", "grid"]],
+    extraTile: ["0", "/1", "Zile active", "cal"],
+    activity: [0],
+    brief: ["Nu a postat nimic pe 28 noiembrie."],
+    note: "Nicio postare pe 28 noiembrie (sâmbătă).",
+    days: []
   },
   {
     id: "deepmind", handle: "GoogleDeepMind", name: ["Google", "DeepMind"],
     role: "Laboratorul de AI al Google · modelele Gemini",
-    tiles: [["3", "", "Postări", "doc"], ["2", "", "Teme", "grid"]],
-    extraTile: ["3", "/7", "Zile active", "cal"],
-    activity: [1, 1, 1, 0, 0, 0, 0],
-    brief: [
-      "Easy Read Co-Creator, făcut cu Mencap și cu Gemini, transformă documente complicate în texte simple, cu imagini, verificate de experți.",
-      "Mai multe demonstrații cu Gemini 4: aplicații 3D construite de model în Antigravity."
-    ],
-    note: "Am sărit o a doua demonstrație Gemini 4 Neon (25 noiembrie). Pot lipsi postări mai vechi din perioadă.",
-    days: [
-      ["Miercuri, 25 noiembrie", [
-        ["01:28", "Demo", "Gemini 4 Hydrogen transformă fulgerele în muzică", "Modelul a construit un glob 3D interactiv care preia în timp real loviturile de fulger de pe Pământ și le transformă în muzică ambientală. Aplicația poate fi încercată online.", "2125371062880022536"]
-      ]],
-      ["Marți, 24 noiembrie", [
-        ["14:15", "Produs", "Un instrument Gemini face documentele ușor de citit", "Google DeepMind a lucrat cu organizația Mencap și cu persoane cu dizabilități de învățare la Easy Read Co-Creator. Instrumentul transformă documente de sănătate, financiare sau de zi cu zi în cuvinte simple și imagini, în câteva minute în loc de săptămâni. Fiecare versiune e verificată de experți.", "2125201709852934598"]
-      ]],
-      ["Luni, 23 noiembrie", [
-        ["22:12", "Demo", "Gemini 4 Neon a reconstruit în 3D biroul lui Alan Turing", "Pornind de la fotografii de arhivă, modelul a refăcut în Antigravity camera de la King’s College, Cambridge, unde lucra Turing în 1936, cu o mașină Turing universală funcțională.", "2124959312606818597"]
-      ]]
-    ]
+    tiles: [["0", "", "Postări", "doc"], ["0", "", "Teme", "grid"]],
+    extraTile: ["0", "/1", "Zile active", "cal"],
+    activity: [0],
+    brief: ["Nu a postat nimic pe 28 noiembrie."],
+    note: "Nicio postare pe 28 noiembrie (sâmbătă).",
+    days: []
   },
   {
     id: "metaai", handle: "AIatMeta", name: ["Meta", "AI"],
     role: "Divizia de AI a Meta · modelele Llama",
     tiles: [["0", "", "Postări", "doc"], ["0", "", "Teme", "grid"]],
-    extraTile: ["0", "/7", "Zile active", "cal"],
-    activity: [0, 0, 0, 0, 0, 0, 0],
-    brief: ["Nu a postat în 23–29 noiembrie."],
-    note: "Ultima postare vizibilă e din 6 noiembrie.",
+    extraTile: ["0", "/1", "Zile active", "cal"],
+    activity: [0],
+    brief: ["Nu a postat nimic pe 28 noiembrie."],
+    note: "Nicio postare pe 28 noiembrie (sâmbătă).",
     days: []
   },
   {
     id: "xai", handle: "xai", name: ["xAI"],
     role: "Compania lui Elon Musk · modelele Grok",
     tiles: [["0", "", "Postări", "doc"], ["0", "", "Teme", "grid"]],
-    extraTile: ["0", "/7", "Zile active", "cal"],
-    activity: [0, 0, 0, 0, 0, 0, 0],
-    brief: ["Doar redistribuiri în 23–29 noiembrie."],
-    note: "A redistribuit două postări despre Grok Voice; nu le-am inclus.",
+    extraTile: ["0", "/1", "Zile active", "cal"],
+    activity: [0],
+    brief: ["Nu a postat nimic pe 28 noiembrie."],
+    note: "Nicio postare pe 28 noiembrie (sâmbătă).",
     days: []
   },
   {
     id: "mistral", handle: "MistralAI", name: ["Mistral", "AI"],
     role: "Compania franceză de AI · modelele Mistral",
-    tiles: [["3", "", "Postări", "doc"], ["3", "", "Teme", "grid"]],
-    extraTile: ["3", "/7", "Zile active", "cal"],
-    activity: [0, 0, 0, 1, 1, 0, 1],
-    brief: [
-      "Managed Agents, platforma Mistral pentru agenți AI, e disponibilă în versiune de test publică.",
-      "Mistral spune că Large 4 bate modelele închise de top la localizarea obiectelor în imagini.",
-      "Cinci modele Voxtral sunt în top 40 la acuratețea transcrierii, după Artificial Analysis."
-    ],
-    note: "Am sărit o ofertă cu cod promoțional (23 noiembrie). Pot lipsi postări mai vechi din perioadă.",
-    days: [
-      ["Duminică, 29 noiembrie", [
-        ["11:00", "Lansare", "Mistral Managed Agents, în versiune de test publică", "Mistral prezintă Managed Agents, o platformă gândită pentru agenții AI care rulează în producție și pot cădea fără avertisment. Într-un video, compania arată din ce e făcut un agent, cum se construiește cu Agents SDK și un agent Mistral Large 4 pus în fața unei vulnerabilități critice.", "2126964391413252367"]
-      ]],
-      ["Vineri, 27 noiembrie", [
-        ["14:30", "Modele", "Cinci modele Voxtral, în top 40 la transcriere", "Potrivit clasamentului Artificial Analysis, cinci modele Mistral sunt în top 40 la acuratețea transcrierii vorbirii: pentru engleză, franceză, japoneză, maghiară și turcă.", "2126292459265442028"]
-      ]],
-      ["Joi, 26 noiembrie", [
-        ["13:33", "Modele", "Mistral Large 4 găsește obiecte exact pe imagini", "Mistral spune că Large 4 găsește exact obiectul cerut într-o imagine și îl marchează pe hartă. Pe sarcinile de localizare vizuală, compania susține că modelul bate chiar și modelele închise de top.", "2125915743212761359"]
-      ]]
-    ]
+    tiles: [["0", "", "Postări", "doc"], ["0", "", "Teme", "grid"]],
+    extraTile: ["0", "/1", "Zile active", "cal"],
+    activity: [0],
+    brief: ["Nu a postat nimic pe 28 noiembrie."],
+    note: "Nicio postare pe 28 noiembrie (sâmbătă).",
+    days: []
   },
   {
     id: "rundown", handle: "TheRundownAI", name: ["The", "Rundown", "AI"],
     role: "Newsletter zilnic cu știri din AI",
-    tiles: [["3", "", "Postări", "doc"], ["2", "", "Teme", "grid"]],
-    extraTile: ["2", "/7", "Zile active", "cal"],
-    activity: [0, 0, 0, 2, 1, 0, 0],
-    brief: [
-      "Titlurile zilei din AI și robotică, pe 26 și 27 noiembrie.",
-      "Printre ele: GPT-6 Astra ajută la cercetarea gravitației cuantice, iar restricțiile SUA încetinesc AI-ul din China."
-    ],
-    note: "Am sărit lista de știri generale din tehnologie (27 noiembrie). Pot lipsi postări mai vechi din perioadă.",
-    days: [
-      ["Vineri, 27 noiembrie", [
-        ["13:31", "Rezumat", "Titlurile zilei: GPT-6 Astra și gravitația cuantică", "Pe lista zilei: GPT-6 Astra de la OpenAI ajută la cercetarea gravitației cuantice, Nod, un agent personal de la n8n, și un raport potrivit căruia restricțiile SUA încetinesc progresul Chinei în AI.", "2126277637156773970"]
-      ]],
-      ["Joi, 26 noiembrie", [
-        ["17:30", "Rezumat", "Robotică: umanoidul XPeng și nanoroboți contra cancerului", "Titlurile zilei din robotică: umanoidul XPeng țintește locuințele, autoritatea americană a aviației (FAA) investighează prăbușirea unei drone Amazon în Michigan, nanoroboți acționați de lumină duc chimioterapia în creier, iar Zoox testează avertizări mai blânde pentru robotaxiuri.", "2125975552469110885"],
-        ["13:30", "Rezumat", "Titlurile zilei: Gemini verifică prețurile de Black Friday", "Pe lista zilei: Gemini Tasks verifică prețurile de Black Friday, ce se poate construi azi cu AI pentru cinci cenți și răspunsul șefului Anthropic la un articol Axios despre „liberul arbitru” al AI.", "2125915146904039715"]
-      ]]
-    ]
+    tiles: [["0", "", "Postări", "doc"], ["0", "", "Teme", "grid"]],
+    extraTile: ["0", "/1", "Zile active", "cal"],
+    activity: [0],
+    brief: ["Nu a postat nimic pe 28 noiembrie."],
+    note: "Nicio postare pe 28 noiembrie (sâmbătă).",
+    days: []
   }
 ];
 /*AI-END*/
@@ -671,14 +600,14 @@ fetch("https://api.alternative.me/fng/?limit=1").then(r => r.json()).then(j => {
 /* market ticker: [symbol, last price, change % for the day]; prices keep the decimals they were quoted with.
    The block between the markers is rewritten by preturi-radar.ps1 on every run. */
 /*MARKET-START*/
-const MARKET_TIME = "29 nov, 09:05";
+const MARKET_TIME = "29 nov, 22:17";
 const MARKET = [
-  ["BTCUSDT", "59490.01", 0.20],
-  ["ETHUSDT", "1649.31", 0.12],
-  ["CHEXUSDT", "0.007165", -0.68],
-  ["ARBUSDT", "0.1114", -0.09],
-  ["LINKUSDT", "9.234", 2.08],
-  ["HYPEUSDT", "62.900", 0.22],
+  ["BTCUSDT", "60384.59", 1.70],
+  ["ETHUSDT", "1667.18", 1.20],
+  ["CHEXUSDT", "0.006996", -3.02],
+  ["ARBUSDT", "0.1113", -0.18],
+  ["LINKUSDT", "9.262", 2.39],
+  ["HYPEUSDT", "65.470", 4.32],
   ["AMD", "424.54", 4.56],
   ["SP500", "7297.49", 1.60],
   ["MSFT", "492.85", 0.60],
