@@ -38,8 +38,15 @@ def get_json(url):
 def quote(src, ident):
     """Return (last, reference) where reference is the day's open or the previous close."""
     if src == "binance":
-        k = get_json(f"https://api.binance.com/api/v3/klines?symbol={ident}&interval=1d&limit=1")
-        return float(k[0][4]), float(k[0][1])
+        # api.binance.com refuses some regions (cloud servers in the US get HTTP 451);
+        # data-api.binance.vision is Binance's public market-data mirror with the same data
+        for host in ("api.binance.com", "data-api.binance.vision"):
+            try:
+                k = get_json(f"https://{host}/api/v3/klines?symbol={ident}&interval=1d&limit=1")
+                return float(k[0][4]), float(k[0][1])
+            except Exception:
+                if host == "data-api.binance.vision":
+                    raise
     if src == "gate":
         k = get_json(f"https://api.gateio.ws/api/v4/spot/candlesticks?currency_pair={ident}&interval=1d&limit=1")
         return float(k[0][2]), float(k[0][5])
