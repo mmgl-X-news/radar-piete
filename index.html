@@ -322,7 +322,7 @@ a { color: var(--accent); text-underline-offset: 3px; }
 
 <main class="home">
   <header class="intro" id="intro">
-    <span class="eyebrow"><span class="dot"></span>Rezumat · 29 noiembrie 2026</span>
+    <span class="eyebrow"><span class="dot"></span>Rezumat · 30 noiembrie 2026</span>
     <h1>Daily news</h1>
   </header>
   <div class="stage"><div class="stack" id="stack"></div></div>
@@ -336,96 +336,72 @@ const SOURCES = [
   {
     id: "cryptoaici", handle: "CryptoAici", name: ["Crypto", "Aici"],
     role: "Știri din economie, crypto, bursă și geopolitică",
-    tiles: [["0", "", "Postări", "doc"], ["0", "", "Teme", "grid"]],
-    extraTile: ["0", "/1", "Zile active", "cal"],
-    activity: [0],
-    brief: ["Nu a postat nimic în 29 noiembrie."],
-    note: "Nicio postare pe 29 noiembrie (duminică).",
-    days: []
+    tiles: [["3", "", "Postări", "doc"], ["3", "", "Teme", "grid"]],
+    extraTile: ["1", "/1", "Zile active", "cal"],
+    activity: [3],
+    brief: ["Anthropic ar fi compromis un standard criptografic anti-cuantic, potrivit The Guardian (neconfirmat).", "Germania (BSI) monitorizează afirmațiile lui Musk despre RSA-2048, fără confirmare.", "Tesla +5,22% la 414,04 dolari pe zvonul fuziunii cu SpaceX (neconfirmat)."],
+    note: "A postat de 3 ori pe 30 noiembrie. Pot lipsi postări mai vechi din perioadă.",
+    days: [["Luni, 30 noiembrie", [["22:00", "Tehnologie", "Anthropic ar fi spart un standard criptografic anti-cuantic", "Potrivit The Guardian, citat de CryptoAici, Anthropic se pregătește să anunțe că a compromis un standard criptografic important, conceput să reziste inclusiv atacurilor cu calculatoare cuantice. Dacă se confirmă, ar putea afecta securitatea cibernetică și infrastructura financiară. Detaliile tehnice rămân neclare.", "2127493034421928008"], ["16:08", "Geopolitică", "Germania monitorizează afirmațiile lui Musk despre RSA-2048", "Agenția germană de securitate cibernetică (BSI) spune că știe de afirmațiile lui Elon Musk potrivit cărora criptarea RSA-2048 ar putea fi spartă și urmărește discuțiile. BSI nu a confirmat că standardul a fost compromis.", "2127404461559631897"], ["15:48", "Companii", "Tesla crește pe zvonul unei fuziuni cu SpaceX", "Acțiunile Tesla au închis la 414,04 dolari, +5,22%, după informații că ar putea fuziona cu SpaceX până la finalul anului, integral prin schimb de acțiuni. Informația nu a fost confirmată independent.", "2127399313630228705"]]]]
   },
   {
     id: "realdanielnita", handle: "realdanielnita", name: ["Daniel", "Nita"],
     role: "Analist: crypto și bursa americană",
-    tiles: [["0", "", "Postări", "doc"], ["0", "", "Teme", "grid"]],
-    extraTile: ["0", "/1", "Zile active", "cal"],
-    activity: [0],
-    brief: ["Nu a postat nimic util despre piețe în 29 noiembrie."],
-    note: "A postat o dată pe 29 noiembrie: anunț că videoclipul „Pulsul pieței” apare luni seara (are vocea răgușită din cauza răcelii). Sărit: nu conține știri de piață.",
-    days: []
+    tiles: [["2", "", "Postări", "doc"], ["2", "", "Teme", "grid"]],
+    extraTile: ["1", "/1", "Zile active", "cal"],
+    activity: [2],
+    brief: ["Ediție video despre NVIDIA, BTC/ETH după 8 săptămâni pe roșu și Tesla–SpaceX.", "Avertisment: cardurile crypto nu garantează anonimat fiscal în fața ANAF."],
+    note: "A postat de 2 ori pe 30 noiembrie.",
+    days: [["Luni, 30 noiembrie", [["19:24", "Video", "Pulsul pieței: NVIDIA, Bitcoin/Ethereum, Tesla–SpaceX", "Daniel anunță ediția video „Pulsul pieței”: NVIDIA într-o săptămână decisivă (Jensen Huang în fața Congresului SUA), Bitcoin și Ethereum după opt săptămâni consecutive pe roșu, divergența dintre Wall Street și crypto și zvonurile fuziunii Tesla–SpaceX.", "2127453727334252686"], ["11:40", "Opinie", "Cardurile crypto și ANAF", "Daniel avertizează că retragerile repetate de numerar cu carduri crypto pot atrage atenția ANAF, pentru că autoritățile pot corela conturi, exchange-uri și carduri. Crypto nu înseamnă anonimat fiscal; detaliile sunt într-un reel.", "2127336867276153209"]]]]
   },
   {
     id: "andreibratucu", handle: "andreibratucu", name: ["Andrei", "Bratucu"],
     role: "Crypto, TradFi și macro · CryptoVineri",
-    tiles: [["1", "", "Postări", "doc"], ["1", "", "Teme", "grid"]],
+    tiles: [["2", "", "Postări", "doc"], ["2", "", "Teme", "grid"]],
     extraTile: ["1", "/1", "Zile active", "cal"],
-    activity: [1],
-    brief: ["Andrei se întreabă, în glumă, când au mai închis BTC și ETH opt săptămâni consecutive pe roșu; încă neconfirmat până seara."],
-    note: "Singura postare din 29 noiembrie.",
-    days: [
-      ["Duminică, 29 noiembrie", [
-        ["10:02", "Crypto", "BTC și ETH, 8 săptămâni la rând pe roșu?", "Andrei îl întreabă pe Grok când a fost ultima dată când BTC și ETH au închis opt săptămâni consecutive în scădere. Precizează că aceasta nu este încă confirmată până seara, deci e doar un exercițiu de istorie.", "2126949792571900312"]
-      ]]
-    ]
+    activity: [2],
+    brief: ["8 săptămâni consecutive roșii pentru BTC și ETH, a doua oară după 2022.", "Live la 19:00 despre închiderea de lună și AI vs. criptare."],
+    note: "A postat de 6 ori; sărite: o postare repetată (anunțul live), un repost, o imagine fără text și un citat fără context.",
+    days: [["Luni, 30 noiembrie", [["12:39", "Opinie", "4 ani de la lansarea ChatGPT", "Andrei amintește că acum 4 ani, de ziua lui, a fost lansat ChatGPT și spune că lumea s-a schimbat ireversibil.", "2127351737157837136"], ["10:40", "Live", "Live la 19:00: 8 săptămâni roșii și AI vs. criptare", "Andrei notează că BTC și ETH au 8 săptămâni consecutive roșii (s-a mai întâmplat o singură dată, în 2022), că e închidere de lună și că există dramă legată de posibilitatea ca AI să spargă criptarea. Discută LIVE la 19:00 la Follow The Money.", "2127321790498193747"]]]]
   },
   {
     id: "blmihnea", handle: "blmihnea", name: ["BL", "Mihnea"],
     role: "Crypto din 2017 · educație",
-    tiles: [["4", "", "Postări", "doc"], ["2", "", "Teme", "grid"]],
+    tiles: [["3", "", "Postări", "doc"], ["3", "", "Teme", "grid"]],
     extraTile: ["1", "/1", "Zile active", "cal"],
-    activity: [4],
-    brief: ["Mihnea cere „perspectivă”: în urmă cu 10 ani ETH era la 6–10 $, iar acum unii îl declară mort la 1.600 $.", "Se întreabă dacă lansarea rețelei TRON rezistente la calculatoarele cuantice în mai puțin de 30 de zile este reală sau doar marketing.", "Comentează pe scurt un calendar crypto al săptămânii (LIT, ZRO, ENA, LDO) și o lecție de risc luată de la cazinouri."],
-    note: "A postat duminică; sărite repostările (2). Mai multe sunt meme-uri sau citate comentate pe scurt.",
-    days: [
-      ["Duminică, 29 noiembrie", [
-        ["16:24", "Crypto", "LIT, deja inclus în preț?", "Mihnea întreabă dacă știrile din calendarul săptămânii sunt deja reflectate în prețul LIT (Lighter). Citează un calendar crypto: LayerZero își lansează propriul L1 și DEX pe 30 noiembrie, Ethena adaugă utilitate pentru ENA în Ethena Pay, iar Lido are apel cu deținătorii de tokeni pe 3 decembrie. Nu își dă propria părere.", "2127046168496529784"],
-        ["14:41", "Crypto", "TRON: rețea rezistentă la calculatoare cuantice în sub 30 de zile?", "Mihnea se întreabă dacă TRX chiar va avea până la sfârșitul anului o rețea rezistentă la atacuri cuantice sau a fost doar marketing din partea lui Justin Sun. Citează o postare din august a TRON DAO, care ținta finalizarea upgrade-ului până la final de an.", "2127020111441625149"],
-        ["13:17", "Opinie", "Lecție de risc de la cazinouri", "Mihnea recomandă o postare despre managementul riscului: cazinoul scade limitele de pariere ale celui care câștigă constant și nu le ridică niciodată. Comentariul lui e scurt: „sfat bun”.", "2126998948162474009"],
-        ["02:21", "Opinie", "ETH la 1.600 $: contează perspectiva", "Acum 10 ani, ETH intra în decembrie între 6 și 10 $. Mihnea întreabă dacă cineva ar fi crezut atunci că peste 10 ani ETH va fi declarat mort la 1.600 $ și cum ar fi dacă în alți 10 ani ar vedea postări bearish la 30–40.000 $. Concluzia: perspectiva e importantă.", "2126833874697138291"]
-      ]]
-    ]
+    activity: [3],
+    brief: ["Lighter (LIT) și HYPE, comparate ca potențial.", "Săptămână record pentru cardurile crypto: peste 50 mil. dolari.", "Sfat: păstrează lichiditatea, nu alerga după monede care explodează."],
+    note: "A postat de 6 ori; sărite 3 repostări.",
+    days: [["Luni, 30 noiembrie", [["23:59", "Crypto", "Lighter, LIT și HYPE", "Mihnea crede că Lighter (LIT) are mult potențial neevaluat după ultimele mutări și se întreabă dacă LIT va lua zona retail, iar HYPE instituționalii și balenele. Se întreabă și unde se încadrează Variational. Pornește de la o postare despre lansarea aplicației Lighter în SUA.", "2127523020172403169"], ["21:03", "Crypto", "Cardurile crypto, în creștere în bear market", "Mihnea comentează un grafic Blockworks: săptămână record pentru cardurile crypto, peste 50 de milioane de dolari cheltuiți, cu maxime istorice la EtherFi Cash, Plasma One și Ethena Pay. Spune că e prima piață bear în care produsele prind tracțiune indiferent de preț.", "2127478725495181701"], ["16:44", "Opinie", "Nu lupta cu monedele care explodează", "Despre EVAA și monede similare: Mihnea spune că mulți ajung la aceeași concluzie („a crescut prea mult, deci scade”), dar jucători mari pot controla oferta. Recomandă ignorarea unor astfel de mișcări dacă nu ai intrat devreme și protejarea lichidității, într-o piață cu lichiditate subțire.", "2127413546824700240"]]]]
   },
   {
     id: "chifoicristian", handle: "ChifoiCristian", name: ["Cristian", "Chifoi"],
     role: "Rapoarte săptămânale de piață · The Liquidity Map",
-    tiles: [["1", "", "Postări", "doc"], ["1", "", "Teme", "grid"]],
-    extraTile: ["1", "/1", "Zile active", "cal"],
-    activity: [1],
-    brief: ["Cristian compară reacțiile de acum cu cele din 2023, când lumea se temea de dobânzi mari și recesiune."],
-    note: "A postat o dată, duminică.",
-    days: [
-      ["Duminică, 29 noiembrie", [
-        ["11:26", "Opinie", "2023 vs. acum: comportamentul uman", "Cristian spune că postările lui de acum adună 50–200 de mii de vizualizări, ca cele din 2023, când se temea toată lumea de dobânzi și randamente mari. Reia o postare din 2023 în care susținea că NDQ a avut randament de 1.100% în 5 ani de dobânzi mari și îndemna să înveți ciclurile.", "2126970967524298764"]
-      ]]
-    ]
+    tiles: [["0", "", "Postări", "doc"], ["0", "", "Teme", "grid"]],
+    extraTile: ["0", "/1", "Zile active", "cal"],
+    activity: [0],
+    brief: ["Nu a postat nimic util în 30 noiembrie."],
+    note: "A postat o dată pe 30 noiembrie un citat scurt despre BTC, fără context. Sărit.",
+    days: []
   },
   {
     id: "misterspread", handle: "MisterSpread", name: ["Mister", "Spread"],
     role: "Trader de peste 16 ani: FX, indici și BTC · ParadigmShift",
-    tiles: [["1", "", "Postări", "doc"], ["1", "", "Teme", "grid"]],
+    tiles: [["3", "", "Postări", "doc"], ["3", "", "Teme", "grid"]],
     extraTile: ["1", "/1", "Zile active", "cal"],
-    activity: [1],
-    brief: ["Mister Spread spune că „guru” vor folosi o nouă scuză dacă BTC scade în continuare, în loc să își asume poziționarea greșită.", "Citează o informație (Solid Intel): MSTR iese din indicii MSCI globali la închiderea pieței americane din 30 noiembrie."],
-    note: "A postat 3 ori; sărite repostarea (1) și o postare personală despre sală.",
-    days: [
-      ["Duminică, 29 noiembrie", [
-        ["19:02", "Crypto", "MSTR ieșit din indicii MSCI și scuza „guru”", "Mister Spread anticipează că unii analiști vor folosi o nouă scuză dacă BTC continuă să scadă, în loc să-și recunoască poziționarea greșită din ultimele luni; ar fi trebuit să urmeze prețul și lichiditatea. Citează Solid Intel: Strategy (MSTR) va fi scoasă din indicii globali MSCI la închiderea piețelor americane pe 30 noiembrie.", "2127085873585922154"]
-      ]]
-    ]
+    activity: [3],
+    brief: ["Bounce-ul de săptămâna trecută: relief rally, nu bottom.", "EURJPY: ținte la 170 și 165, invalidare peste 177.", "Și-a atribuit semnalul pe băncile regionale (KRE) din 19 noiembrie."],
+    note: "A postat de 3 ori pe 30 noiembrie.",
+    days: [["Luni, 30 noiembrie", [["18:50", "Opinie", "Gluma cu „fast feed-ul lui Trump”", "Mister Spread glumește că a plătit 100.000 de dolari pe lună pentru fast feed-ul lui Trump, apoi spune că de fapt modelul lui macro, de preț și timp a semnalat băncile regionale americane pe 19 noiembrie, cu 8 zile înainte ca United Fidelity să fie închisă.", "2127445226612531498"], ["16:01", "Piață", "EURJPY: țintă de 400–900 pips în jos", "EURJPY săptămânal a coborât sub Kumo după o distribuție între 182 și 187,65. Ținte: 170 (circa 400 pips, februarie–martie 2027) și 165 (circa 900 pips, aprilie–mai). Invalidare: închidere săptămânală peste 177.", "2127402576807092311"], ["12:05", "Piață", "ParadigmWeekly: bounce-ul a fost relief rally", "Concluzia lui: bounce-ul din săptămâna trecută a fost un relief rally în rezistență, nu un bottom (cel puțin nu încă). Nivelurile pentru SP500, DXY, Bitcoin și Ethereum sunt în ediția ParadigmWeekly.", "2127343208761860513"]]]]
   },
   {
     id: "stefanstoean", handle: "stefanstoean", name: ["Stefan", "Stoean"],
     role: "Co-fondator Pigli",
-    tiles: [["2", "", "Postări", "doc"], ["1", "", "Teme", "grid"]],
+    tiles: [["2", "", "Postări", "doc"], ["2", "", "Teme", "grid"]],
     extraTile: ["1", "/1", "Zile active", "cal"],
     activity: [2],
-    brief: ["Ștefan spune că abia peste 66.000 $ pe BTC își schimbă așteptările; sub acest nivel structura rămâne bearish.", "Urmărește NFP (consens ~90.000 de locuri de muncă), Fed pe 8–9 decembrie și CPI pe 10 decembrie.", "A deschis un long pe ETH pe un cont de prop trading, cu risc mic."],
-    note: "A postat de două ori. Părțile promoționale (cont OKX, reducere la evaluări prop trading) sărite.",
-    days: [
-      ["Duminică, 29 noiembrie", [
-        ["17:01", "Crypto", "Long pe ETH, cu risc mic", "Ștefan a executat un long pe ETH pe un cont de prop trading. Motivul: zona a reacționat deja bullish de două ori și vrea să fie poziționat dacă o face și a treia oară, dar cu risc foarte mic. Spune că nu încearcă să ghicească bottom-ul cu tot contul.", "2127055461031546958"],
-        ["15:14", "Crypto", "Când își revine piața crypto? BTC trebuie să urce peste 66.000 $", "Ștefan spune că nivelul care îi schimbă așteptările este 66.000 $ pe BTC; sub el structura pe termen mediu e bearish. Ultimul minim a venit după informația că SEC investighează posibile probleme contabile la Nvidia, iar SPX500 și-a revenit, BTC nu. Scenariul pozitiv ar fi încheierea anchetei fără probleme materiale; în cel negativ rămâne deschisă ținta de 50.000 $. Urmează NFP (consens ~90.000 de locuri), Fed pe 8–9 decembrie și CPI pe 10 decembrie.", "2127028402204942636"]
-      ]]
-    ]
+    brief: ["Fără bottom confirmat în crypto, cât timp USDT.D rămâne peste 8%.", "BTC în triunghi, direcție neclară.", "Pigli: 5 mil. RON vânzări, următoarea etapă lansarea internațională."],
+    note: "A postat de 2 ori; din a doua postare a fost sărită partea promoțională (OKX).",
+    days: [["Luni, 30 noiembrie", [["12:25", "Companii", "Pigli: 5 milioane RON vânzări", "Ștefan spune că Pigli a atins 5 milioane de RON în vânzări și a generat recompense de 245.000 RON. Următorii pași: lansare în Europa și Asia, apoi listarea monedei. Spune că proiectul a fost construit cu muncă și fonduri proprii, cu investiție de puțin peste 200k $ și evaluare de peste 2,5 milioane EUR, iar ținta următoare e „Pigli bearmarket killer”.", "2127348202365968838"], ["11:38", "Crypto", "Fără semn de bottom: USDT.D peste 8%", "Ștefan spune că nu există încă un comportament care să confirme un bottom crypto. USDT.D reacționează doar din rezistență, iar nivelul cheie rămâne 8%. BTC e într-un triunghi, fără direcție clară. Așteaptă pe intervale mari, tranzacționează setup-uri pe cele mici; pentru bullish vrea USDT.D sub 8% și BTC ieșind clar din structură.", "2127336502459814030"]]]]
   },
   {
     id: "hobincus", handle: "hobincus", name: ["Alexandru", "Hobincu"],
@@ -433,13 +409,9 @@ const SOURCES = [
     tiles: [["1", "", "Postări", "doc"], ["1", "", "Teme", "grid"]],
     extraTile: ["1", "/1", "Zile active", "cal"],
     activity: [1],
-    brief: ["Alexandru observă că strategiile algoritmice din comunitatea lui s-au schimbat radical în jurul mijlocului lui 2025."],
-    note: "A postat 3 ori. Sărite: o postare despre EGLD și una cu un podcast recomandat (fără conținut de piață).",
-    days: [
-      ["Duminică, 29 noiembrie", [
-        ["01:49", "Tehnologie", "Alpha decay în strategiile algoritmice", "Alexandru spune că piața s-a schimbat puternic în jurul mijlocului lui 2025: strategiile care mergeau prost înainte merg acum bine, iar cele care mergeau bine par acum în cea mai proastă perioadă (posibil degradare completă). Concluzia lui: alpha decay există, iar schimbările de piață durează 2–3 luni, deci metrici pe 3 luni ar ajuta la scoaterea la timp a strategiilor în declin.", "2126825876029690149"]
-      ]]
-    ]
+    brief: ["Întrebare către algo traderi despre cel mai bun indicator de volatilitate."],
+    note: "A postat o dată pe 30 noiembrie.",
+    days: [["Luni, 30 noiembrie", [["12:32", "Opinie", "Ce instrument de volatilitate folosiți în algo trading?", "Alexandru întreabă comunitatea de algo traderi ce instrument de măsurare a volatilității preferă: ADX cu ATR, Donchian sau chiar VIX. Vrea să afle avantajele și dezavantajele fiecăruia.", "2127349997586841664"]]]]
   },
   {
     id: "gbuhnici", handle: "gbuhnici", name: ["George", "Buhnici"],
@@ -447,27 +419,28 @@ const SOURCES = [
     tiles: [["0", "", "Postări", "doc"], ["0", "", "Teme", "grid"]],
     extraTile: ["0", "/1", "Zile active", "cal"],
     activity: [0],
-    brief: ["Nu a postat nimic în 29 noiembrie."],
-    note: "Nicio postare pe 29 noiembrie (duminică).",
+    brief: ["Nu a postat nimic util despre piețe în 30 noiembrie."],
+    note: "A postat de 2 ori: o promoție OKX cu link de afiliere și un episod despre longevitate, fără legătură cu piețele. Sărite.",
     days: []
   }
 ];
-const DAY_LABELS = ["29 nov"];
-const PERIOD = "29 noiembrie";
+
+const DAY_LABELS = ["30 nov"];
+const PERIOD = "30 noiembrie";
 
 /* the second phone, "Top AI news": same structure as SOURCES */
 /*AI-START*/
-const AI_PERIOD = "29 noiembrie";
+const AI_PERIOD = "30 noiembrie";
 const AI_SOURCES = [
   {
     id: "openai", handle: "OpenAI", name: ["Open", "AI"], full: "OpenAI",
     role: "Compania din spatele ChatGPT și al modelelor GPT",
-    tiles: [["0", "", "Postări", "doc"], ["0", "", "Teme", "grid"]],
-    extraTile: ["0", "/1", "Zile active", "cal"],
-    activity: [0],
-    brief: ["Nu a postat nimic în 29 noiembrie."],
-    note: "Nicio postare pe 29 noiembrie (duminică).",
-    days: []
+    tiles: [["1", "", "Postări", "doc"], ["1", "", "Teme", "grid"]],
+    extraTile: ["1", "/1", "Zile active", "cal"],
+    activity: [1],
+    brief: ["OpenAI propune principii pentru controlul uman asupra AI și limite pentru superinteligență."],
+    note: "A postat o dată pe 30 noiembrie.",
+    days: [["Luni, 30 noiembrie", [["20:48", "Cercetare", "OpenAI: oamenii trebuie să rămână în control", "OpenAI propune două principii pentru viitorul AI: oamenii trebuie să rămână în control, iar AI-ul trebuie să extindă potențialul uman, nu să diminueze capacitatea de decizie. Compania spune că de aceea trebuie construită AI mai inteligentă, dar și puse limite superinteligenței.", "2127474840118702200"]]]]
   },
   {
     id: "anthropic", handle: "AnthropicAI", name: ["Anthropic"],
@@ -475,8 +448,8 @@ const AI_SOURCES = [
     tiles: [["0", "", "Postări", "doc"], ["0", "", "Teme", "grid"]],
     extraTile: ["0", "/1", "Zile active", "cal"],
     activity: [0],
-    brief: ["Nu a postat nimic în 29 noiembrie."],
-    note: "Nicio postare pe 29 noiembrie (duminică).",
+    brief: ["Nu a postat nimic în 30 noiembrie."],
+    note: "Nicio postare pe 30 noiembrie.",
     days: []
   },
   {
@@ -485,8 +458,8 @@ const AI_SOURCES = [
     tiles: [["0", "", "Postări", "doc"], ["0", "", "Teme", "grid"]],
     extraTile: ["0", "/1", "Zile active", "cal"],
     activity: [0],
-    brief: ["Nu a postat nimic în 29 noiembrie."],
-    note: "Nicio postare pe 29 noiembrie (duminică).",
+    brief: ["Nu a postat nimic în 30 noiembrie."],
+    note: "Nicio postare pe 30 noiembrie.",
     days: []
   },
   {
@@ -495,8 +468,8 @@ const AI_SOURCES = [
     tiles: [["0", "", "Postări", "doc"], ["0", "", "Teme", "grid"]],
     extraTile: ["0", "/1", "Zile active", "cal"],
     activity: [0],
-    brief: ["Nu a postat nimic în 29 noiembrie."],
-    note: "Nicio postare pe 29 noiembrie (duminică).",
+    brief: ["Nu a postat nimic în 30 noiembrie."],
+    note: "Nicio postare pe 30 noiembrie.",
     days: []
   },
   {
@@ -505,8 +478,8 @@ const AI_SOURCES = [
     tiles: [["0", "", "Postări", "doc"], ["0", "", "Teme", "grid"]],
     extraTile: ["0", "/1", "Zile active", "cal"],
     activity: [0],
-    brief: ["Nu a postat nimic în 29 noiembrie."],
-    note: "Nicio postare pe 29 noiembrie (duminică).",
+    brief: ["Nu a postat nimic propriu în 30 noiembrie."],
+    note: "A apărut doar un repost (Cursor devine Grok Build). Sărit.",
     days: []
   },
   {
@@ -515,23 +488,19 @@ const AI_SOURCES = [
     tiles: [["1", "", "Postări", "doc"], ["1", "", "Teme", "grid"]],
     extraTile: ["1", "/1", "Zile active", "cal"],
     activity: [1],
-    brief: ["Mistral promovează Managed Agents, acum în previzualizare publică."],
-    note: "A postat o dată pe 29 noiembrie.",
-    days: [
-      ["Duminică, 29 noiembrie", [
-        ["11:00", "Produs", "Mistral: Managed Agents, în previzualizare publică", "Mistral spune că Managed Agents sunt făcute pentru agenți care rulează în producție. Într-un videoclip se arată din ce e făcut un agent, cum se construiește cu Agents SDK și un agent Mistral Large 4 aplicat unui defect critic de securitate.", "2126964391413252367"]
-      ]]
-    ]
+    brief: ["Mistral Multimodal Embed (Clipstral): model open-weight de 1,2B parametri pentru imagini, video și text."],
+    note: "A postat o dată pe 30 noiembrie.",
+    days: [["Luni, 30 noiembrie", [["16:11", "Lansare", "Mistral Multimodal Embed („Clipstral”)", "Mistral lansează un model open-weight de 1,2 miliarde de parametri care pune imagini, video și text multilingv într-un spațiu comun. Compania spune că oferă cea mai bună performanță de căutare de imagini și video dintre modelele open-weight multimodale de până la 4B parametri și rulează pe un singur GPU H100 sau H200. Sunt publicate ponderile, codul și raportul tehnic.", "2127405079850271079"]]]]
   },
   {
-    id: "rundown", handle: "TheRundownAI", name: ["The", "Rundown", "AI"],
+    id: "rundown", handle: "TheRundownAI", name: ["The", "Rundown", "AI"], full: "The Rundown AI",
     role: "Newsletter zilnic cu știri din AI",
-    tiles: [["0", "", "Postări", "doc"], ["0", "", "Teme", "grid"]],
-    extraTile: ["0", "/1", "Zile active", "cal"],
-    activity: [0],
-    brief: ["Nu a postat nimic în 29 noiembrie."],
-    note: "Nicio postare pe 29 noiembrie (duminică).",
-    days: []
+    tiles: [["3", "", "Postări", "doc"], ["3", "", "Teme", "grid"]],
+    extraTile: ["1", "/1", "Zile active", "cal"],
+    activity: [3],
+    brief: ["OpenAI cere plafoane industriale pentru superinteligență.", "Amodei: antrenarea următorului model, mutată în ianuarie; propune lege cu pauză de 60–90 de zile.", "Robotică: Iris, Optimus, robot-câine în Alpi."],
+    note: "A postat de 3 ori pe 30 noiembrie. Pot lipsi postări mai vechi din perioadă.",
+    days: [["Luni, 30 noiembrie", [["21:06", "Cercetare", "OpenAI cere limite pentru superinteligență", "Potrivit The Rundown, Sam Altman și Greg Brockman scriu că OpenAI ar „prefera să nu construiască niciodată superinteligență” decât una pe care oamenii nu o pot controla, și cer plafoane la nivelul industriei. Indicatorul propus este „perplexity”, introdus de cercetătorul-șef Jakub Pachocki și numit de OpenAI „cea mai bună aproximare a IQ-ului unui model”.", "2127479402380345409"], ["19:35", "Securitate", "Amodei: antrenarea următorului model, amânată pentru ianuarie", "Potrivit The Rundown, Dario Amodei spune în eseul „We Must Pace the Frontier, Part 2” că antrenarea următorului model major a fost mutată din noiembrie în ianuarie și va fi amânată dacă munca de siguranță nu e gata. Peste 100 de angajați trec spre siguranță și securitate, Anthropic a reparat peste 18.000 de vulnerabilități, iar modelele noi nu vor fi folosite 14 zile pentru a construi succesorii lor. El cere o lege cu o pauză de 60–90 de zile și puteri ale statului de a bloca lansări și antrenări, dar nu cere oprirea dezvoltării AI.", "2127456567368814905"], ["17:30", "Tehnologie", "Robotică: Iris, Optimus și robot-câine în Alpi", "Lista The Rundown din robotică: Iris, un umanoid conectat la neuroni vii; cât de bine controlează modelele actuale roboți; Tesla caută piese Optimus în Germania; un robot-câine a făcut o drumeție solitară în Alpii elvețieni.", "2127424977792028869"]]]]
   }
 ];
 /*AI-END*/
@@ -557,7 +526,7 @@ const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 const intro = document.getElementById("intro");
 
 /* Crypto Fear & Greed (alternative.me): the value saved at the last update, refreshed live when the page is allowed to fetch it */
-const FNG = { value: 19, label: "Extreme Fear", date: "30 nov" };
+const FNG = { value: 12, label: "Extreme Fear", date: "1 dec" };
 const FNG_RO = { "Extreme Fear": "Frică extremă", "Fear": "Frică", "Neutral": "Neutru", "Greed": "Lăcomie", "Extreme Greed": "Lăcomie extremă" };
 const FNG_COLORS = ["#ea3943", "#ea8c00", "#f3d42f", "#93d900", "#16c784"];
 const fngEl = document.getElementById("fng");
@@ -588,27 +557,27 @@ fetch("https://api.alternative.me/fng/?limit=1").then(r => r.json()).then(j => {
 /* market ticker: [symbol, last price, change % for the day]; prices keep the decimals they were quoted with.
    The block between the markers is rewritten by preturi-radar.ps1 on every run. */
 /*MARKET-START*/
-const MARKET_TIME = "30 nov, 08:07";
+const MARKET_TIME = "1 dec, 08:16";
 const MARKET = [
-  ["BTCUSDT", "60078.15", 0.11],
-  ["ETHUSDT", "1673.66", 1.05],
-  ["CHEXUSDT", "0.007094", 1.37],
-  ["ARBUSDT", "0.1091", -0.91],
-  ["LINKUSDT", "9.103", -0.57],
-  ["HYPEUSDT", "66.920", 1.47],
-  ["AMD", "424.54", 4.56],
-  ["SP500", "7297.49", 1.60],
-  ["MSFT", "492.85", 0.60],
-  ["ERO", "31.16", -2.96],
-  ["INOD", "32.64", 2.35],
-  ["AMZN", "254.12", 3.96],
-  ["STRL", "272.25", 4.43],
-  ["VRT", "178.71", 3.08],
-  ["MU", "646.95", 7.60],
-  ["MRVL", "140.54", 7.34],
-  ["GOOGL", "274.96", 0.68],
-  ["NVDA", "150.49", 0.80],
-  ["688825", "38.84", 5.17]
+  ["BTCUSDT", "60383.13", 1.29],
+  ["ETHUSDT", "1698.12", 1.96],
+  ["CHEXUSDT", "0.006754", -2.89],
+  ["ARBUSDT", "0.1171", 1.83],
+  ["LINKUSDT", "9.349", 1.49],
+  ["HYPEUSDT", "69.280", 1.81],
+  ["AMD", "427.78", 0.76],
+  ["SP500", "7344.73", 0.65],
+  ["MSFT", "487.20", -1.15],
+  ["ERO", "30.84", -1.03],
+  ["INOD", "32.34", -0.92],
+  ["AMZN", "258.74", 1.82],
+  ["STRL", "281.88", 3.54],
+  ["VRT", "187.74", 5.05],
+  ["MU", "690.46", 6.73],
+  ["MRVL", "144.93", 3.12],
+  ["GOOGL", "295.16", 7.35],
+  ["NVDA", "152.55", 1.37],
+  ["688825", "39.62", -0.50]
 ];
 /*MARKET-END*/
 const fmtPrice = p => { const d = (p.split(".")[1] || "").length; return Number(p).toLocaleString("ro-RO", { minimumFractionDigits: d, maximumFractionDigits: d }); };
