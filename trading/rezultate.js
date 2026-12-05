@@ -1,0 +1,100 @@
+/* Generat automat de scripts/paper_bots.py. Nu edita de mână. */
+window.TRADING_DATA = {
+ "updated": "5 dec, 21:50",
+ "period": "5 decembrie",
+ "sources": [
+  {
+   "id": "bot-trend-btc",
+   "handle": "",
+   "name": [
+    "Trend",
+    "BTC"
+   ],
+   "full": "ema_trend · BTC",
+   "role": "Cumpără BTC când EMA 20 taie în sus EMA 50 și prețul e peste EMA 200; vinde la cross invers sau la stop.",
+   "brief": [
+    "Capital: 100,00 USDT (+0,00%), pornit cu 100 USDT pe 5 decembrie 2026.",
+    "Fără poziție deschisă acum.",
+    "Tranzacții închise: 0. Scădere maximă: 0,0%.",
+    "Reper din backtest: +24% în ~3 ani, scădere maximă 15,2%."
+   ],
+   "note": "Bani simulați (paper trading) pe prețuri reale de la Binance, cu comision și slippage. Nimic de aici nu este o recomandare de investiții.",
+   "days": [
+    [
+     "Sâmbătă, 5 decembrie",
+     [
+      [
+       "21:50",
+       "Raport",
+       "Capital 100,00 USDT · +0,00%",
+       "Fără poziție. Prețul BTC: 42.266,05. EMA 20 sub EMA 50, preț sub EMA 200. Aștept un cross în sus al EMA 20 peste EMA 50.",
+       "2129302467295313920"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "bot-ichi-eth",
+   "handle": "",
+   "name": [
+    "Ichimoku",
+    "ETH"
+   ],
+   "full": "ema_ichi · BTC → ETH",
+   "role": "Urmărește graficul BTC (ema_trend + preț deasupra norului Ichimoku) și tranzacționează ETH.",
+   "brief": [
+    "Capital: 100,00 USDT (+0,00%), pornit cu 100 USDT pe 5 decembrie 2026.",
+    "Fără poziție deschisă acum.",
+    "Tranzacții închise: 0. Scădere maximă: 0,0%.",
+    "Reper din backtest: +63% în ~3 ani, scădere maximă 13,4%."
+   ],
+   "note": "Bani simulați (paper trading) pe prețuri reale de la Binance, cu comision și slippage. Nimic de aici nu este o recomandare de investiții.",
+   "days": [
+    [
+     "Sâmbătă, 5 decembrie",
+     [
+      [
+       "21:50",
+       "Raport",
+       "Capital 100,00 USDT · +0,00%",
+       "Fără poziție. Prețul ETH: 1.288,06. EMA 20 sub EMA 50, preț sub EMA 200, nu deasupra norului Ichimoku. Aștept un cross în sus al EMA 20 peste EMA 50.",
+       "2129302467295314920"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "bot-ichi-btc",
+   "handle": "",
+   "name": [
+    "Ichimoku",
+    "BTC"
+   ],
+   "full": "ema_ichi · BTC",
+   "role": "ema_trend pe BTC, dar cumpără doar dacă prețul e și deasupra norului Ichimoku.",
+   "brief": [
+    "Capital: 100,00 USDT (+0,00%), pornit cu 100 USDT pe 5 decembrie 2026.",
+    "Fără poziție deschisă acum.",
+    "Tranzacții închise: 0. Scădere maximă: 0,0%.",
+    "Reper din backtest: +37% în ~3 ani, scădere maximă 11,7%."
+   ],
+   "note": "Bani simulați (paper trading) pe prețuri reale de la Binance, cu comision și slippage. Nimic de aici nu este o recomandare de investiții.",
+   "days": [
+    [
+     "Sâmbătă, 5 decembrie",
+     [
+      [
+       "21:50",
+       "Raport",
+       "Capital 100,00 USDT · +0,00%",
+       "Fără poziție. Prețul BTC: 42.266,05. EMA 20 sub EMA 50, preț sub EMA 200, nu deasupra norului Ichimoku. Aștept un cross în sus al EMA 20 peste EMA 50.",
+       "2129302467295315920"
+      ]
+     ]
+    ]
+   ]
+  }
+ ]
+};

@@ -1,0 +1,84 @@
+{
+ "version": 1,
+ "started": 1796500243387,
+ "bots": {
+  "bot-trend-btc": {
+   "usdt": 100.0,
+   "base": 0.0,
+   "pos": null,
+   "pending": null,
+   "last_ts": 1796472000000,
+   "peak": 100.0,
+   "max_dd": 0.0,
+   "day": null,
+   "day_start": null,
+   "daily_halt_day": null,
+   "halted": false,
+   "halted_reason": "",
+   "events": [
+    {
+     "ts": 1796500243387,
+     "kind": "report",
+     "equity": 100.0,
+     "price": 42266.05,
+     "position": "Fără poziție.",
+     "status": "EMA 20 sub EMA 50, preț sub EMA 200. Aștept un cross în sus al EMA 20 peste EMA 50.",
+     "candles": 0
+    }
+   ],
+   "equity": 100.0
+  },
+  "bot-ichi-eth": {
+   "usdt": 100.0,
+   "base": 0.0,
+   "pos": null,
+   "pending": null,
+   "last_ts": 1796472000000,
+   "peak": 100.0,
+   "max_dd": 0.0,
+   "day": null,
+   "day_start": null,
+   "daily_halt_day": null,
+   "halted": false,
+   "halted_reason": "",
+   "events": [
+    {
+     "ts": 1796500243387,
+     "kind": "report",
+     "equity": 100.0,
+     "price": 1288.06,
+     "position": "Fără poziție.",
+     "status": "EMA 20 sub EMA 50, preț sub EMA 200, nu deasupra norului Ichimoku. Aștept un cross în sus al EMA 20 peste EMA 50.",
+     "candles": 0
+    }
+   ],
+   "equity": 100.0
+  },
+  "bot-ichi-btc": {
+   "usdt": 100.0,
+   "base": 0.0,
+   "pos": null,
+   "pending": null,
+   "last_ts": 1796472000000,
+   "peak": 100.0,
+   "max_dd": 0.0,
+   "day": null,
+   "day_start": null,
+   "daily_halt_day": null,
+   "halted": false,
+   "halted_reason": "",
+   "events": [
+    {
+     "ts": 1796500243387,
+     "kind": "report",
+     "equity": 100.0,
+     "price": 42266.05,
+     "position": "Fără poziție.",
+     "status": "EMA 20 sub EMA 50, preț sub EMA 200, nu deasupra norului Ichimoku. Aștept un cross în sus al EMA 20 peste EMA 50.",
+     "candles": 0
+    }
+   ],
+   "equity": 100.0
+  }
+ }
+}
