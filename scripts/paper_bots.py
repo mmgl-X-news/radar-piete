@@ -330,7 +330,7 @@ def build_site_data(state, now_ms):
                 continue
             t = ro_time(e["ts"])
             items.append((e["ts"], ro_day(e["ts"]), [f"{t.hour:02d}:{t.minute:02d}", item[0], item[1], item[2],
-                                                     snowflake(e["ts"], k * 1000 + j % 1000)]))
+                                                     snowflake(e["ts"] + k, j % 4096)]))
             first_day_ts = min(first_day_ts or e["ts"], e["ts"])
         days = []
         for _, day, it in sorted(items, key=lambda x: x[0]):
