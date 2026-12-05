@@ -74,12 +74,12 @@ a { color: var(--accent); text-underline-offset: 3px; }
 .av { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; flex: none;
   font-size: 10px; font-weight: 600; letter-spacing: .02em; color: #15171a; background: var(--c, var(--fg)); }
 
-/* two phones stacked like the iPhone app switcher: the front one is offset right, the one behind peeks out on the left, zoomed out and dimmed.
+/* three phones stacked like the iPhone app switcher: the front one is offset right, the ones behind peek out on the left, zoomed out and dimmed.
    The entrance animation moves `top` (not transform), so it never makes the stack a containing block for the full-screen (fixed) phone. */
 .stage { display: grid; place-items: center; grid-template: minmax(0, 1fr) / minmax(0, 1fr); min-height: 0; }
 .stack {
   --pw: clamp(280px, calc((100vh - 64px - var(--tk-h) - 32px) / 2.06), 370px);
-  --peek: .44;
+  --peek: .5;
   position: relative; display: grid; place-items: center; grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   width: calc(var(--pw) * (1 + var(--peek)));
   animation: rise 700ms var(--ease) backwards;
@@ -94,9 +94,10 @@ a { color: var(--accent); text-underline-offset: 3px; }
   box-shadow: 0 30px 60px -20px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.06);
   transition: transform var(--dur) var(--ease), filter var(--dur) ease;
 }
-.phone.is-front, .phone-ghost.is-front { z-index: 2; transform: translateX(calc(var(--pw) * var(--peek) / 2)); }
-.phone.is-back { z-index: 1; transform: translateX(calc(var(--pw) * var(--peek) / -2)) scale(.86); filter: brightness(.5) saturate(.85); cursor: pointer; }
-.phone.is-back:hover { filter: brightness(.68) saturate(.9); }
+.phone.is-front, .phone-ghost.is-front { z-index: 3; transform: translateX(calc(var(--pw) * var(--peek) / 2)); }
+.phone.is-back { z-index: 2; transform: translateX(0) scale(.9); filter: brightness(.55) saturate(.85); cursor: pointer; }
+.phone.is-back.depth-2 { z-index: 1; transform: translateX(calc(var(--pw) * var(--peek) / -2)) scale(.8); filter: brightness(.4) saturate(.8); }
+.phone.is-back:hover, .phone.is-back.depth-2:hover { filter: brightness(.7) saturate(.9); }
 .phone.is-back:focus-visible { outline-offset: 6px; }
 .phone.no-tr { transition: none !important; }
 .phone.is-fixed { position: fixed; z-index: 40; margin: 0; transform: none; filter: none;
@@ -111,6 +112,7 @@ a { color: var(--accent); text-underline-offset: 3px; }
 .compact { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; transition: opacity 220ms ease; }
 .p-head { flex: none; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2px 8px; padding: 22px 22px 10px; }
 .p-head small { display: block; white-space: nowrap;font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.p-title.is-long { font-size: calc(var(--pw) * .092); }
 .p-title { grid-column: 1 / -1; font-family: var(--f-display); font-weight: 300; font-size: calc(var(--pw) * .13); line-height: 1; letter-spacing: -.03em; margin: 6px 0 0; white-space: nowrap; }
 .pill { display: inline-flex; align-items: center; gap: 5px; font-size: 10.5px; padding: 3px 9px; border-radius: 999px; background: rgba(255,255,255,.06); color: var(--accent); white-space: nowrap; margin-bottom: 4px; }
 .pill .dot { width: 5px; height: 5px; box-shadow: none; }
@@ -243,7 +245,7 @@ a { color: var(--accent); text-underline-offset: 3px; }
 /* medium desktop widths: keep the phones clear of the Fear & Greed gauge in the top-right corner */
 @media (min-width: 901px) and (max-width: 1300px) {
   .home { padding-right: 172px; gap: 28px; }
-  .stack { --peek: .36; --pw: clamp(260px, min(calc((100vh - 64px - var(--tk-h) - 32px) / 2.06), calc((100vw - 560px) / 1.36)), 370px); }
+  .stack { --peek: .42; --pw: clamp(260px, min(calc((100vh - 64px - var(--tk-h) - 32px) / 2.06), calc((100vw - 560px) / 1.42)), 370px); }
 }
 /* narrow screens: intro on top, the phone fills the rest of exactly one screen */
 @media (max-width: 900px) {
@@ -262,9 +264,10 @@ a { color: var(--accent); text-underline-offset: 3px; }
   .fng .fv { font-size: 28px; }
   .fng .fl { font-size: 10.5px; margin-top: -3px; }
   .fng .fc { display: none; }
-  .stack { --pw: min(calc((100vw - 32px) / 1.3), 360px); --peek: .3; height: 100%; max-height: 840px; }
+  .stack { --pw: min(calc((100vw - 32px) / 1.36), 360px); --peek: .36; height: 100%; max-height: 840px; }
   .phone { height: 100%; border-radius: 42px; }
   .phone .p-title { font-size: calc(var(--pw) * .125); }
+  .phone .p-title.is-long { font-size: calc(var(--pw) * .092); }
 }
 @media (max-width: 560px) {
   .d-wrap { gap: 14px; }
@@ -330,6 +333,7 @@ a { color: var(--accent); text-underline-offset: 3px; }
 </main>
 <div class="ticker" id="ticker" role="region" aria-label="Prețuri și variația zilei"><div class="tk-track" id="tk-track"></div></div>
 
+<script src="trading/rezultate.js"></script>
 <script>
 const X = id => `https://x.com/${id}`;
 const SOURCES = [
@@ -524,10 +528,17 @@ const AI_SOURCES = [
 ];
 /*AI-END*/
 
+/* phone 3 "Rezultate trading": the paper bots' results. GitHub Actions runs scripts/paper_bots.py every day and writes
+   trading/rezultate.js (window.TRADING_DATA); the copy below is only a fallback for where that file can't load. */
+/*TRADING-START*/
+const TRADING_FALLBACK = {"updated": "5 dec, 21:39", "period": "5 decembrie", "sources": [{"id": "bot-trend-btc", "handle": "", "name": ["Trend", "BTC"], "full": "ema_trend · BTC", "role": "Cumpără BTC când EMA 20 taie în sus EMA 50 și prețul e peste EMA 200; vinde la cross invers sau la stop.", "brief": ["Capital: 100,00 USDT (+0,00%), pornit cu 100 USDT pe 5 decembrie 2026.", "Fără poziție deschisă acum.", "Tranzacții închise: 0. Scădere maximă: 0,0%.", "Reper din backtest: +24% în ~3 ani, scădere maximă 15,2%."], "note": "Bani simulați (paper trading) pe prețuri reale de la Binance, cu comision și slippage. Nimic de aici nu este o recomandare de investiții.", "days": [["Sâmbătă, 5 decembrie", [["21:39", "Raport", "Capital 100,00 USDT · +0,00%", "Fără poziție. Prețul BTC: 42.266,05. EMA 20 sub EMA 50, preț sub EMA 200. Aștept un cross în sus al EMA 20 peste EMA 50.", "2129299576610357248"]]]]}, {"id": "bot-ichi-eth", "handle": "", "name": ["Ichimoku", "ETH"], "full": "ema_ichi · BTC → ETH", "role": "Urmărește graficul BTC (ema_trend + preț deasupra norului Ichimoku) și tranzacționează ETH.", "brief": ["Capital: 100,00 USDT (+0,00%), pornit cu 100 USDT pe 5 decembrie 2026.", "Fără poziție deschisă acum.", "Tranzacții închise: 0. Scădere maximă: 0,0%.", "Reper din backtest: +63% în ~3 ani, scădere maximă 13,4%."], "note": "Bani simulați (paper trading) pe prețuri reale de la Binance, cu comision și slippage. Nimic de aici nu este o recomandare de investiții.", "days": [["Sâmbătă, 5 decembrie", [["21:39", "Raport", "Capital 100,00 USDT · +0,00%", "Fără poziție. Prețul ETH: 1.288,06. EMA 20 sub EMA 50, preț sub EMA 200, nu deasupra norului Ichimoku. Aștept un cross în sus al EMA 20 peste EMA 50.", "2129299576610358248"]]]]}, {"id": "bot-ichi-btc", "handle": "", "name": ["Ichimoku", "BTC"], "full": "ema_ichi · BTC", "role": "ema_trend pe BTC, dar cumpără doar dacă prețul e și deasupra norului Ichimoku.", "brief": ["Capital: 100,00 USDT (+0,00%), pornit cu 100 USDT pe 5 decembrie 2026.", "Fără poziție deschisă acum.", "Tranzacții închise: 0. Scădere maximă: 0,0%.", "Reper din backtest: +37% în ~3 ani, scădere maximă 11,7%."], "note": "Bani simulați (paper trading) pe prețuri reale de la Binance, cu comision și slippage. Nimic de aici nu este o recomandare de investiții.", "days": [["Sâmbătă, 5 decembrie", [["21:39", "Raport", "Capital 100,00 USDT · +0,00%", "Fără poziție. Prețul BTC: 42.266,05. EMA 20 sub EMA 50, preț sub EMA 200, nu deasupra norului Ichimoku. Aștept un cross în sus al EMA 20 peste EMA 50.", "2129299576610359248"]]]]}]};
+/*TRADING-END*/
+const TRADING = window.TRADING_DATA || TRADING_FALLBACK;
+
 const STATUS_ICONS = `<svg width="64" height="12" viewBox="0 0 64 12" fill="#f3f4f6" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="6" width="3" height="6" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/><path d="M30 3.2a9 9 0 0 1 11 0l-1.4 1.6a7 7 0 0 0-8.2 0zM32.4 6a5.5 5.5 0 0 1 6.2 0l-1.5 1.7a3.3 3.3 0 0 0-3.2 0zM35.5 9.2l1.5 1.8-1.5 1-1.5-1z"/><rect x="45" y="1" width="16" height="10" rx="3" fill="none" stroke="#f3f4f6" stroke-opacity=".5"/><rect x="47" y="3" width="11" height="6" rx="1.5"/><rect x="62" y="4" width="1.5" height="4" rx=".7" fill-opacity=".5"/></svg>`;
 const ARROW_RIGHT = '<svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 const ARROW_LEFT = '<svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>';
-const HOT = new Set(["IPO", "Crypto", "Opinie", "Lansare"]);
+const HOT = new Set(["IPO", "Crypto", "Opinie", "Lansare", "Cumpărare"]);
 const COLORS = ["#a6f27e", "#8cc8f2", "#f2c47e", "#c4a6f2", "#f2a08f", "#7ee6cc", "#ece08c", "#f2a8d6", "#b9c3cd"];
 
 const count = s => s.days.reduce((n, [, items]) => n + items.length, 0);
@@ -608,13 +619,17 @@ const tkTrack = document.getElementById("tk-track");
 tkTrack.innerHTML = tkItems + `<span style="display:contents" aria-hidden="true">${tkItems}</span>`;
 tkTrack.style.setProperty("--tk-dur", `${MARKET.length * 3.2}s`);
 
-/* two phones, stacked like the iPhone app switcher: the one in front is read, the one behind is zoomed out and dimmed;
-   tapping the one behind (or swiping sideways) brings it to the front. Each phone has its own sources and its own reading view. */
+/* three phones, stacked like the iPhone app switcher: the one in front is read, the ones behind are zoomed out and dimmed;
+   tapping one behind (or swiping sideways) brings it to the front. Each phone has its own sources and its own reading view. */
 const FEEDS = [
   { key: "x", title: "News", period: PERIOD, sources: SOURCES, all: "stiri",
     foot: "Rezumat din postările de pe X. Cifrele și opiniile aparțin autorilor. Nimic de aici nu este o recomandare de investiții." },
   { key: "ai", title: "Top AI news", period: AI_PERIOD, sources: AI_SOURCES, all: "ai",
-    foot: "Rezumat din postările de pe X ale companiilor și publicațiilor de AI. Informațiile și opiniile aparțin autorilor." }
+    foot: "Rezumat din postările de pe X ale companiilor și publicațiilor de AI. Informațiile și opiniile aparțin autorilor." },
+  { key: "trading", title: "Rezultate trading", period: TRADING.period, sources: TRADING.sources, all: "trading",
+    eyebrow: "Paper trading · bani simulați, prețuri reale", allTitle: "Toate rezultatele", filterLabel: "Filtrează după bot",
+    empty: "Niciun rezultat încă.",
+    foot: `Trei boți care tranzacționează cu bani simulați (100 USDT fiecare) pe prețuri reale de la Binance, cu comision și slippage. Rulează automat pe GitHub, fără PC; actualizat: ${TRADING.updated}. Rezultatele din trecut nu garantează nimic și nimic de aici nu este o recomandare de investiții.` }
 ];
 FEEDS.forEach(f => {
   f.shown = f.sources.filter(s => count(s) > 0);
@@ -638,7 +653,7 @@ FEEDS.forEach(f => {
     <div class="compact">
       <div class="p-head"><small>${f.period}</small>
         <button type="button" class="sort" data-order="old" aria-label="Schimbă ordinea știrilor"></button>
-        <h2 class="p-title">${f.title}</h2></div>
+        <h2 class="p-title${f.title.length > 12 ? " is-long" : ""}">${f.title}</h2></div>
       <div class="feed" tabindex="0" aria-label="Lista ${f.title}"></div>
       <div class="dock-wrap"><button type="button" class="dock readall"><i>${ARROW_RIGHT}</i>Citește tot</button></div>
     </div>
@@ -648,11 +663,11 @@ FEEDS.forEach(f => {
         <div class="single" hidden></div>
         <div class="d-list" style="display:grid;gap:inherit">
           <div class="d-hero">
-            <span class="eyebrow"><span class="dot"></span>Rezumat din postările de pe X</span>
-            <h2 class="d-title">Toate știrile</h2>
+            <span class="eyebrow"><span class="dot"></span>${f.eyebrow || "Rezumat din postările de pe X"}</span>
+            <h2 class="d-title">${f.allTitle || "Toate știrile"}</h2>
             <div class="meta d-meta"></div>
           </div>
-          <div class="chips" role="group" aria-label="Filtrează după sursă">${
+          <div class="chips" role="group" aria-label="${f.filterLabel || "Filtrează după sursă"}">${
             `<button type="button" class="chip all" data-src="">Toate</button>` +
             f.shown.map(s => `<button type="button" class="chip" data-src="${s.id}">${av(s)}${s.full}</button>`).join("")
           }</div>
@@ -689,7 +704,7 @@ FEEDS.forEach(f => {
 function renderFeed(f) {
   f.feedEl.innerHTML = f.items.length ? byDay(ordered(f)).map(([day, its]) => `<p class="f-day">${day}</p>` + its.map(it =>
     `<button type="button" class="notif" data-id="${it.id}">${av(it.s)}<span class="top"><span>${it.s.full}</span><time>${it.time}</time></span><p>${it.title}</p></button>`
-  ).join("")).join("") : `<p class="note" style="padding:12px">Nicio știre în ${f.period}.</p>`;
+  ).join("")).join("") : `<p class="note" style="padding:12px">${f.empty || `Nicio știre în ${f.period}.`}</p>`;
   f.feedEl.scrollTop = 0;
   f.sortBtn.dataset.order = f.order;
   f.sortBtn.innerHTML = `${SORT_ICON}${f.order === "new" ? "Cele mai noi" : "Cele mai vechi"}`;
@@ -712,9 +727,9 @@ function renderDetail(f, { src = null, id = null } = {}) {
   if (one) { renderSingle(f, one); return; }
   const s = f.shown.find(x => x.id === src) || null;
   const list = s ? ordered(f).filter(it => it.s === s) : ordered(f);
-  f.dTitle.textContent = s ? s.full : "Toate știrile";
+  f.dTitle.textContent = s ? s.full : (f.allTitle || "Toate știrile");
   f.dMeta.innerHTML = s
-    ? `<a href="${X(s.handle)}" target="_blank" rel="noopener">@${s.handle} pe X ↗</a><span>${s.role}</span>`
+    ? (s.handle ? `<a href="${X(s.handle)}" target="_blank" rel="noopener">@${s.handle} pe X ↗</a>` : "") + `<span>${s.role}</span>`
     : `<span>${f.period}</span>`;
   f.chips.forEach(c => c.setAttribute("aria-pressed", String(c.dataset.src === (s ? s.id : ""))));
   f.srcCard.innerHTML = s
@@ -728,6 +743,7 @@ function renderDetail(f, { src = null, id = null } = {}) {
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const T = ms => reduce ? 0 : ms;
 let front = FEEDS[0], current = null, busy = false;
+let depth = [...FEEDS];   /* front first, then the phones behind it, nearest first */
 
 /* front / back: the phone behind is not interactive inside, it is one big button */
 function layout() {
@@ -735,6 +751,7 @@ function layout() {
     const isFront = f === front;
     f.el.classList.toggle("is-front", isFront);
     f.el.classList.toggle("is-back", !isFront);
+    f.el.classList.toggle("depth-2", depth.indexOf(f) >= 2);
     f.compact.inert = !isFront;
     if (isFront) { f.el.removeAttribute("role"); f.el.removeAttribute("tabindex"); f.el.removeAttribute("aria-label"); }
     else { f.el.setAttribute("role", "button"); f.el.tabIndex = 0; f.el.setAttribute("aria-label", `Arată ${f.title}`); }
@@ -743,6 +760,7 @@ function layout() {
 function bringToFront(f, animate = true) {
   if (f === front || current || busy) return;
   front = f;
+  depth = [f, ...depth.filter(g => g !== f)];
   if (!animate) FEEDS.forEach(g => g.el.classList.add("no-tr"));
   layout();
   if (!animate) { stack.getBoundingClientRect(); FEEDS.forEach(g => g.el.classList.remove("no-tr")); }
@@ -753,13 +771,13 @@ layout();
 stack.getBoundingClientRect();
 FEEDS.forEach(g => g.el.classList.remove("no-tr"));
 
-/* swipe sideways on the phones swaps them, like the app switcher */
+/* swipe sideways on the phones: right brings the nearest phone behind to the front, left the farthest, like the app switcher */
 let wx = null, wy = 0;
 stack.addEventListener("touchstart", e => { if (!current) { wx = e.touches[0].clientX; wy = e.touches[0].clientY; } }, { passive: true });
 stack.addEventListener("touchend", e => {
   if (wx === null || current) return;
   const t = e.changedTouches[0], dx = t.clientX - wx, dy = t.clientY - wy;
-  if (Math.abs(dx) > 60 && Math.abs(dy) < 50) bringToFront(FEEDS.find(g => g !== front));
+  if (Math.abs(dx) > 60 && Math.abs(dy) < 50) bringToFront(dx > 0 ? depth[1] : depth[depth.length - 1]);
   wx = null;
 }, { passive: true });
 
@@ -819,7 +837,7 @@ function close() {
   }, T(180));
 }
 
-/* the reading view gets #stiri / #ai, #<source id> or #stire-<status id>, so the phone's Back button returns to the phones */
+/* the reading view gets #stiri / #ai / #trading, #<source id> or #stire-<status id>, so the phone's Back button returns to the phones */
 let pushed = false;
 function openView(f, opts = {}) {
   if (current || busy) return;
@@ -868,6 +886,7 @@ addEventListener("touchend", e => {
 const start = fromHash(location.hash.slice(1));
 if (start) requestAnimationFrame(() => open(...start));
 </script>
+
 
 
 </html>

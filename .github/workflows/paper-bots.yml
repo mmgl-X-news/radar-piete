@@ -1,0 +1,45 @@
+# Boții paper (telefonul „Rezultate trading” de pe site). Rulează pe serverele GitHub, fără PC și fără chei API.
+# Simulează fiecare lumânare de 4h închisă de la rularea anterioară, deci o rulare pe zi dă același rezultat
+# ca un bot pornit non-stop. Scrie trading/stare.json și trading/rezultate.js; nu atinge index.html.
+name: Boti paper - rezultate trading
+
+on:
+  schedule:
+    - cron: "15 5 * * *"   # 07:15 ora României iarna, 08:15 vara (GitHub poate întârzia câteva minute)
+  workflow_dispatch:        # pornire manuală din tab-ul Actions
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: paper-bots
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Simulează lumânările noi
+        run: python scripts/paper_bots.py --state trading/stare.json --out trading/rezultate.js
+      - name: Salvează rezultatele
+        run: |
+          git config user.name "paper-bots"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add trading/
+          if git diff --cached --quiet; then echo "Nimic nou."; exit 0; fi
+          git commit -q -m "Rezultate trading $(date -u +%Y-%m-%d)"
+          for i in 1 2 3; do
+            git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0
+            sleep 20
+          done
+          echo "Nu am putut publica rezultatele."; exit 1
+      - name: Reconstruiește site-ul
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" >/dev/null || echo "Site-ul se va reconstrui la următoarea publicare."
