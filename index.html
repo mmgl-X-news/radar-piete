@@ -242,6 +242,32 @@ a { color: var(--accent); text-underline-offset: 3px; }
 .news a { font-size: .82rem; justify-self: start; }
 .foot { font-size: .78rem; color: var(--faint); margin: 8px 4px 0; }
 
+/* listening: "Ascultă" at the bottom of the phone reads every news item, the speaker on each item reads only that one.
+   The voice is the browser's or the phone's Romanian voice (a female one when the device has it). */
+.dock-wrap { gap: 8px; }
+@media (max-width: 400px) { .dock-wrap { gap: 6px; } .dock { gap: 7px; padding-right: 12px; font-size: 12px; } .dock i { width: 34px; height: 34px; } }
+.dock.listen i { background: var(--accent); color: #1b1d21; }
+.dock.listen svg { fill: currentColor; stroke: none; }
+.dock.listen.is-on i { background: var(--fg); }
+.n-row { position: relative; flex: none; }
+.n-row .notif { padding-right: 52px; }
+.say { position: absolute; right: 11px; top: 50%; margin-top: -17px; width: 34px; height: 34px; padding: 0; border: 0; border-radius: 50%;
+  display: grid; place-items: center; background: rgba(255,255,255,.08); color: var(--muted); cursor: pointer; transition: background 200ms ease, color 200ms ease; }
+.say:hover { background: rgba(255,255,255,.16); color: var(--fg); }
+.say svg { width: 17px; height: 17px; }
+.n-src .say { position: static; margin: -6px -6px -6px 2px; flex: none; }
+.say.is-on, .say-pill.is-on { background: var(--accent); color: #15171a; }
+.notif.is-speaking, .news li.is-speaking { box-shadow: inset 0 0 0 1.5px var(--accent); }
+.s-act { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.say-pill { display: inline-flex; align-items: center; gap: 7px; padding: 7px 14px 7px 10px; border: 0; border-radius: 999px; background: var(--card); color: var(--fg);
+  font: 500 .85rem/1 var(--f-body); cursor: pointer; transition: background 200ms ease; }
+.say-pill:hover { background: var(--card-2); }
+.say-pill svg { width: 16px; height: 16px; flex: none; }
+.toast { position: fixed; left: 50%; bottom: calc(var(--tk-h, 30px) + 18px); z-index: 50; transform: translate(-50%, 12px); width: max-content; max-width: min(420px, calc(100vw - 32px));
+  padding: 12px 16px; border-radius: 16px; background: #f3f4f6; color: #15171a; font-size: .85rem; line-height: 1.45; box-shadow: 0 10px 30px rgba(0,0,0,.4);
+  opacity: 0; visibility: hidden; transition: opacity 250ms ease, transform 250ms ease, visibility 0s 250ms; }
+.toast.is-on { opacity: 1; visibility: visible; transform: translate(-50%, 0); transition: opacity 250ms ease, transform 250ms ease; }
+
 /* medium desktop widths: keep the phones clear of the Fear & Greed gauge in the top-right corner */
 @media (min-width: 901px) and (max-width: 1300px) {
   .home { padding-right: 172px; gap: 28px; }
@@ -619,12 +645,127 @@ const tkTrack = document.getElementById("tk-track");
 tkTrack.innerHTML = tkItems + `<span style="display:contents" aria-hidden="true">${tkItems}</span>`;
 tkTrack.style.setProperty("--tk-dur", `${MARKET.length * 3.2}s`);
 
+/* listening (Web Speech API): the browser or the phone reads the news aloud with its Romanian voice, a female one when the device has one
+   (iPhone: Ioana; Android: Google; Edge on a PC: Alina). Nothing is downloaded and nothing changes on the daily news update. */
+const TTS = "speechSynthesis" in window && "SpeechSynthesisUtterance" in window;
+const hasAudio = f => TTS && !!f.audio;
+const ICON_SPEAK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5l4.5 4v-13l-4.5 4z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6M18.5 6.2a8 8 0 0 1 0 11.6"/></svg>';
+const ICON_STOP = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="6.5" width="11" height="11" rx="2.5" fill="currentColor"/></svg>';
+const ICON_PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L18.8 12z" fill="currentColor"/></svg>';
+const sayBtn = (id, pill = false) => `<button type="button" class="${pill ? "say-pill" : "say"}" data-say="${id}"></button>`;
+let voice = null;
+function pickVoice() {
+  const ro = speechSynthesis.getVoices().filter(v => /^ro([-_]|$)/i.test(v.lang));
+  const female = /alina|ioana|carmen|elena|maria|female|femei|google/i, male = /andrei|emil|\bmale\b/i;
+  voice = ro.find(v => female.test(v.name) && !male.test(v.name)) || ro.find(v => !male.test(v.name)) || ro[0] || null;
+}
+if (TTS) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; addEventListener("pagehide", () => speechSynthesis.cancel()); }
+
+const player = { gen: 0, queue: [], feed: null, all: false, cur: null, u: null };
+const plainText = h => { const d = document.createElement("div"); d.innerHTML = h; return d.textContent.replace(/\s+/g, " ").trim(); };
+const endDot = t => /[.!?…:]$/.test(t) ? t : t + ".";
+/* short pieces (sentences, at most ~200 characters): long texts make some browsers stop mid-way */
+function pieces(text) {
+  const out = [];
+  text.replace(/([.!?…])\s+/g, "$1\u0000").split("\u0000").forEach(sent => {
+    const parts = sent.length > 220 ? sent.replace(/([,;:])\s+/g, "$1\u0000").split("\u0000") : [sent];
+    parts.forEach(p => {
+      const last = out[out.length - 1];
+      if (last && last.length + p.length < 200) out[out.length - 1] = last + " " + p; else out.push(p);
+    });
+  });
+  return out.filter(p => p.trim());
+}
+function play(f, list, all) {
+  stopSpeech();
+  if (!voice) pickVoice();
+  if (!voice && speechSynthesis.getVoices().length) {
+    toast("Browserul acesta nu are o voce în română. Pe telefon merge direct; pe PC deschide site-ul în Microsoft Edge.");
+    return;
+  }
+  player.feed = f; player.all = all;
+  player.queue = list.flatMap((it, i) => {
+    const day = all && (i === 0 || list[i - 1].day !== it.day) ? endDot(it.day) + " " : "";
+    return pieces(`${day}${endDot(it.s.full)} ${endDot(plainText(it.title))} ${endDot(plainText(it.desc))}`).map(t => ({ id: it.id, t }));
+  });
+  next(player.gen);
+}
+function next(gen) {
+  if (gen !== player.gen) return;
+  const p = player.queue.shift();
+  if (!p) { stopSpeech(); return; }
+  if (p.id !== player.cur) { player.cur = p.id; syncSpeech(true); }
+  const u = new SpeechSynthesisUtterance(p.t);
+  u.lang = voice ? voice.lang : "ro-RO";
+  if (voice) u.voice = voice;
+  let done = false;
+  u.onend = () => { if (!done) { done = true; next(gen); } };
+  u.onerror = e => {
+    if (done || gen !== player.gen) return;
+    done = true;
+    if (e.error === "not-allowed" || e.error === "synthesis-unavailable" || e.error === "language-unavailable") stopSpeech(); else next(gen);
+  };
+  player.u = u;   /* keep a reference: some browsers drop the end event of an utterance nobody holds */
+  speechSynthesis.speak(u);
+}
+function stopSpeech() {
+  player.gen++; player.queue = []; player.feed = null; player.all = false; player.cur = null; player.u = null;
+  if (TTS) speechSynthesis.cancel();
+  syncSpeech();
+}
+/* every button and the item being read show the current state; called after each render too */
+function syncSpeech(follow = false) {
+  if (!TTS) return;
+  document.querySelectorAll("[data-say]").forEach(b => {
+    const on = b.dataset.say === player.cur, pill = b.classList.contains("say-pill");
+    b.classList.toggle("is-on", on);
+    b.innerHTML = (on ? ICON_STOP : ICON_SPEAK) + (pill ? `<span>${on ? "Oprește" : "Ascultă știrea"}</span>` : "");
+    b.setAttribute("aria-label", on ? "Oprește citirea" : "Ascultă știrea");
+  });
+  document.querySelectorAll(".is-speaking").forEach(n => n.classList.remove("is-speaking"));
+  FEEDS.forEach(f => {
+    if (!f.listenBtn) return;
+    const on = player.feed === f && player.all;
+    f.listenBtn.classList.toggle("is-on", on);
+    f.listenBtn.innerHTML = on ? `<i>${ICON_STOP}</i>Oprește` : `<i>${ICON_PLAY}</i>Ascultă`;
+    f.listenBtn.setAttribute("aria-label", on ? "Oprește citirea" : `Ascultă toate știrile din ${f.title}`);
+  });
+  if (!player.cur || !player.feed) return;
+  const f = player.feed;
+  const n = f.feedEl.querySelector(`.notif[data-id="${player.cur}"]`), li = f.dNews.querySelector(`#n-${player.cur}`);
+  [n, li].forEach(x => x && x.classList.add("is-speaking"));
+  /* while reading the whole list, keep the item being read in sight */
+  if (follow && player.all && n) {
+    const fr = f.feedEl.getBoundingClientRect(), nr = n.getBoundingClientRect();
+    if (nr.top < fr.top + 30 || nr.bottom > fr.bottom - 100) f.feedEl.scrollTo({ top: f.feedEl.scrollTop + nr.top - fr.top - 36, behavior: reduce ? "auto" : "smooth" });
+    if (current === f && li && !f.dList.hidden) li.scrollIntoView({ block: "center", behavior: reduce ? "auto" : "smooth" });
+  }
+}
+/* the speaker on an item: reads only that item; tapping it again (or the one being read) stops */
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-say]");
+  if (!b) return;
+  e.preventDefault(); e.stopPropagation();
+  const id = b.dataset.say;
+  if (player.cur === id) { stopSpeech(); return; }
+  const f = FEEDS.find(g => g.items.some(it => it.id === id));
+  if (f) play(f, [f.items.find(it => it.id === id)], false);
+});
+function toast(msg) {
+  let t = document.querySelector(".toast");
+  if (!t) { t = document.createElement("div"); t.className = "toast"; t.setAttribute("role", "status"); document.body.append(t); }
+  t.textContent = msg;
+  t.classList.add("is-on");
+  clearTimeout(t.hideTimer);
+  t.hideTimer = setTimeout(() => t.classList.remove("is-on"), 6500);
+}
+
 /* three phones, stacked like the iPhone app switcher: the one in front is read, the ones behind are zoomed out and dimmed;
    tapping one behind (or swiping sideways) brings it to the front. Each phone has its own sources and its own reading view. */
 const FEEDS = [
-  { key: "x", title: "News", period: PERIOD, sources: SOURCES, all: "stiri",
+  { key: "x", title: "News", period: PERIOD, sources: SOURCES, all: "stiri", audio: true,
     foot: "Rezumat din postările de pe X. Cifrele și opiniile aparțin autorilor. Nimic de aici nu este o recomandare de investiții." },
-  { key: "ai", title: "Top AI news", period: AI_PERIOD, sources: AI_SOURCES, all: "ai",
+  { key: "ai", title: "Top AI news", period: AI_PERIOD, sources: AI_SOURCES, all: "ai", audio: true,
     foot: "Rezumat din postările de pe X ale companiilor și publicațiilor de AI. Informațiile și opiniile aparțin autorilor." },
   { key: "trading", title: "Rezultate trading", period: TRADING.period, sources: TRADING.sources, all: "trading",
     eyebrow: "Paper trading · bani simulați, prețuri reale", allTitle: "Toate rezultatele", filterLabel: "Filtrează după bot",
@@ -655,7 +796,7 @@ FEEDS.forEach(f => {
         <button type="button" class="sort" data-order="old" aria-label="Schimbă ordinea știrilor"></button>
         <h2 class="p-title${f.title.length > 12 ? " is-long" : ""}">${f.title}</h2></div>
       <div class="feed" tabindex="0" aria-label="Lista ${f.title}"></div>
-      <div class="dock-wrap"><button type="button" class="dock readall"><i>${ARROW_RIGHT}</i>Citește tot</button></div>
+      <div class="dock-wrap"><button type="button" class="dock readall"><i>${ARROW_RIGHT}</i>Citește tot</button>${hasAudio(f) ? '<button type="button" class="dock listen"></button>' : ""}</div>
     </div>
     <div class="detail" role="region" aria-label="${f.title}">
       <div class="d-bar"><button class="back" type="button" aria-label="Înapoi la telefoane">${ARROW_LEFT}</button><span class="crumb">${f.title} · ${f.period}</span></div>
@@ -686,6 +827,10 @@ FEEDS.forEach(f => {
     srcCard: q(".src-card"), dNews: q(".d-news"), chips: [...el.querySelectorAll(".chip")]
   });
   f.sortBtn.addEventListener("click", () => { f.order = f.order === "new" ? "old" : "new"; renderFeed(f); });
+  f.listenBtn = q(".listen");
+  if (f.listenBtn) f.listenBtn.addEventListener("click", () => {
+    if (player.feed === f && player.all) stopSpeech(); else play(f, ordered(f), true);
+  });
   f.feedEl.addEventListener("click", e => { const n = e.target.closest(".notif"); if (n) openView(f, { id: n.dataset.id }); });
   q(".readall").addEventListener("click", () => openView(f));
   f.back.addEventListener("click", closeView);
@@ -702,21 +847,24 @@ FEEDS.forEach(f => {
 
 /* phone list: all of this phone's sources mixed, in time order */
 function renderFeed(f) {
+  const notif = it => `<button type="button" class="notif" data-id="${it.id}">${av(it.s)}<span class="top"><span>${it.s.full}</span><time>${it.time}</time></span><p>${it.title}</p></button>`;
   f.feedEl.innerHTML = f.items.length ? byDay(ordered(f)).map(([day, its]) => `<p class="f-day">${day}</p>` + its.map(it =>
-    `<button type="button" class="notif" data-id="${it.id}">${av(it.s)}<span class="top"><span>${it.s.full}</span><time>${it.time}</time></span><p>${it.title}</p></button>`
+    hasAudio(f) ? `<div class="n-row">${notif(it)}${sayBtn(it.id)}</div>` : notif(it)
   ).join("")).join("") : `<p class="note" style="padding:12px">${f.empty || `Nicio știre în ${f.period}.`}</p>`;
   f.feedEl.scrollTop = 0;
   f.sortBtn.dataset.order = f.order;
   f.sortBtn.innerHTML = `${SORT_ICON}${f.order === "new" ? "Cele mai noi" : "Cele mai vechi"}`;
+  syncSpeech();
 }
 
 /* one news item on its own (opened from the phone list) */
 function renderSingle(f, it) {
   f.dSingle.innerHTML = `
     <div class="s-src">${av(it.s)}<div><b>${it.s.full}</b><span>${it.day} · ${it.time}</span></div></div>
-    <span class="tag${HOT.has(it.tag) ? " hot" : ""}">${it.tag}</span>
+    <div class="s-act"><span class="tag${HOT.has(it.tag) ? " hot" : ""}">${it.tag}</span>${hasAudio(f) ? sayBtn(it.id, true) : ""}</div>
     <h2>${it.title}</h2>
     <div class="card"><p>${it.desc}</p></div>`;
+  syncSpeech();
 }
 
 /* the reading view shows one news item, all the news, or only one source's (with its short summary) */
@@ -736,8 +884,9 @@ function renderDetail(f, { src = null, id = null } = {}) {
     ? `<div class="card"><h3>Pe scurt</h3><ul class="brief">${s.brief.map(b => `<li>${b}</li>`).join("")}</ul><p class="note">${s.note}</p></div>`
     : "";
   f.dNews.innerHTML = byDay(list).map(([day, its]) => `<p class="day">${day}</p><ul class="news">${its.map(it =>
-    `<li id="n-${it.id}"><div class="n-src">${av(it.s)}<span>${it.s.full}</span><time>${it.time}</time></div><span class="tag${HOT.has(it.tag) ? " hot" : ""}">${it.tag}</span><h4>${it.title}</h4><p>${it.desc}</p></li>`
+    `<li id="n-${it.id}"><div class="n-src">${av(it.s)}<span>${it.s.full}</span><time>${it.time}</time>${hasAudio(f) ? sayBtn(it.id) : ""}</div><span class="tag${HOT.has(it.tag) ? " hot" : ""}">${it.tag}</span><h4>${it.title}</h4><p>${it.desc}</p></li>`
   ).join("")}</ul>`).join("");
+  syncSpeech();
 }
 
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -886,7 +1035,5 @@ addEventListener("touchend", e => {
 const start = fromHash(location.hash.slice(1));
 if (start) requestAnimationFrame(() => open(...start));
 </script>
-
-
 
 </html>
