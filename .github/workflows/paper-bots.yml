@@ -1,11 +1,11 @@
 # Boții paper (telefonul „Rezultate trading” de pe site). Rulează pe serverele GitHub, fără PC și fără chei API.
-# Simulează fiecare lumânare de 4h închisă de la rularea anterioară, deci o rulare pe zi dă același rezultat
+# Rulează la fiecare 4 ore și simulează fiecare lumânare de 4h închisă de la rularea anterioară, deci dă același rezultat
 # ca un bot pornit non-stop. Scrie trading/stare.json și trading/rezultate.js; nu atinge index.html.
 name: Boti paper - rezultate trading
 
 on:
   schedule:
-    - cron: "15 5 * * *"   # 07:15 ora României iarna, 08:15 vara (GitHub poate întârzia câteva minute)
+    - cron: "10 0,4,8,12,16,20 * * *"   # la 10 minute după închiderea fiecărei lumânări de 4h (GitHub poate întârzia câteva minute)
   workflow_dispatch:        # pornire manuală din tab-ul Actions
 
 permissions:

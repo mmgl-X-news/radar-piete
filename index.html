@@ -111,7 +111,7 @@ a { color: var(--accent); text-underline-offset: 3px; }
 
 .compact { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; transition: opacity 220ms ease; }
 .p-head { flex: none; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2px 8px; padding: 22px 22px 10px; }
-.p-head small { display: block; white-space: nowrap;font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.p-head small { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 .p-title.is-long { font-size: calc(var(--pw) * .092); }
 .p-title { grid-column: 1 / -1; font-family: var(--f-display); font-weight: 300; font-size: calc(var(--pw) * .13); line-height: 1; letter-spacing: -.03em; margin: 6px 0 0; white-space: nowrap; }
 .pill { display: inline-flex; align-items: center; gap: 5px; font-size: 10.5px; padding: 3px 9px; border-radius: 999px; background: rgba(255,255,255,.06); color: var(--accent); white-space: nowrap; margin-bottom: 4px; }
@@ -263,6 +263,11 @@ a { color: var(--accent); text-underline-offset: 3px; }
   font: 500 .85rem/1 var(--f-body); cursor: pointer; transition: background 200ms ease; }
 .say-pill:hover { background: var(--card-2); }
 .say-pill svg { width: 16px; height: 16px; flex: none; }
+.n-row { transition: height 320ms var(--ease), opacity 200ms ease, margin 320ms var(--ease); }
+.n-row.is-leaving { height: 0 !important; opacity: 0; margin-top: -8px; overflow: hidden; pointer-events: none; }
+.news li.is-seen { opacity: .55; }
+.uptodate { margin: 0; padding: 18px 12px; display: grid; gap: 6px; text-align: center; color: var(--muted); font-size: 12.5px; line-height: 1.5; }
+.uptodate b { font-family: var(--f-display); font-weight: 300; font-size: 22px; color: var(--fg); letter-spacing: -.01em; }
 .toast { position: fixed; left: 50%; bottom: calc(var(--tk-h, 30px) + 18px); z-index: 50; transform: translate(-50%, 12px); width: max-content; max-width: min(420px, calc(100vw - 32px));
   padding: 12px 16px; border-radius: 16px; background: #f3f4f6; color: #15171a; font-size: .85rem; line-height: 1.45; box-shadow: 0 10px 30px rgba(0,0,0,.4);
   opacity: 0; visibility: hidden; transition: opacity 250ms ease, transform 250ms ease, visibility 0s 250ms; }
@@ -351,7 +356,7 @@ a { color: var(--accent); text-underline-offset: 3px; }
 
 <main class="home">
   <header class="intro" id="intro">
-    <span class="eyebrow"><span class="dot"></span>Rezumat · 4 decembrie 2026</span>
+    <span class="eyebrow" id="updated"><span class="dot"></span>Actualizat</span>
     <h1>Daily news</h1>
   </header>
   <div class="stage"><div class="stack" id="stack"></div></div>
@@ -362,195 +367,34 @@ a { color: var(--accent); text-underline-offset: 3px; }
 <script src="trading/rezultate.js"></script>
 <script>
 const X = id => `https://x.com/${id}`;
-const SOURCES = [
-  {
-    id: "cryptoaici", handle: "CryptoAici", name: ["Crypto", "Aici"],
-    role: "Știri din economie, crypto, bursă și geopolitică",
-    tiles: [["0", "", "Postări", "doc"], ["0", "", "Teme", "grid"]],
-    extraTile: ["0", "/1", "Zile active", "cal"],
-    activity: [0],
-    brief: [],
-    note: "Nu a postat în această zi. Pot lipsi postări mai vechi din perioadă.",
-    days: []
-  },
-  {
-    id: "realdanielnita", handle: "realdanielnita", name: ["Daniel", "Nita"],
-    role: "Analist: crypto și bursa americană",
-    tiles: [["2", "", "Postări", "doc"], ["2", "", "Teme", "grid"]],
-    extraTile: ["1", "/1", "Zile active", "cal"],
-    activity: [2],
-    brief: ["Shortul pe ETH anunțat ieri e în profit; țintă de închidere la 1510 $.", "Reia articolul despre un posibil BTC „plat” și altcoinuri cu utilitate."],
-    note: "A postat de 3 ori; sărită o postare doar pentru abonați. Pot lipsi postări mai vechi din perioadă.",
-    days: [["Vineri, 4 decembrie", [
-      ["21:39", "Opinie", "Reia articolul despre „momentul 1980” al crypto", "Daniel îi îndeamnă pe urmăritori să recitească articolul din 4 februarie, în care susține că BTC ar putea rămâne plat, în timp ce altcoinurile cu utilitate reală ar putea avea randamente mai bune. Spune că ideea contrazice atât tabăra „doar BTC”, cât și pe cea a „altseason pentru totdeauna”.", "2128937271147835667"],
-      ["19:31", "Crypto", "Shortul pe ETH merge bine", "Daniel spune că shortul pe ETH anunțat ieri la live pe Breakout evoluează destul de bine. Ar vrea să închidă la 1510 $, pentru un profit de 1036 $. Crede că urmează un squeeze în sus pe ETH în câteva zile, dar speră să apuce să închidă înainte poziția în profit.", "2128904919017017572"]]]]
-  },
-  {
-    id: "andreibratucu", handle: "andreibratucu", name: ["Andrei", "Bratucu"],
-    role: "Crypto, TradFi și macro · CryptoVineri",
-    tiles: [["4", "", "Postări", "doc"], ["2", "", "Teme", "grid"]],
-    extraTile: ["1", "/1", "Zile active", "cal"],
-    activity: [4],
-    brief: ["Ieri, cel mai mare volum pe BTC din iunie 2022, cu capitulări: „un mic semn de speranță”.", "IBIT a revenit la prețul de listare.", "FOMC „interesant” după cifrele din piața muncii."],
-    note: "A postat de 4 ori. Pot lipsi postări mai vechi din perioadă.",
-    days: [["Vineri, 4 decembrie", [
-      ["21:18", "Crypto", "IBIT, înapoi la prețul de listare", "Andrei spune că cei care au luat BTC prin ETF nu o duc prea bine: IBIT a revenit la prețul de listare. Mesajul lui e că, dacă cineva se simte prost în legătură cu deciziile de investiții, nu e singurul.", "2128932070604890349"],
-      ["20:59", "Crypto", "BTC la 49k", "Andrei scrie scurt „49k… wow”, comentând nivelul la care a ajuns Bitcoin.", "2128927165203038229"],
-      ["15:35", "Economie", "Piața muncii din SUA și FOMC", "Andrei spune că, având în vedere cifrele de pe piața muncii, ședința FOMC va fi interesantă.", "2128845597201576109"],
-      ["13:17", "Crypto", "Cel mai mare volum din iunie 2022", "Andrei notează că ieri a fost ziua cu cel mai mare volum din iunie 2022, iar multe poziții acumulate în ultimii ani pe BTC au capitulat. Îl consideră un mic semn de speranță.", "2128810920843554889"]]]]
-  },
-  {
-    id: "blmihnea", handle: "blmihnea", name: ["BL", "Mihnea"],
-    role: "Crypto din 2017 · educație",
-    tiles: [["1", "", "Postări", "doc"], ["1", "", "Teme", "grid"]],
-    extraTile: ["1", "/1", "Zile active", "cal"],
-    activity: [1],
-    brief: ["FUD-ul cuantic va fi uitat; urmează FUD cu USDT și China."],
-    note: "A postat de 3 ori; sărite o postare de răspuns la un urmăritor și o repostare. Nicio postare lipsă.",
-    days: [["Vineri, 4 decembrie", [
-      ["12:05", "Opinie", "FUD-ul cuantic va fi uitat", "Mihnea crede că peste câțiva ani vom uita FUD-ul legat de computerele cuantice, care revine periodic. Spune că urmează FUD-ul cu USDT, apoi cel cu China care ar interzice BTC.", "2128792913442426999"]]]]
-  },
-  {
-    id: "chifoicristian", handle: "ChifoiCristian", name: ["Cristian", "Chifoi"],
-    role: "Rapoarte săptămânale de piață · The Liquidity Map",
-    tiles: [["4", "", "Postări", "doc"], ["2", "", "Teme", "grid"]],
-    extraTile: ["1", "/1", "Zile active", "cal"],
-    activity: [4],
-    brief: ["BTC la 49k: acumularea spot e gata, a intrat în long-uri cu levier.", "Decembrie decide dacă ciclul crypto s-a terminat sau abia începe.", "Îndeamnă la răbdare pe XRP și BTC."],
-    note: "A postat de 5 ori; sărită o repostare. Nicio postare lipsă.",
-    days: [["Vineri, 4 decembrie", [
-      ["23:11", "Opinie", "„Același mesaj și în ianuarie 2027”", "Cristian compară noiembrie–decembrie 2022, când era all-in pe Bitcoin și avea stări fizice neplăcute, cu prezentul. Concluzia lui este că ciclurile sunt aceleași și singurul lucru care se schimbă ești tu. Reia și o postare din 2023 despre zona de bottom la Bitcoin, 15–16.000 $.", "2128960354550268066"],
-      ["21:42", "Crypto", "XRP: zona de acumulare", "Cristian amintește de un video despre XRP făcut în august pentru familia lui din România și spune că aceasta este zona de acumulare. Îi îndeamnă pe urmăritori să nu cedeze și să își păstreze pozițiile.", "2128938115054407860"],
-      ["21:09", "Crypto", "Contează ce urmează: anii 5 și 6 din ciclul de 7 ani", "Cristian le spune urmăritorilor că nu pe el trebuie să-l mulțumească, ci pe ei înșiși, pentru curaj. Spune că lumea se stresează cu fundul perfect și diferența de 5k, uitând ce urmează: anii 5 și 6 din ciclul de 7 ani.", "2128929645001327072"],
-      ["20:37", "Crypto", "BTC la 49k: acumularea spot e gata", "Cristian spune că structura contează mai mult decât predicțiile de preț și trimite la un clip din iunie. Spune că și-a terminat acumularea spot și a intrat în long-uri cu levier. Pentru el, decembrie decide dacă ciclul crypto s-a terminat sau abia începe.", "2128921667925885370"]]]]
-  },
-  {
-    id: "misterspread", handle: "MisterSpread", name: ["Mister", "Spread"],
-    role: "Trader de peste 16 ani: FX, indici și BTC · ParadigmShift",
-    tiles: [["1", "", "Postări", "doc"], ["1", "", "Teme", "grid"]],
-    extraTile: ["1", "/1", "Zile active", "cal"],
-    activity: [1],
-    brief: ["Nivelurile lui pentru BTC: 58k, 53k, 44k; modelul din februarie indica 40k.", "Urmează capitulări."],
-    note: "A postat o dată. Nicio postare lipsă.",
-    days: [["Vineri, 4 decembrie", [
-      ["20:21", "Crypto", "„BTC face bottom când spune prețul”", "MisterSpread spune că Bitcoin nu face bottom când spun influencerii, ci când spune prețul. Își reia nivelurile 58k, 53k și 44k, spune că modelul din tweetul fixat vorbea de 40k încă din februarie și că acum urmează capitulări. Cardul de preț atașat postării arată BTC la 44.673 $, în scădere cu 13,64%.", "2128917560783667684"]]]]
-  },
-  {
-    id: "stefanstoean", handle: "stefanstoean", name: ["Stefan", "Stoean"],
-    role: "Co-fondator Pigli",
-    tiles: [["1", "", "Postări", "doc"], ["1", "", "Teme", "grid"]],
-    extraTile: ["1", "/1", "Zile active", "cal"],
-    activity: [1],
-    brief: ["Știrea cuantică de ieri, doar pretext pentru lichidări de long-uri."],
-    note: "A postat o dată. Nicio postare lipsă.",
-    days: [["Vineri, 4 decembrie", [
-      ["17:51", "Crypto", "Panica cuantică, pretext pentru lichidări", "Stefan spune că într-un nou video a demonstrat că știrea de ieri despre pericolul cuantic a fost doar un pretext pentru lichidarea long-urilor. Dacă pericolul ar fi fost real, spune el, BTC ar fi fost sub 20k la ora aceea.", "2128879756238311488"]]]]
-  },
-  {
-    id: "hobincus", handle: "hobincus", name: ["Alexandru", "Hobincu"],
-    role: "Trader · Market Opportunist",
-    tiles: [["1", "", "Postări", "doc"], ["1", "", "Teme", "grid"]],
-    extraTile: ["1", "/1", "Zile active", "cal"],
-    activity: [1],
-    brief: ["Update la tradingul pe Anthropic, după indicatorul lui de footprint."],
-    note: "A postat o dată. Nicio postare lipsă.",
-    days: [["Vineri, 4 decembrie", [
-      ["10:55", "Piață", "Update la tradingul pe Anthropic", "Alexandru spune că indicatorul lui de interes al prețului, bazat pe footprint, l-a salvat din nou: știa că piața are interes peste prețul din 19 noiembrie și trebuia doar o intrare bună. Spune că nu trebuie să aibă dreptate, ci doar să greșească mai rar decât are dreptate.", "2128775181946483061"]]]]
-  },
-  {
-    id: "gbuhnici", handle: "gbuhnici", name: ["George", "Buhnici"],
-    role: "Jurnalist din 1997 · tehnologie, inovație, sustenabilitate",
-    tiles: [["0", "", "Postări", "doc"], ["0", "", "Teme", "grid"]],
-    extraTile: ["0", "/1", "Zile active", "cal"],
-    activity: [0],
-    brief: [],
-    note: "Nu a postat în această zi. Nicio postare lipsă.",
-    days: []
-  }
-];
-
-const DAY_LABELS = ["4 dec"];
+/* the news on phones 1 and 2: JSON written by scripts/stiri.py every 4 hours (new posts added, items older than 48 h dropped) */
+/*NEWS-START*/
+const NEWS_UPDATED = 1796451373000;
 const PERIOD = "4 decembrie";
+const SOURCES = [
+  {"id": "cryptoaici", "handle": "CryptoAici", "name": ["Crypto", "Aici"], "role": "Știri din economie, crypto, bursă și geopolitică", "brief": [], "note": "Nu a postat în această zi. Pot lipsi postări mai vechi din perioadă.", "days": []},
+  {"id": "realdanielnita", "handle": "realdanielnita", "name": ["Daniel", "Nita"], "role": "Analist: crypto și bursa americană", "brief": ["Shortul pe ETH anunțat ieri e în profit; țintă de închidere la 1510 $.", "Reia articolul despre un posibil BTC „plat” și altcoinuri cu utilitate."], "note": "A postat de 3 ori; sărită o postare doar pentru abonați. Pot lipsi postări mai vechi din perioadă.", "days": [["Vineri, 4 decembrie", [["21:39", "Opinie", "Reia articolul despre „momentul 1980” al crypto", "Daniel îi îndeamnă pe urmăritori să recitească articolul din 4 februarie, în care susține că BTC ar putea rămâne plat, în timp ce altcoinurile cu utilitate reală ar putea avea randamente mai bune. Spune că ideea contrazice atât tabăra „doar BTC”, cât și pe cea a „altseason pentru totdeauna”.", "2128937271147835667"], ["19:31", "Crypto", "Shortul pe ETH merge bine", "Daniel spune că shortul pe ETH anunțat ieri la live pe Breakout evoluează destul de bine. Ar vrea să închidă la 1510 $, pentru un profit de 1036 $. Crede că urmează un squeeze în sus pe ETH în câteva zile, dar speră să apuce să închidă înainte poziția în profit.", "2128904919017017572"]]]]},
+  {"id": "andreibratucu", "handle": "andreibratucu", "name": ["Andrei", "Bratucu"], "role": "Crypto, TradFi și macro · CryptoVineri", "brief": ["Ieri, cel mai mare volum pe BTC din iunie 2022, cu capitulări: „un mic semn de speranță”.", "IBIT a revenit la prețul de listare.", "FOMC „interesant” după cifrele din piața muncii."], "note": "A postat de 4 ori. Pot lipsi postări mai vechi din perioadă.", "days": [["Vineri, 4 decembrie", [["21:18", "Crypto", "IBIT, înapoi la prețul de listare", "Andrei spune că cei care au luat BTC prin ETF nu o duc prea bine: IBIT a revenit la prețul de listare. Mesajul lui e că, dacă cineva se simte prost în legătură cu deciziile de investiții, nu e singurul.", "2128932070604890349"], ["20:59", "Crypto", "BTC la 49k", "Andrei scrie scurt „49k… wow”, comentând nivelul la care a ajuns Bitcoin.", "2128927165203038229"], ["15:35", "Economie", "Piața muncii din SUA și FOMC", "Andrei spune că, având în vedere cifrele de pe piața muncii, ședința FOMC va fi interesantă.", "2128845597201576109"], ["13:17", "Crypto", "Cel mai mare volum din iunie 2022", "Andrei notează că ieri a fost ziua cu cel mai mare volum din iunie 2022, iar multe poziții acumulate în ultimii ani pe BTC au capitulat. Îl consideră un mic semn de speranță.", "2128810920843554889"]]]]},
+  {"id": "blmihnea", "handle": "blmihnea", "name": ["BL", "Mihnea"], "role": "Crypto din 2017 · educație", "brief": ["FUD-ul cuantic va fi uitat; urmează FUD cu USDT și China."], "note": "A postat de 3 ori; sărite o postare de răspuns la un urmăritor și o repostare. Nicio postare lipsă.", "days": [["Vineri, 4 decembrie", [["12:05", "Opinie", "FUD-ul cuantic va fi uitat", "Mihnea crede că peste câțiva ani vom uita FUD-ul legat de computerele cuantice, care revine periodic. Spune că urmează FUD-ul cu USDT, apoi cel cu China care ar interzice BTC.", "2128792913442426999"]]]]},
+  {"id": "chifoicristian", "handle": "ChifoiCristian", "name": ["Cristian", "Chifoi"], "role": "Rapoarte săptămânale de piață · The Liquidity Map", "brief": ["BTC la 49k: acumularea spot e gata, a intrat în long-uri cu levier.", "Decembrie decide dacă ciclul crypto s-a terminat sau abia începe.", "Îndeamnă la răbdare pe XRP și BTC."], "note": "A postat de 5 ori; sărită o repostare. Nicio postare lipsă.", "days": [["Vineri, 4 decembrie", [["23:11", "Opinie", "„Același mesaj și în ianuarie 2027”", "Cristian compară noiembrie–decembrie 2022, când era all-in pe Bitcoin și avea stări fizice neplăcute, cu prezentul. Concluzia lui este că ciclurile sunt aceleași și singurul lucru care se schimbă ești tu. Reia și o postare din 2023 despre zona de bottom la Bitcoin, 15–16.000 $.", "2128960354550268066"], ["21:42", "Crypto", "XRP: zona de acumulare", "Cristian amintește de un video despre XRP făcut în august pentru familia lui din România și spune că aceasta este zona de acumulare. Îi îndeamnă pe urmăritori să nu cedeze și să își păstreze pozițiile.", "2128938115054407860"], ["21:09", "Crypto", "Contează ce urmează: anii 5 și 6 din ciclul de 7 ani", "Cristian le spune urmăritorilor că nu pe el trebuie să-l mulțumească, ci pe ei înșiși, pentru curaj. Spune că lumea se stresează cu fundul perfect și diferența de 5k, uitând ce urmează: anii 5 și 6 din ciclul de 7 ani.", "2128929645001327072"], ["20:37", "Crypto", "BTC la 49k: acumularea spot e gata", "Cristian spune că structura contează mai mult decât predicțiile de preț și trimite la un clip din iunie. Spune că și-a terminat acumularea spot și a intrat în long-uri cu levier. Pentru el, decembrie decide dacă ciclul crypto s-a terminat sau abia începe.", "2128921667925885370"]]]]},
+  {"id": "misterspread", "handle": "MisterSpread", "name": ["Mister", "Spread"], "role": "Trader de peste 16 ani: FX, indici și BTC · ParadigmShift", "brief": ["Nivelurile lui pentru BTC: 58k, 53k, 44k; modelul din februarie indica 40k.", "Urmează capitulări."], "note": "A postat o dată. Nicio postare lipsă.", "days": [["Vineri, 4 decembrie", [["20:21", "Crypto", "„BTC face bottom când spune prețul”", "MisterSpread spune că Bitcoin nu face bottom când spun influencerii, ci când spune prețul. Își reia nivelurile 58k, 53k și 44k, spune că modelul din tweetul fixat vorbea de 40k încă din februarie și că acum urmează capitulări. Cardul de preț atașat postării arată BTC la 44.673 $, în scădere cu 13,64%.", "2128917560783667684"]]]]},
+  {"id": "stefanstoean", "handle": "stefanstoean", "name": ["Stefan", "Stoean"], "role": "Co-fondator Pigli", "brief": ["Știrea cuantică de ieri, doar pretext pentru lichidări de long-uri."], "note": "A postat o dată. Nicio postare lipsă.", "days": [["Vineri, 4 decembrie", [["17:51", "Crypto", "Panica cuantică, pretext pentru lichidări", "Stefan spune că într-un nou video a demonstrat că știrea de ieri despre pericolul cuantic a fost doar un pretext pentru lichidarea long-urilor. Dacă pericolul ar fi fost real, spune el, BTC ar fi fost sub 20k la ora aceea.", "2128879756238311488"]]]]},
+  {"id": "hobincus", "handle": "hobincus", "name": ["Alexandru", "Hobincu"], "role": "Trader · Market Opportunist", "brief": ["Update la tradingul pe Anthropic, după indicatorul lui de footprint."], "note": "A postat o dată. Nicio postare lipsă.", "days": [["Vineri, 4 decembrie", [["10:55", "Piață", "Update la tradingul pe Anthropic", "Alexandru spune că indicatorul lui de interes al prețului, bazat pe footprint, l-a salvat din nou: știa că piața are interes peste prețul din 19 noiembrie și trebuia doar o intrare bună. Spune că nu trebuie să aibă dreptate, ci doar să greșească mai rar decât are dreptate.", "2128775181946483061"]]]]},
+  {"id": "gbuhnici", "handle": "gbuhnici", "name": ["George", "Buhnici"], "role": "Jurnalist din 1997 · tehnologie, inovație, sustenabilitate", "brief": [], "note": "Nu a postat în această zi. Nicio postare lipsă.", "days": []}
+];
+/*NEWS-END*/
 
 /* the second phone, "Top AI news": same structure as SOURCES */
 /*AI-START*/
 const AI_PERIOD = "4 decembrie";
 const AI_SOURCES = [
-  {
-    id: "openai", handle: "OpenAI", name: ["Open", "AI"], full: "OpenAI",
-    role: "Compania din spatele ChatGPT și al modelelor GPT",
-    tiles: [["0", "", "Postări", "doc"], ["0", "", "Teme", "grid"]],
-    extraTile: ["0", "/1", "Zile active", "cal"],
-    activity: [0],
-    brief: [],
-    note: "Nu a postat în această zi.",
-    days: []
-  },
-  {
-    id: "anthropic", handle: "AnthropicAI", name: ["Anthropic"],
-    role: "Compania din spatele modelelor Claude",
-    tiles: [["1", "", "Postări", "doc"], ["1", "", "Teme", "grid"]],
-    extraTile: ["1", "/1", "Zile active", "cal"],
-    activity: [1],
-    brief: ["Jared Kaplan prezintă tendința pierderii de pretraining la Anthropic."],
-    note: "A postat o dată. Nicio postare lipsă.",
-    days: [["Vineri, 4 decembrie", [
-      ["21:21", "Cercetare", "Jared Kaplan prezintă evoluția pierderii de pretraining", "Anthropic spune că, după ce OpenAI a publicat tendința pierderii de pretraining pentru modelele sale, șeful științific Jared Kaplan o prezintă acum pe a lor. Kaplan discută și avantajele și limitele pierderii ca măsură a ritmului la frontieră. Textul complet e pe site-ul Anthropic.", "2128932614069444731"]]]]
-  },
-  {
-    id: "deepmind", handle: "GoogleDeepMind", name: ["Google", "DeepMind"],
-    role: "Laboratorul de AI al Google · modelele Gemini",
-    tiles: [["1", "", "Postări", "doc"], ["1", "", "Teme", "grid"]],
-    extraTile: ["1", "/1", "Zile active", "cal"],
-    activity: [1],
-    brief: ["DeepMind, la NeurIPS 2026, cu sesiuni despre genomică, meteo și robotică."],
-    note: "A postat o dată. Nicio postare lipsă.",
-    days: [["Vineri, 4 decembrie", [
-      ["22:27", "Tehnologie", "DeepMind merge la NeurIPS 2026", "Google DeepMind anunță că va fi prezent la NeurIPS 2026, în Australia. La standul Google vor fi sesiuni, între care o prezentare a DeepMind Institute cu Shane Legg și prezentări ale echipelor de genomică, meteo și robotică.", "2128949248779833491"]]]]
-  },
-  {
-    id: "metaai", handle: "AIatMeta", name: ["Meta", "AI"],
-    role: "Divizia de AI a Meta · modelele Llama",
-    tiles: [["0", "", "Postări", "doc"], ["0", "", "Teme", "grid"]],
-    extraTile: ["0", "/1", "Zile active", "cal"],
-    activity: [0],
-    brief: [],
-    note: "Nu a postat în această zi.",
-    days: []
-  },
-  {
-    id: "xai", handle: "xai", name: ["xAI"],
-    role: "Compania lui Elon Musk · modelele Grok",
-    tiles: [["0", "", "Postări", "doc"], ["0", "", "Teme", "grid"]],
-    extraTile: ["0", "/1", "Zile active", "cal"],
-    activity: [0],
-    brief: [],
-    note: "Nu a postat în această zi; sărite 2 repostări (Acordul White House despre Super Intelligence).",
-    days: []
-  },
-  {
-    id: "mistral", handle: "MistralAI", name: ["Mistral", "AI"],
-    role: "Compania franceză de AI · modelele Mistral",
-    tiles: [["2", "", "Postări", "doc"], ["2", "", "Teme", "grid"]],
-    extraTile: ["1", "/1", "Zile active", "cal"],
-    activity: [2],
-    brief: ["Clipstral: căutare vizuală de schimbări în imagini aeriene.", "Crashtral: simulare de impact cu defect găsit și întăriri propuse."],
-    note: "A postat de 2 ori. Nicio postare lipsă.",
-    days: [["Vineri, 4 decembrie", [
-      ["18:00", "Produs", "Mistral Multimodal Embed („Clipstral”) pentru căutare vizuală", "Mistral arată modelul Multimodal Embed, numit Clipstral, creat cu Mistral Forge pentru căutare vizuală, într-un exemplu de căutare de schimbări în imagini aeriene. Compania spune că 13 din primele 16 rezultate sunt locuri care au pierdut pădure între 2019 și 2021, conform Global Forest Watch.", "2128882023507128820"],
-      ["12:23", "Demo", "Crashtral: simulare de impact într-un flux de inginerie", "Mistral arată Crash Dynamics (Crashtral) într-un flux de lucru existent. Prin Vibe, au cerut simularea unui impact pentru un prototip de pickup; modelul a rulat testul, a oferit linkuri 3D, a găsit un defect la cadrul din față și a propus întăriri.", "2128797376907206781"]]]]
-  },
-  {
-    id: "rundown", handle: "TheRundownAI", name: ["The", "Rundown", "AI"], full: "The Rundown AI",
-    role: "Newsletter zilnic cu știri din AI",
-    tiles: [["1", "", "Postări", "doc"], ["1", "", "Teme", "grid"]],
-    extraTile: ["1", "/1", "Zile active", "cal"],
-    activity: [1],
-    brief: ["Marile companii tech trag un semnal de alarmă privind criptarea după descoperiri făcute cu AI."],
-    note: "A postat de 2 ori; sărit rezumatul de știri generale din tech. Nicio postare lipsă.",
-    days: [["Vineri, 4 decembrie", [
-      ["13:30", "Rezumat", "Top știri AI din 4 decembrie", "The Rundown AI listează: marile companii tech trag un semnal de alarmă privind criptarea după descoperiri făcute cu AI, un tip pentru începători (fișierul „About Me”), cum transformi comentarii dintr-un sondaj într-un grafic cu AI și audierea lui Jensen Huang pe tema contrabandei de cipuri.", "2128814162415370456"]]]]
-  }
+  {"id": "openai", "handle": "OpenAI", "name": ["Open", "AI"], "full": "OpenAI", "role": "Compania din spatele ChatGPT și al modelelor GPT", "brief": [], "note": "Nu a postat în această zi.", "days": []},
+  {"id": "anthropic", "handle": "AnthropicAI", "name": ["Anthropic"], "role": "Compania din spatele modelelor Claude", "brief": ["Jared Kaplan prezintă tendința pierderii de pretraining la Anthropic."], "note": "A postat o dată. Nicio postare lipsă.", "days": [["Vineri, 4 decembrie", [["21:21", "Cercetare", "Jared Kaplan prezintă evoluția pierderii de pretraining", "Anthropic spune că, după ce OpenAI a publicat tendința pierderii de pretraining pentru modelele sale, șeful științific Jared Kaplan o prezintă acum pe a lor. Kaplan discută și avantajele și limitele pierderii ca măsură a ritmului la frontieră. Textul complet e pe site-ul Anthropic.", "2128932614069444731"]]]]},
+  {"id": "deepmind", "handle": "GoogleDeepMind", "name": ["Google", "DeepMind"], "role": "Laboratorul de AI al Google · modelele Gemini", "brief": ["DeepMind, la NeurIPS 2026, cu sesiuni despre genomică, meteo și robotică."], "note": "A postat o dată. Nicio postare lipsă.", "days": [["Vineri, 4 decembrie", [["22:27", "Tehnologie", "DeepMind merge la NeurIPS 2026", "Google DeepMind anunță că va fi prezent la NeurIPS 2026, în Australia. La standul Google vor fi sesiuni, între care o prezentare a DeepMind Institute cu Shane Legg și prezentări ale echipelor de genomică, meteo și robotică.", "2128949248779833491"]]]]},
+  {"id": "metaai", "handle": "AIatMeta", "name": ["Meta", "AI"], "role": "Divizia de AI a Meta · modelele Llama", "brief": [], "note": "Nu a postat în această zi.", "days": []},
+  {"id": "xai", "handle": "xai", "name": ["xAI"], "role": "Compania lui Elon Musk · modelele Grok", "brief": [], "note": "Nu a postat în această zi; sărite 2 repostări (Acordul White House despre Super Intelligence).", "days": []},
+  {"id": "mistral", "handle": "MistralAI", "name": ["Mistral", "AI"], "role": "Compania franceză de AI · modelele Mistral", "brief": ["Clipstral: căutare vizuală de schimbări în imagini aeriene.", "Crashtral: simulare de impact cu defect găsit și întăriri propuse."], "note": "A postat de 2 ori. Nicio postare lipsă.", "days": [["Vineri, 4 decembrie", [["18:00", "Produs", "Mistral Multimodal Embed („Clipstral”) pentru căutare vizuală", "Mistral arată modelul Multimodal Embed, numit Clipstral, creat cu Mistral Forge pentru căutare vizuală, într-un exemplu de căutare de schimbări în imagini aeriene. Compania spune că 13 din primele 16 rezultate sunt locuri care au pierdut pădure între 2019 și 2021, conform Global Forest Watch.", "2128882023507128820"], ["12:23", "Demo", "Crashtral: simulare de impact într-un flux de inginerie", "Mistral arată Crash Dynamics (Crashtral) într-un flux de lucru existent. Prin Vibe, au cerut simularea unui impact pentru un prototip de pickup; modelul a rulat testul, a oferit linkuri 3D, a găsit un defect la cadrul din față și a propus întăriri.", "2128797376907206781"]]]]},
+  {"id": "rundown", "handle": "TheRundownAI", "name": ["The", "Rundown", "AI"], "full": "The Rundown AI", "role": "Newsletter zilnic cu știri din AI", "brief": ["Marile companii tech trag un semnal de alarmă privind criptarea după descoperiri făcute cu AI."], "note": "A postat de 2 ori; sărit rezumatul de știri generale din tech. Nicio postare lipsă.", "days": [["Vineri, 4 decembrie", [["13:30", "Rezumat", "Top știri AI din 4 decembrie", "The Rundown AI listează: marile companii tech trag un semnal de alarmă privind criptarea după descoperiri făcute cu AI, un tip pentru începători (fișierul „About Me”), cum transformi comentarii dintr-un sondaj într-un grafic cu AI și audierea lui Jensen Huang pe tema contrabandei de cipuri.", "2128814162415370456"]]]]}
 ];
 /*AI-END*/
 
@@ -661,6 +505,51 @@ function pickVoice() {
 }
 if (TTS) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; addEventListener("pagehide", () => speechSynthesis.cancel()); }
 
+/* news opened or heard leave the phone list (kept on this device only, in localStorage); "Citește tot" still has them, dimmed */
+const SEEN_KEY = "dn-seen";
+const seen = new Set((() => { try { return JSON.parse(localStorage.getItem(SEEN_KEY)) || []; } catch { return []; } })());
+const hides = f => !!f.audio;
+function markSeen(id) {
+  if (seen.has(id)) return;
+  seen.add(id);
+  try {
+    const live = new Set(FEEDS.flatMap(f => f.items.map(it => it.id)));
+    localStorage.setItem(SEEN_KEY, JSON.stringify([...seen].filter(x => live.has(x))));
+  } catch {}
+}
+const unseen = f => ordered(f).filter(it => !hides(f) || !seen.has(it.id));
+/* an item just opened or heard slides out of the phone list */
+function leaveList(id) {
+  FEEDS.forEach(f => {
+    if (!hides(f)) return;
+    const n = f.feedEl.querySelector(`.notif[data-id="${id}"]`), row = n && n.closest(".n-row");
+    const li = f.dNews.querySelector(`#n-${id}`);
+    if (li) li.classList.add("is-seen");
+    if (!row) return;
+    row.style.height = row.offsetHeight + "px";
+    row.getBoundingClientRect();
+    row.classList.add("is-leaving");
+    setTimeout(() => renderFeed(f, true), T(360));
+  });
+}
+function heard(id) { markSeen(id); leaveList(id); }
+
+/* the news update time, in Romanian time: "6 decembrie, 12:05" on the home screen, "Azi · 12:05" / "Ieri · 20:00" / "5 dec · 20:00" on the phone */
+const RO_MONTHS = ["ianuarie", "februarie", "martie", "aprilie", "mai", "iunie", "iulie", "august", "septembrie", "octombrie", "noiembrie", "decembrie"];
+function roParts(ms) {
+  const p = Object.fromEntries(new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Bucharest", year: "numeric", month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit", hourCycle: "h23" })
+    .formatToParts(new Date(ms)).map(x => [x.type, x.value]));
+  return { d: +p.day, m: +p.month - 1, y: +p.year, hm: `${p.hour}:${p.minute}` };
+}
+const updLong = ms => { const p = roParts(ms); return `${p.d} ${RO_MONTHS[p.m]}, ${p.hm}`; };
+const updShort = ms => {
+  const p = roParts(ms), same = (a, b) => a.d === b.d && a.m === b.m && a.y === b.y;
+  if (same(p, roParts(Date.now()))) return `Azi · ${p.hm}`;
+  if (same(p, roParts(Date.now() - 864e5))) return `Ieri · ${p.hm}`;
+  return `${p.d} ${RO_MONTHS[p.m].slice(0, 3)} · ${p.hm}`;
+};
+document.getElementById("updated").innerHTML = `<span class="dot"></span>Actualizat · ${updLong(NEWS_UPDATED)}`;
+
 const player = { gen: 0, queue: [], feed: null, all: false, cur: null, u: null };
 const plainText = h => { const d = document.createElement("div"); d.innerHTML = h; return d.textContent.replace(/\s+/g, " ").trim(); };
 const endDot = t => /[.!?…:]$/.test(t) ? t : t + ".";
@@ -693,8 +582,8 @@ function play(f, list, all) {
 function next(gen) {
   if (gen !== player.gen) return;
   const p = player.queue.shift();
-  if (!p) { stopSpeech(); return; }
-  if (p.id !== player.cur) { player.cur = p.id; syncSpeech(true); }
+  if (!p) { const last = player.cur; stopSpeech(); if (last) heard(last); return; }
+  if (p.id !== player.cur) { if (player.cur) heard(player.cur); player.cur = p.id; syncSpeech(true); }
   const u = new SpeechSynthesisUtterance(p.t);
   u.lang = voice ? voice.lang : "ro-RO";
   if (voice) u.voice = voice;
@@ -763,9 +652,9 @@ function toast(msg) {
 /* three phones, stacked like the iPhone app switcher: the one in front is read, the ones behind are zoomed out and dimmed;
    tapping one behind (or swiping sideways) brings it to the front. Each phone has its own sources and its own reading view. */
 const FEEDS = [
-  { key: "x", title: "News", period: PERIOD, sources: SOURCES, all: "stiri", audio: true,
+  { key: "x", title: "News", period: PERIOD, sources: SOURCES, all: "stiri", audio: true, upd: NEWS_UPDATED,
     foot: "Rezumat din postările de pe X. Cifrele și opiniile aparțin autorilor. Nimic de aici nu este o recomandare de investiții." },
-  { key: "ai", title: "Top AI news", period: AI_PERIOD, sources: AI_SOURCES, all: "ai", audio: true,
+  { key: "ai", title: "Top AI news", period: AI_PERIOD, sources: AI_SOURCES, all: "ai", audio: true, upd: NEWS_UPDATED,
     foot: "Rezumat din postările de pe X ale companiilor și publicațiilor de AI. Informațiile și opiniile aparțin autorilor." },
   { key: "trading", title: "Rezultate trading", period: TRADING.period, sources: TRADING.sources, all: "trading",
     eyebrow: "Paper trading · bani simulați, prețuri reale", allTitle: "Toate rezultatele", filterLabel: "Filtrează după bot",
@@ -792,7 +681,7 @@ FEEDS.forEach(f => {
     <div class="island"></div>
     <div class="status"><span>9:41</span>${STATUS_ICONS}</div>
     <div class="compact">
-      <div class="p-head"><small>${f.period}</small>
+      <div class="p-head"><small${f.upd ? ` title="Actualizat ${updLong(f.upd)}"` : ""}>${f.upd ? updShort(f.upd) : f.period}</small>
         <button type="button" class="sort" data-order="old" aria-label="Schimbă ordinea știrilor"></button>
         <h2 class="p-title${f.title.length > 12 ? " is-long" : ""}">${f.title}</h2></div>
       <div class="feed" tabindex="0" aria-label="Lista ${f.title}"></div>
@@ -829,7 +718,7 @@ FEEDS.forEach(f => {
   f.sortBtn.addEventListener("click", () => { f.order = f.order === "new" ? "old" : "new"; renderFeed(f); });
   f.listenBtn = q(".listen");
   if (f.listenBtn) f.listenBtn.addEventListener("click", () => {
-    if (player.feed === f && player.all) stopSpeech(); else play(f, ordered(f), true);
+    if (player.feed === f && player.all) stopSpeech(); else play(f, unseen(f), true);
   });
   f.feedEl.addEventListener("click", e => { const n = e.target.closest(".notif"); if (n) openView(f, { id: n.dataset.id }); });
   q(".readall").addEventListener("click", () => openView(f));
@@ -846,12 +735,16 @@ FEEDS.forEach(f => {
 });
 
 /* phone list: all of this phone's sources mixed, in time order */
-function renderFeed(f) {
+function renderFeed(f, keepScroll = false) {
+  const top = f.feedEl.scrollTop, list = unseen(f);
   const notif = it => `<button type="button" class="notif" data-id="${it.id}">${av(it.s)}<span class="top"><span>${it.s.full}</span><time>${it.time}</time></span><p>${it.title}</p></button>`;
-  f.feedEl.innerHTML = f.items.length ? byDay(ordered(f)).map(([day, its]) => `<p class="f-day">${day}</p>` + its.map(it =>
+  f.feedEl.innerHTML = list.length ? byDay(list).map(([day, its]) => `<p class="f-day">${day}</p>` + its.map(it =>
     hasAudio(f) ? `<div class="n-row">${notif(it)}${sayBtn(it.id)}</div>` : notif(it)
-  ).join("")).join("") : `<p class="note" style="padding:12px">${f.empty || `Nicio știre în ${f.period}.`}</p>`;
-  f.feedEl.scrollTop = 0;
+  ).join("")).join("") : f.items.length && hides(f)
+    ? `<p class="uptodate"><b>Ești la zi</b>Știrile noi apar la fiecare 4 ore. Cele citite sau ascultate rămân în „Citește tot”.</p>`
+    : `<p class="note" style="padding:12px">${f.empty || `Nicio știre în ${f.period}.`}</p>`;
+  f.feedEl.scrollTop = keepScroll ? top : 0;
+  if (f.listenBtn) f.listenBtn.style.display = list.length || (player.feed === f && player.all) ? "" : "none";
   f.sortBtn.dataset.order = f.order;
   f.sortBtn.innerHTML = `${SORT_ICON}${f.order === "new" ? "Cele mai noi" : "Cele mai vechi"}`;
   syncSpeech();
@@ -884,7 +777,7 @@ function renderDetail(f, { src = null, id = null } = {}) {
     ? `<div class="card"><h3>Pe scurt</h3><ul class="brief">${s.brief.map(b => `<li>${b}</li>`).join("")}</ul><p class="note">${s.note}</p></div>`
     : "";
   f.dNews.innerHTML = byDay(list).map(([day, its]) => `<p class="day">${day}</p><ul class="news">${its.map(it =>
-    `<li id="n-${it.id}"><div class="n-src">${av(it.s)}<span>${it.s.full}</span><time>${it.time}</time>${hasAudio(f) ? sayBtn(it.id) : ""}</div><span class="tag${HOT.has(it.tag) ? " hot" : ""}">${it.tag}</span><h4>${it.title}</h4><p>${it.desc}</p></li>`
+    `<li id="n-${it.id}"${hides(f) && seen.has(it.id) ? ' class="is-seen"' : ""}><div class="n-src">${av(it.s)}<span>${it.s.full}</span><time>${it.time}</time>${hasAudio(f) ? sayBtn(it.id) : ""}</div><span class="tag${HOT.has(it.tag) ? " hot" : ""}">${it.tag}</span><h4>${it.title}</h4><p>${it.desc}</p></li>`
   ).join("")}</ul>`).join("");
   syncSpeech();
 }
@@ -938,6 +831,7 @@ function open(f, { src = null, id = null } = {}) {
   bringToFront(f, false);
   busy = true; current = f;
   renderDetail(f, { src, id });
+  if (id && hides(f) && !seen.has(id)) { markSeen(id); f.leaving = id; }
   const phone = f.el;
   const r = phone.getBoundingClientRect();
   const ghost = document.createElement("div");
@@ -981,7 +875,9 @@ function close() {
       phone.getBoundingClientRect();
       phone.classList.remove("no-tr");
       document.body.classList.remove("locked");
+      const was = current;
       current = null; busy = false;
+      if (was.leaving) { leaveList(was.leaving); was.leaving = null; }
     }, T(580));
   }, T(180));
 }
