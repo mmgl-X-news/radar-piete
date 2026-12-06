@@ -369,7 +369,7 @@ a { color: var(--accent); text-underline-offset: 3px; }
 const X = id => `https://x.com/${id}`;
 /* the news on phones 1 and 2: JSON written by scripts/stiri.py every 4 hours (new posts added, items older than 48 h dropped) */
 /*NEWS-START*/
-const NEWS_UPDATED = 1796513181147;
+const NEWS_UPDATED = 1796522697510;
 const PERIOD = "4–6 decembrie";
 const SOURCES = [
   {"id": "cryptoaici", "handle": "CryptoAici", "name": ["Crypto", "Aici"], "role": "Știri din economie, crypto, bursă și geopolitică", "brief": ["Fear & Greed la 2/100, minim istoric (CoinMarketCap).", "OpenAI și Anthropic, comunicat vag despre vulnerabilități criptografice; fără demonstrație privind Bitcoin.", "X Money se declară pregătit post-cuantic.", "Mutările atribuite lui Satoshi, posibil false (neconfirmat oficial)."], "note": "A postat de 4 ori. Pot lipsi postări mai vechi.", "days": [["Duminică, 6 decembrie", [["00:41", "Crypto", "Fear & Greed la 2, minim istoric", "Indicele Crypto Fear & Greed publicat de CoinMarketCap a coborât la 2 din 100, cel mai scăzut nivel de la lansarea sa în 2023. Sentimentul e de frică extremă, pe fondul scăderilor din piața crypto și al îngrijorărilor privind securitatea criptografică. Astfel de niveluri pot coincide cu capitularea investitorilor, dar nu garantează că s-a atins minimul bear market-ului.", "2129345364209594405"]]], ["Sâmbătă, 5 decembrie", [["23:42", "Tehnologie", "OpenAI și Anthropic, declarații vagi despre criptografie", "OpenAI și Anthropic spun că au descoperit vulnerabilități în criptografia care protejează internetul, fără să precizeze ce algoritmi sunt afectați. Susțin că standardele post-cuantice NIST nu sunt afectate și că nu există o amenințare imediată. CryptoAici consideră comunicatul mai degrabă o poziționare politică decât o dezvăluire științifică și notează că nu există nicio demonstrație publică privind compromiterea Bitcoin.", "2129330521368928636"], ["22:10", "Tehnologie", "X Money, pregătit pentru era post-cuantică", "X Money, platforma financiară a lui Elon Musk, anunță că infrastructura sa folosește criptografie gândită să reziste inclusiv atacurilor cu calculatoare cuantice. Anunțul vine pe fondul îngrijorărilor privind securitatea sistemelor financiare. Postarea sugerează că securitatea post-cuantică ar putea deveni un avantaj competitiv.", "2129307460091670914"], ["13:58", "Crypto", "Mutările lui Satoshi, posibil false", "Informațiile despre tranzacții din portofelele lui Satoshi Nakamoto ar putea fi false: sistemul Arkham Intelligence ar fi fost compromis pentru a eticheta greșit adrese Bitcoin. Presupusele tranzacții nu ar dovedi deci că Satoshi și-a mutat monedele. Informația rămâne neconfirmată oficial.", "2129183587282960760"]]]]},
@@ -426,7 +426,7 @@ const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 const intro = document.getElementById("intro");
 
 /* Crypto Fear & Greed (alternative.me): the value saved at the last update, refreshed live when the page is allowed to fetch it */
-const FNG = { value: 9, label: "Extreme Fear", date: "6 dec" };
+const FNG = { value: 8, label: "Extreme Fear", date: "6 dec" };
 const FNG_RO = { "Extreme Fear": "Frică extremă", "Fear": "Frică", "Neutral": "Neutru", "Greed": "Lăcomie", "Extreme Greed": "Lăcomie extremă" };
 const FNG_COLORS = ["#ea3943", "#ea8c00", "#f3d42f", "#93d900", "#16c784"];
 const fngEl = document.getElementById("fng");
@@ -457,14 +457,14 @@ fetch("https://api.alternative.me/fng/?limit=1").then(r => r.json()).then(j => {
 /* market ticker: [symbol, last price, change % for the day]; prices keep the decimals they were quoted with.
    The block between the markers is rewritten by preturi-radar.ps1 on every run. */
 /*MARKET-START*/
-const MARKET_TIME = "6 dec, 01:26";
+const MARKET_TIME = "6 dec, 04:05";
 const MARKET = [
-  ["BTCUSDT", "42738.89", -6.07],
-  ["ETHUSDT", "1320.40", -6.65],
-  ["CHEXUSDT", "0.005934", 0.73],
-  ["ARBUSDT", "0.1003", -3.56],
-  ["LINKUSDT", "7.245", -4.20],
-  ["HYPEUSDT", "58.680", -4.74],
+  ["BTCUSDT", "43715.30", 1.48],
+  ["ETHUSDT", "1359.68", 2.25],
+  ["CHEXUSDT", "0.005988", 0.40],
+  ["ARBUSDT", "0.1021", 0.69],
+  ["LINKUSDT", "7.403", 1.72],
+  ["HYPEUSDT", "59.360", 0.85],
   ["AMD", "451.14", -8.02],
   ["SP500", "7297.07", -1.47],
   ["MSFT", "450.00", -3.66],
