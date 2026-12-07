@@ -1,6 +1,6 @@
 /* Generat automat de scripts/paper_bots.py. Nu edita de mână. */
 window.TRADING_DATA = {
- "updated": "7 dec, 03:51",
+ "updated": "7 dec, 17:08",
  "period": "5–7 decembrie",
  "sources": [
   {
@@ -48,11 +48,11 @@ window.TRADING_DATA = {
      "Luni, 7 decembrie",
      [
       [
-       "03:51",
+       "17:08",
        "Raport",
        "Capital 100,00 USDT · +0,00%",
-       "Fără poziție. Prețul BTC: 46.428,74. EMA 20 sub EMA 50, preț sub EMA 200. Aștept un cross în sus al EMA 20 peste EMA 50.",
-       "2129755560248082434"
+       "Fără poziție. Prețul BTC: 47.599,32. EMA 20 sub EMA 50, preț sub EMA 200. Aștept un cross în sus al EMA 20 peste EMA 50.",
+       "2129956139129896962"
       ]
      ]
     ]
@@ -103,11 +103,11 @@ window.TRADING_DATA = {
      "Luni, 7 decembrie",
      [
       [
-       "03:51",
+       "17:08",
        "Raport",
        "Capital 100,00 USDT · +0,00%",
-       "Fără poziție. Prețul ETH: 1.431,96. EMA 20 sub EMA 50, preț sub EMA 200, nu deasupra norului Ichimoku. Aștept un cross în sus al EMA 20 peste EMA 50.",
-       "2129755560252276738"
+       "Fără poziție. Prețul ETH: 1.479,21. EMA 20 sub EMA 50, preț sub EMA 200, nu deasupra norului Ichimoku. Aștept un cross în sus al EMA 20 peste EMA 50.",
+       "2129956139134091266"
       ]
      ]
     ]
@@ -158,11 +158,11 @@ window.TRADING_DATA = {
      "Luni, 7 decembrie",
      [
       [
-       "03:51",
+       "17:08",
        "Raport",
        "Capital 100,00 USDT · +0,00%",
-       "Fără poziție. Prețul BTC: 46.428,74. EMA 20 sub EMA 50, preț sub EMA 200, nu deasupra norului Ichimoku. Aștept un cross în sus al EMA 20 peste EMA 50.",
-       "2129755560256471042"
+       "Fără poziție. Prețul BTC: 47.599,32. EMA 20 sub EMA 50, preț sub EMA 200, nu deasupra norului Ichimoku. Aștept un cross în sus al EMA 20 peste EMA 50.",
+       "2129956139138285570"
       ]
      ]
     ]
