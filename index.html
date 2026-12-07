@@ -369,7 +369,7 @@ a { color: var(--accent); text-underline-offset: 3px; }
 const X = id => `https://x.com/${id}`;
 /* the news on phones 1 and 2: JSON written by scripts/stiri.py every 4 hours (new posts added, items older than 48 h dropped) */
 /*NEWS-START*/
-const NEWS_UPDATED = 1796609646262;
+const NEWS_UPDATED = 1796624025329;
 const PERIOD = "5–6 decembrie";
 const SOURCES = [
   {"id": "cryptoaici", "handle": "CryptoAici", "name": ["Crypto", "Aici"], "role": "Știri din economie, crypto, bursă și geopolitică", "brief": ["NSA ia în calcul restricții pentru cercetarea AI în criptografie; Axios: Anthropic, OpenAI și Google au informat autoritățile.", "Nasdaq și NYSE Arca trec la 23 de ore pe zi din 7 decembrie.", "Glassnode: peste 12 mil. BTC (~60%) pe pierdere, peste nivelul FTX.", "Fear & Greed la 2/100, minim istoric (CoinMarketCap)."], "note": "A postat de 4 ori în fereastră. Pot lipsi postări mai vechi.", "days": [["Duminică, 6 decembrie", [["23:43", "Tehnologie", "AI-ul ar putea sparge criptarea, au informat NSA", "Potrivit Axios, Anthropic, OpenAI și, într-o măsură mai mică, Google au anunțat autoritățile americane că progresează mult mai repede decât anticipau în problemele matematice din spatele criptografiei. Nu au spart încă criptarea, dar cred că ar putea, cu suficiente resurse de calcul. Administrația Trump ar fi cerut suspendarea acestor cercetări, iar implicațiile pentru Bitcoin rămân neclare.", "2129693158132896075"], ["22:25", "Politică", "NSA analizează restricții pentru cercetarea AI în criptografie", "Potrivit Reuters, NSA ia în calcul autorizații de securitate pentru cercetătorii AI care studiază vulnerabilitățile algoritmilor criptografici și vrea acces la descoperiri înainte de publicare. Google, OpenAI și Anthropic și-ar fi suspendat deja unele cercetări la cererea agenției. Ar fi cele mai restrictive reguli americane în domeniu din anii 1990.", "2129673618741170333"], ["22:16", "Piață", "Nasdaq și NYSE Arca trec la tranzacționare 23 de ore pe zi", "De luni, 7 decembrie, de la 04:00 ora României, Nasdaq și NYSE Arca tranzacționează 23 de ore pe zi, cinci zile pe săptămână, cu pauză între 03:00 și 04:00 de marți până vineri. Bursa americană se apropie astfel de funcționarea continuă a pieței crypto.", "2129671353842143514"], ["22:12", "Crypto", "Peste 12 milioane de BTC, pe pierdere", "Potrivit Glassnode, peste 12 milioane de BTC, aproximativ 60% din ofertă, erau sâmbătă pe pierdere nerealizată, mai mult decât la capitularea din noiembrie 2022 (FTX). Istoric, peste 50% din ofertă pe pierdere a coincis des cu minimele de bear market, dar nu confirmă că minimul a fost atins.", "2129670394311512213"], ["00:41", "Crypto", "Fear & Greed la 2, minim istoric", "Indicele Crypto Fear & Greed publicat de CoinMarketCap a coborât la 2 din 100, cel mai scăzut nivel de la lansarea sa în 2023. Sentimentul e de frică extremă, pe fondul scăderilor din piața crypto și al îngrijorărilor privind securitatea criptografică. Astfel de niveluri pot coincide cu capitularea investitorilor, dar nu garantează că s-a atins minimul bear market-ului.", "2129345364209594405"]]], ["Sâmbătă, 5 decembrie", [["23:42", "Tehnologie", "OpenAI și Anthropic, declarații vagi despre criptografie", "OpenAI și Anthropic spun că au descoperit vulnerabilități în criptografia care protejează internetul, fără să precizeze ce algoritmi sunt afectați. Susțin că standardele post-cuantice NIST nu sunt afectate și că nu există o amenințare imediată. CryptoAici consideră comunicatul mai degrabă o poziționare politică decât o dezvăluire științifică și notează că nu există nicio demonstrație publică privind compromiterea Bitcoin.", "2129330521368928636"], ["22:10", "Tehnologie", "X Money, pregătit pentru era post-cuantică", "X Money, platforma financiară a lui Elon Musk, anunță că infrastructura sa folosește criptografie gândită să reziste inclusiv atacurilor cu calculatoare cuantice. Anunțul vine pe fondul îngrijorărilor privind securitatea sistemelor financiare. Postarea sugerează că securitatea post-cuantică ar putea deveni un avantaj competitiv.", "2129307460091670914"], ["13:58", "Crypto", "Mutările lui Satoshi, posibil false", "Informațiile despre tranzacții din portofelele lui Satoshi Nakamoto ar putea fi false: sistemul Arkham Intelligence ar fi fost compromis pentru a eticheta greșit adrese Bitcoin. Presupusele tranzacții nu ar dovedi deci că Satoshi și-a mutat monedele. Informația rămâne neconfirmată oficial.", "2129183587282960760"]]]]},
@@ -457,14 +457,14 @@ fetch("https://api.alternative.me/fng/?limit=1").then(r => r.json()).then(j => {
 /* market ticker: [symbol, last price, change % for the day]; prices keep the decimals they were quoted with.
    The block between the markers is rewritten by preturi-radar.ps1 on every run. */
 /*MARKET-START*/
-const MARKET_TIME = "7 dec, 04:14";
+const MARKET_TIME = "7 dec, 08:13";
 const MARKET = [
-  ["BTCUSDT", "46959.48", 1.14],
-  ["ETHUSDT", "1455.40", 1.64],
-  ["CHEXUSDT", "0.006515", 0.29],
-  ["ARBUSDT", "0.1100", 0.18],
-  ["LINKUSDT", "7.622", 0.97],
-  ["HYPEUSDT", "62.640", 0.29],
+  ["BTCUSDT", "48078.94", 3.55],
+  ["ETHUSDT", "1489.97", 4.05],
+  ["CHEXUSDT", "0.006428", -1.05],
+  ["ARBUSDT", "0.1093", -0.46],
+  ["LINKUSDT", "7.663", 1.51],
+  ["HYPEUSDT", "62.450", -0.02],
   ["AMD", "451.14", -8.02],
   ["SP500", "7297.07", -1.47],
   ["MSFT", "450.00", -3.66],
@@ -477,7 +477,7 @@ const MARKET = [
   ["MRVL", "151.91", -5.91],
   ["GOOGL", "285.39", -2.17],
   ["NVDA", "138.81", -7.81],
-  ["688825", "39.47", 0.43]
+  ["688825", "38.38", -2.34]
 ];
 /*MARKET-END*/
 const fmtPrice = p => { const d = (p.split(".")[1] || "").length; return Number(p).toLocaleString("ro-RO", { minimumFractionDigits: d, maximumFractionDigits: d }); };
