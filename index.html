@@ -498,11 +498,39 @@ const ICON_STOP = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="
 const ICON_PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L18.8 12z" fill="currentColor"/></svg>';
 const sayBtn = (id, pill = false) => `<button type="button" class="${pill ? "say-pill" : "say"}" data-say="${id}"></button>`;
 let voice = null;
+/* the most natural Romanian voice the device has: neural/"Natural"/"Online" (Edge), "Enhanced"/"Premium" (iPhone), Google (Android, Chrome);
+   among equals a female one */
 function pickVoice() {
   const ro = speechSynthesis.getVoices().filter(v => /^ro([-_]|$)/i.test(v.lang));
   const female = /alina|ioana|carmen|elena|maria|female|femei|google/i, male = /andrei|emil|\bmale\b/i;
-  voice = ro.find(v => female.test(v.name) && !male.test(v.name)) || ro.find(v => !male.test(v.name)) || ro[0] || null;
+  const score = v => (/natural|neural/i.test(v.name) ? 8 : 0) + (/premium|enhanced|îmbunătățit|imbunatatit|calitate/i.test(v.name) ? 6 : 0)
+    + (/online/i.test(v.name) ? 4 : 0) + (/google/i.test(v.name) ? 3 : 0) + (female.test(v.name) && !male.test(v.name) ? 2 : 0) + (male.test(v.name) ? -1 : 0);
+  voice = ro.slice().sort((a, b) => score(b) - score(a))[0] || null;
 }
+/* how the Romanian voice should say English names and terms: written the way they sound, only in what is read aloud (the page text stays as it is) */
+const SAY_AS = [
+  [/\bMister\s*Spread\b/gi, "Mister Spred"], [/\bParadigm\s*Shift\b/gi, "Paradaim Șift"], [/\bBL Mihnea\b/g, "Be Le Mihnea"],
+  [/\bThe Rundown AI\b/gi, "Dă Randaun Ei Ai"], [/\bOpen\s?AI\b/gi, "Oupăn Ei Ai"], [/\bxAI\b/g, "Ics Ei Ai"], [/\bGoogle DeepMind\b/gi, "Gugăl Dip Maind"],
+  [/\bDeepMind\b/gi, "Dip Maind"], [/\bGoogle\b/g, "Gugăl"], [/\bAnthropic\b/g, "Antropic"], [/\bClaude\b/g, "Clod"], [/\bChat\s?GPT\b/gi, "Ceat Gi Pi Ti"],
+  [/\bGPT\b/g, "Gi Pi Ti"], [/\bLlama\b/g, "Lama"], [/\bMicrosoft\b/g, "Maicrosoft"], [/\bApple\b/g, "Epăl"], [/\bNVIDIA\b|\bNvidia\b/g, "Envidia"],
+  [/\bAI\b/g, "Ei Ai"], [/\bcrypto\b/gi, "cripto"], [/\bEthereum\b/g, "Iterium"], [/\bBinance\b/g, "Bainens"],
+  [/\bBTC\b/g, "bitcoin"], [/\bETH\b/g, "ether"], [/\bUSDT\b/g, "U Se De Te"], [/\bNSA\b/g, "En Se A"], [/\bNYSE\b/g, "Nai Si"], [/\bFTX\b/g, "Ef Te Ics"],
+  [/\bCPI\b/g, "Ce Pe I"], [/\bbps\b/g, "puncte de bază"], [/\bDeFi\b/g, "Di Fai"], [/\bOTHERS\b/g, "Adărs"], [/\bCoinMarketCap\b/g, "Coin Market Chep"],
+  [/\bBloomberg\b/g, "Blumberg"], [/\bReuters\b/g, "Roiters"], [/\bGlassnode\b/g, "Glasnoud"], [/\bWarsh\b/g, "Uorș"], [/\bV-shape\b/gi, "Vi șeip"],
+  [/\bshort squeeze\b/gi, "șort scuiz"], [/\bshort(-ul|ul|uri|-uri)?\b/gi, "șort$1"], [/\bbearish\b/gi, "berîș"], [/\bbullish\b/gi, "bulîș"],
+  [/\bbear market\b/gi, "ber market"], [/\bbull market\b/gi, "bul market"], [/\bbear\b/gi, "ber"], [/\bbull\b/gi, "bul"], [/\bweekend(-ul|ul|uri)?\b/gi, "uichend$1"],
+  [/\bseason\b/gi, "sizăn"], [/\breel\b/gi, "ril"], [/\bpump\b/gi, "pamp"], [/\bdump\b/gi, "damp"], [/\brally\b/gi, "reli"], [/\bcrash\b/gi, "creș"],
+  [/(\d+(?:[.,]\d+)?)\s?k\b/g, "$1 de mii"], [/\bCryptoAici\b/gi, "cripto aici"], [/\bblockchain(-ul|ul|uri)?\b/gi, "blocicein$1"], [/\bhash\b/gi, "heș"],
+  [/\bcash\b/gi, "keș"], [/\bwick\b/gi, "uic"], [/\bengineering\b/gi, "enginiring"], [/\bHYPE\b/g, "haip"], [/\bFUD\b/g, "fad"], [/\bDCA\b/g, "De Ce A"],
+  [/\bRSI\b/g, "Er Se I"], [/\bEMA\b/g, "E Me A"], [/\bUSDC\b/g, "U Se De Ce"], [/\bmag\s?7\b/gi, "Mag 7"],
+  [/\bCoinbase\b/g, "Coinbeis"], [/\bBlackRock\b/g, "Blec Roc"], [/\bstablecoin(s|uri|ul)?\b/gi, "steibălcoin$1"], [/\bETF(-uri|-urile|-ul)?\b/g, "E Te Fe$1"],
+  [/\bS&P\s*500\b/g, "Es end Pi cinci sute"], [/\bNasdaq\b/g, "Nasdac"], [/\bDow Jones\b/g, "Dau Djouns"], [/\bWall Street\b/g, "Uol Strit"],
+  [/\bFear\s*&(amp;)?\s*Greed\b/gi, "Fiăr end Grid"], [/\bBlack Friday\b/gi, "Blec Fraidei"], [/\bTrump\b/g, "Tramp"], [/\bElon Musk\b/g, "Ilon Masc"],
+  [/\bMusk\b/g, "Masc"], [/\bSam Altman\b/g, "Sem Altman"], [/\btrader(i|ul|ii)?\b/gi, "treider$1"], [/\btrading(ul)?\b/gi, "treiding$1"],
+  [/\blive(-ul|ul)?\b/gi, "laiv$1"], [/\bBreakout\b/gi, "Breicaut"], [/\bIPO\b/g, "I Pe O"], [/\bCEO\b/g, "Si I Ou"],
+  [/\bstartup(-uri|uri|ul)?\b/gi, "startap$1"], [/\bupdate\b/gi, "apdeit"], [/\bgm\b/g, "gud morning"]
+];
+const sayAs = t => SAY_AS.reduce((s, [re, to]) => s.replace(re, to), t);
 if (TTS) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; addEventListener("pagehide", () => speechSynthesis.cancel()); }
 
 /* news opened or heard leave the phone list (kept on this device only, in localStorage); "Citește tot" still has them, dimmed */
@@ -575,7 +603,8 @@ function play(f, list, all) {
   player.feed = f; player.all = all;
   player.queue = list.flatMap((it, i) => {
     const day = all && (i === 0 || list[i - 1].day !== it.day) ? endDot(it.day) + " " : "";
-    return pieces(`${day}${endDot(it.s.full)} ${endDot(plainText(it.title))} ${endDot(plainText(it.desc))}`).map(t => ({ id: it.id, t }));
+    /* "Crypto Aici: title. Summary." reads like a news bulletin; the source is not a sentence of its own */
+    return pieces(sayAs(`${day}${it.s.full}: ${endDot(plainText(it.title))} ${endDot(plainText(it.desc))}`)).map(t => ({ id: it.id, t }));
   });
   next(player.gen);
 }
@@ -587,6 +616,7 @@ function next(gen) {
   const u = new SpeechSynthesisUtterance(p.t);
   u.lang = voice ? voice.lang : "ro-RO";
   if (voice) u.voice = voice;
+  u.rate = 0.95;   /* a touch slower than the default sounds calmer, like a news reader */
   let done = false;
   u.onend = () => { if (!done) { done = true; next(gen); } };
   u.onerror = e => {
