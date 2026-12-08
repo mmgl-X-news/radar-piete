@@ -1,6 +1,6 @@
 /* Generat automat de scripts/paper_bots.py. Nu edita de mână. */
 window.TRADING_DATA = {
- "updated": "8 dec, 06:59",
+ "updated": "8 dec, 21:42",
  "period": "5–8 decembrie",
  "sources": [
   {
@@ -60,11 +60,11 @@ window.TRADING_DATA = {
      "Marți, 8 decembrie",
      [
       [
-       "06:59",
+       "21:42",
        "Raport",
        "Capital 100,00 USDT · +0,00%",
-       "Fără poziție. Prețul BTC: 47.060,99. EMA 20 sub EMA 50, preț sub EMA 200. Aștept un cross în sus al EMA 20 peste EMA 50.",
-       "2130165269006385155"
+       "Fără poziție. Prețul BTC: 46.371,88. EMA 20 sub EMA 50, preț sub EMA 200. Aștept un cross în sus al EMA 20 peste EMA 50.",
+       "2130387516782542851"
       ]
      ]
     ]
@@ -127,11 +127,11 @@ window.TRADING_DATA = {
      "Marți, 8 decembrie",
      [
       [
-       "06:59",
+       "21:42",
        "Raport",
        "Capital 100,00 USDT · +0,00%",
-       "Fără poziție. Prețul ETH: 1.438,72. EMA 20 sub EMA 50, preț sub EMA 200, nu deasupra norului Ichimoku. Aștept un cross în sus al EMA 20 peste EMA 50.",
-       "2130165269010579459"
+       "Fără poziție. Prețul ETH: 1.411,89. EMA 20 sub EMA 50, preț sub EMA 200, nu deasupra norului Ichimoku. Aștept un cross în sus al EMA 20 peste EMA 50.",
+       "2130387516786737155"
       ]
      ]
     ]
@@ -194,11 +194,42 @@ window.TRADING_DATA = {
      "Marți, 8 decembrie",
      [
       [
-       "06:59",
+       "21:42",
        "Raport",
        "Capital 100,00 USDT · +0,00%",
-       "Fără poziție. Prețul BTC: 47.060,99. EMA 20 sub EMA 50, preț sub EMA 200, nu deasupra norului Ichimoku. Aștept un cross în sus al EMA 20 peste EMA 50.",
-       "2130165269014773763"
+       "Fără poziție. Prețul BTC: 46.371,88. EMA 20 sub EMA 50, preț sub EMA 200, nu deasupra norului Ichimoku. Aștept un cross în sus al EMA 20 peste EMA 50.",
+       "2130387516790931459"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "bot-ichi-eth-regim",
+   "handle": "",
+   "name": [
+    "Ichimoku+regim",
+    "ETH"
+   ],
+   "full": "ema_ichi + regim · BTC → ETH",
+   "role": "La fel ca Ichimoku ETH, dar cumpără doar dacă BTC e peste media pe ~50 de zile și media crește. Pornit pe 8 dec. 2026, ca să fie comparat cu Ichimoku ETH.",
+   "brief": [
+    "Capital: 100,00 USDT (+0,00%), pornit cu 100 USDT pe 5 decembrie 2026.",
+    "Fără poziție deschisă acum.",
+    "Tranzacții închise: 0. Scădere maximă: 0,0%.",
+    "Reper din backtest: +60% în ~3 ani, scădere maximă 9,2%."
+   ],
+   "note": "Bani simulați (paper trading) pe prețuri reale de la Binance, cu comision și slippage. Nimic de aici nu este o recomandare de investiții.",
+   "days": [
+    [
+     "Marți, 8 decembrie",
+     [
+      [
+       "21:42",
+       "Raport",
+       "Capital 100,00 USDT · +0,00%",
+       "Fără poziție. Prețul ETH: 1.411,89. EMA 20 sub EMA 50, preț sub EMA 200, nu deasupra norului Ichimoku, filtrul de regim nu permite cumpărări. Aștept un cross în sus al EMA 20 peste EMA 50.",
+       "2130387516795125760"
       ]
      ]
     ]
