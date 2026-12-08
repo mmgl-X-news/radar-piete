@@ -31,8 +31,12 @@ STRAT = dict(ema_fast=20, ema_slow=50, ema_trend=200, atr_period=14, atr_stop_mu
 RISK = dict(risk_per_trade_pct=2.0, max_position_pct=95.0, max_daily_loss_pct=3.0, max_drawdown_pct=20.0,
             fee_pct=0.1, slippage_pct=0.05)
 START_USDT = 100.0
+# Filtrul de regim (doar pentru boții cu "regime": True): cumpără doar dacă prețul graficului de semnal e peste
+# media simplă pe 300 de lumânări de 4h (~50 de zile) și media e mai sus decât acum 30 de lumânări (5 zile).
+# Identic cu regime_ma_bars = 300, regime_slope_bars = 30 din bot/config.py.
+REGIME = dict(ma_bars=300, slope_bars=30)
 
-# Cei trei boți (aceleași setări ca config.toml, config_ichi_eth.toml, config_ichi_btc.toml din bot_binance).
+# Boții (aceleași setări ca config.toml, config_ichi_eth.toml, config_ichi_btc.toml, config_ichi_eth_regim.toml din bot_binance).
 # "test" = backtestul botului pe ~3 ani (9 ian. 2024 – 5 dec. 2026), doar ca reper.
 BOTS = [
     {"id": "bot-trend-btc", "name": ["Trend", "BTC"], "full": "ema_trend · BTC", "strategy": "ema_trend",
@@ -47,6 +51,11 @@ BOTS = [
      "symbol": "BTCUSDT", "signal": "BTCUSDT",
      "role": "ema_trend pe BTC, dar cumpără doar dacă prețul e și deasupra norului Ichimoku.",
      "test": "+37% în ~3 ani, scădere maximă 11,7%"},
+    {"id": "bot-ichi-eth-regim", "name": ["Ichimoku+regim", "ETH"], "full": "ema_ichi + regim · BTC → ETH",
+     "strategy": "ema_ichi", "regime": True, "symbol": "ETHUSDT", "signal": "BTCUSDT",
+     "role": "La fel ca Ichimoku ETH, dar cumpără doar dacă BTC e peste media pe ~50 de zile și media crește. "
+             "Pornit pe 8 dec. 2026, ca să fie comparat cu Ichimoku ETH.",
+     "test": "+60% în ~3 ani, scădere maximă 9,2%"},
 ]
 
 
@@ -80,6 +89,14 @@ def atr(highs, lows, closes, period):
     return out
 
 
+def sma(values, period):
+    out = []
+    for i in range(len(values)):
+        w = values[i - period + 1:i + 1] if i >= period - 1 else []
+        out.append(sum(w) / period if w and None not in w else None)
+    return out
+
+
 def ichimoku_top(highs, lows, tenkan, kijun, senkou):
     n = len(highs)
 
@@ -93,21 +110,28 @@ def ichimoku_top(highs, lows, tenkan, kijun, senkou):
     return [None if a is None or b is None else max(a, b) for a, b in zip(sa, sb)]
 
 
-def warmup(s=STRAT):
-    return max(s["ema_fast"], s["ema_slow"], s["ema_trend"], s["atr_period"], s["ichi_senkou"] + s["ichi_kijun"]) + 2
+def warmup(regime=False, s=STRAT):
+    return max(s["ema_fast"], s["ema_slow"], s["ema_trend"], s["atr_period"], s["ichi_senkou"] + s["ichi_kijun"],
+               REGIME["ma_bars"] + REGIME["slope_bars"] if regime else 0) + 2
 
 
-def indicators(sig_c, trade_c, strategy, s=STRAT):
+def indicators(sig_c, trade_c, strategy, s=STRAT, regime=False):
     closes = [c[4] for c in sig_c]
     ind = {"close": closes, "fast": ema(closes, s["ema_fast"]), "slow": ema(closes, s["ema_slow"]),
            "trend": ema(closes, s["ema_trend"]),
            "atr": atr([c[2] for c in trade_c], [c[3] for c in trade_c], [c[4] for c in trade_c], s["atr_period"])}
     ind["top"] = (ichimoku_top([c[2] for c in sig_c], [c[3] for c in sig_c], s["ichi_tenkan"], s["ichi_kijun"],
                                s["ichi_senkou"]) if strategy == "ema_ichi" else None)
+    ind["regime_ma"] = sma(closes, REGIME["ma_bars"]) if regime else None
     return ind
 
 
-def signal(ind, i, in_pos, strategy):
+def regime_ok(ind, i):
+    ma, j = ind["regime_ma"], i - REGIME["slope_bars"]
+    return j >= 0 and ma[i] is not None and ma[j] is not None and ind["close"][i] > ma[i] and ma[i] > ma[j]
+
+
+def signal(ind, i, in_pos, strategy, regime=False):
     """('buy' | 'sell' | 'hold', motiv). Folosește doar date până la lumânarea i inclusiv."""
     f, sl, tr = ind["fast"], ind["slow"], ind["trend"]
     if i < 1 or None in (f[i], sl[i], tr[i], f[i - 1], sl[i - 1]):
@@ -122,6 +146,10 @@ def signal(ind, i, in_pos, strategy):
         if top is None or ind["close"][i] <= top:
             return "hold", "semnal EMA, dar prețul nu e deasupra norului Ichimoku"
         reason += " și deasupra norului Ichimoku"
+    if regime:
+        if not regime_ok(ind, i):
+            return "hold", "semnal, dar filtrul de regim nu permite (BTC sub media pe ~50 de zile sau media nu crește)"
+        reason += "; BTC peste media pe ~50 de zile, în creștere"
     return "buy", reason
 
 
@@ -144,7 +172,7 @@ def utc_day(ts):
     return datetime.fromtimestamp(ts / 1000, tz=timezone.utc).strftime("%Y-%m-%d")
 
 
-def step(st, ind, sig_c, trade_c, i, strategy, r=RISK):
+def step(st, ind, sig_c, trade_c, i, strategy, r=RISK, regime=False):
     """Procesează lumânarea închisă i, exact ca bucla din bot/backtest.py."""
     fee, slip = r["fee_pct"] / 100, r["slippage_pct"] / 100
     ts, o, h, l, c = trade_c[i][:5]
@@ -193,7 +221,7 @@ def step(st, ind, sig_c, trade_c, i, strategy, r=RISK):
         ev.append({"ts": ts, "kind": "halted", "reason": st["halted_reason"], "equity": st["equity"]})
         return
 
-    action, reason = signal(ind, i, st["pos"] is not None, strategy)
+    action, reason = signal(ind, i, st["pos"] is not None, strategy, regime)
     if action == "sell":
         st["pending"] = {"kind": "sell"}
     elif action == "buy" and st["daily_halt_day"] != day and st["pos"] is None:
@@ -204,16 +232,17 @@ def step(st, ind, sig_c, trade_c, i, strategy, r=RISK):
             st["pending"] = {"kind": "buy", "size": size, "stop": stop, "reason": reason}
 
 
-def advance(st, sig_c, trade_c, strategy):
+def advance(st, sig_c, trade_c, strategy, regime=False):
     """Procesează toate lumânările închise noi (după st['last_ts']). Listele trebuie aliniate."""
-    if st["halted"] or len(trade_c) < warmup():
+    w = warmup(regime)
+    if st["halted"] or len(trade_c) < w:
         return 0
-    ind = indicators(sig_c, trade_c, strategy)
+    ind = indicators(sig_c, trade_c, strategy, regime=regime)
     done = 0
-    for i in range(warmup(), len(trade_c)):
+    for i in range(w, len(trade_c)):
         if trade_c[i][0] <= st["last_ts"]:
             continue
-        step(st, ind, sig_c, trade_c, i, strategy)
+        step(st, ind, sig_c, trade_c, i, strategy, regime=regime)
         st["last_ts"] = trade_c[i][0]
         done += 1
         if st["halted"]:
@@ -221,9 +250,9 @@ def advance(st, sig_c, trade_c, strategy):
     return done
 
 
-def status_text(st, sig_c, trade_c, strategy):
+def status_text(st, sig_c, trade_c, strategy, regime=False):
     """Ce „vede” botul la ultima lumânare închisă, în cuvinte simple."""
-    ind = indicators(sig_c, trade_c, strategy)
+    ind = indicators(sig_c, trade_c, strategy, regime=regime)
     i = len(sig_c) - 1
     f, sl, tr, cl = ind["fast"][i], ind["slow"][i], ind["trend"][i], ind["close"][i]
     if None in (f, sl, tr):
@@ -231,6 +260,8 @@ def status_text(st, sig_c, trade_c, strategy):
     parts = [f"EMA 20 {'peste' if f > sl else 'sub'} EMA 50", f"preț {'peste' if cl > tr else 'sub'} EMA 200"]
     if strategy == "ema_ichi" and ind["top"][i] is not None:
         parts.append(f"{'deasupra' if cl > ind['top'][i] else 'nu deasupra'} norului Ichimoku")
+    if regime and ind["regime_ma"][i] is not None:
+        parts.append(f"filtrul de regim {'permite' if regime_ok(ind, i) else 'nu permite'} cumpărări")
     if st["halted"]:
         return "Oprit definitiv: " + st["halted_reason"]
     if st["pos"]:
@@ -378,14 +409,14 @@ def run(state_path, out_path, fetch=fetch_klines, now_ms=None):
     for b in BOTS:
         st = state["bots"].setdefault(b["id"], new_bot_state(data[b["symbol"]][-1][0]))
         sig_c, trade_c = align(data[b["signal"]], data[b["symbol"]])
-        n = advance(st, sig_c, trade_c, b["strategy"])
+        n = advance(st, sig_c, trade_c, b["strategy"], b.get("regime", False))
         price = trade_c[-1][4]
         st["equity"] = st["usdt"] + st["base"] * price
         pos = st["pos"]
         position = (f"În poziție de la {price_txt(pos['entry'])}, stop-loss la {price_txt(pos['stop'])}." if pos
                     else "Fără poziție.")
         report = {"ts": now_ms, "kind": "report", "equity": st["equity"], "price": price, "position": position,
-                  "status": status_text(st, sig_c, trade_c, b["strategy"]), "candles": n}
+                  "status": status_text(st, sig_c, trade_c, b["strategy"], b.get("regime", False)), "candles": n}
         today = ro_day(now_ms)
         st["events"] = [e for e in st["events"] if not (e["kind"] == "report" and ro_day(e["ts"]) == today)] + [report]
         print(f"{b['full']:24s} lumânări noi: {n:3d}  capital: {st['equity']:8.2f}  {position}")

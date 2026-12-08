@@ -689,7 +689,7 @@ const FEEDS = [
   { key: "trading", title: "Rezultate trading", period: TRADING.period, sources: TRADING.sources, all: "trading",
     eyebrow: "Paper trading · bani simulați, prețuri reale", allTitle: "Toate rezultatele", filterLabel: "Filtrează după bot",
     empty: "Niciun rezultat încă.",
-    foot: `Trei boți care tranzacționează cu bani simulați (100 USDT fiecare) pe prețuri reale de la Binance, cu comision și slippage. Rulează automat pe GitHub, fără PC; actualizat: ${TRADING.updated}. Rezultatele din trecut nu garantează nimic și nimic de aici nu este o recomandare de investiții.` }
+    foot: `Patru boți care tranzacționează cu bani simulați (100 USDT fiecare) pe prețuri reale de la Binance, cu comision și slippage. Rulează automat pe GitHub, fără PC; actualizat: ${TRADING.updated}. Rezultatele din trecut nu garantează nimic și nimic de aici nu este o recomandare de investiții.` }
 ];
 FEEDS.forEach(f => {
   f.shown = f.sources.filter(s => count(s) > 0);
