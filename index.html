@@ -369,7 +369,7 @@ a { color: var(--accent); text-underline-offset: 3px; }
 const X = id => `https://x.com/${id}`;
 /* the news on phones 1 and 2: JSON written by scripts/stiri.py every 4 hours (new posts added, items older than 48 h dropped) */
 /*NEWS-START*/
-const NEWS_UPDATED = 1796696024895;
+const NEWS_UPDATED = 1796710424239;
 const PERIOD = "6–7 decembrie";
 const SOURCES = [
   {"id": "cryptoaici", "handle": "CryptoAici", "name": ["Crypto", "Aici"], "role": "Știri din economie, crypto, bursă și geopolitică", "brief": ["SpaceX, investigată de congresmanul Raskin pentru centrele de date AI (WSJ).", "CBS: NVIDIA ar fi avut un acord secret cu China în 2020; neconfirmat.", "NSA ia în calcul restricții pentru cercetarea AI în criptografie.", "Hyperliquid: venituri săptămânale record, peste 30 mil. $; Glassnode: ~60% din BTC pe pierdere."], "note": "A postat de 2 ori în fereastră.", "days": [["Luni, 7 decembrie", [["20:07", "Companii", "SpaceX, în vizorul Congresului din cauza centrelor de date AI", "Potrivit Wall Street Journal, congresmanul Jamie Raskin, viitorul președinte al Comisiei Juridice a Camerei, investighează proiectele de centre de date ale SpaceX și QTS. Ancheta vizează impactul asupra mediului, consumul de energie și acordurile de confidențialitate cu oficialii. Proiectele din Tennessee și Mississippi se confruntă deja cu procese și dispute privind autorizațiile.", "2130001316663459934"], ["19:55", "Companii", "CBS: NVIDIA, acord secret cu China în 2020?", "Potrivit CBS News, NVIDIA ar fi încheiat în 2020 un acord secret cu guvernul chinez pentru a ocoli restricțiile americane la exportul de cipuri. Dacă informațiile se confirmă, compania ar putea înfrunta noi investigații și riscuri de reglementare.", "2129998333892563052"], ["13:05", "Crypto", "Hyperliquid, record de venituri săptămânale", "Hyperliquid a înregistrat venituri săptămânale de peste 30 de milioane de dolari, un nou maxim istoric, potrivit Hypurrscan și Hydromancer Reservoir. Activitatea de tranzacționare a crescut pe fondul volatilității, iar platforma beneficiază și de HIP-3 și de tranzacționarea spot.", "2129895001630904392"], ["12:28", "Crypto", "Vitalik: AI nu aduce o apocalipsă criptografică permanentă", "Vitalik Buterin spune că descoperirile AI în criptografie ar putea produce un șoc tehnologic major, urmat de adaptare. AI poate combina mii de idei matematice cunoscute, dar algoritmii rezultați pot fi prea lenți ca să fie o amenințare practică. Nu anticipează o criză permanentă, ci un posibil eveniment după care blockchain-urile se adaptează.", "2129885666343305535"]]], ["Duminică, 6 decembrie", [["23:43", "Tehnologie", "AI-ul ar putea sparge criptarea, au informat NSA", "Potrivit Axios, Anthropic, OpenAI și, într-o măsură mai mică, Google au anunțat autoritățile americane că progresează mult mai repede decât anticipau în problemele matematice din spatele criptografiei. Nu au spart încă criptarea, dar cred că ar putea, cu suficiente resurse de calcul. Administrația Trump ar fi cerut suspendarea acestor cercetări, iar implicațiile pentru Bitcoin rămân neclare.", "2129693158132896075"], ["22:25", "Politică", "NSA analizează restricții pentru cercetarea AI în criptografie", "Potrivit Reuters, NSA ia în calcul autorizații de securitate pentru cercetătorii AI care studiază vulnerabilitățile algoritmilor criptografici și vrea acces la descoperiri înainte de publicare. Google, OpenAI și Anthropic și-ar fi suspendat deja unele cercetări la cererea agenției. Ar fi cele mai restrictive reguli americane în domeniu din anii 1990.", "2129673618741170333"], ["22:16", "Piață", "Nasdaq și NYSE Arca trec la tranzacționare 23 de ore pe zi", "De luni, 7 decembrie, de la 04:00 ora României, Nasdaq și NYSE Arca tranzacționează 23 de ore pe zi, cinci zile pe săptămână, cu pauză între 03:00 și 04:00 de marți până vineri. Bursa americană se apropie astfel de funcționarea continuă a pieței crypto.", "2129671353842143514"], ["22:12", "Crypto", "Peste 12 milioane de BTC, pe pierdere", "Potrivit Glassnode, peste 12 milioane de BTC, aproximativ 60% din ofertă, erau sâmbătă pe pierdere nerealizată, mai mult decât la capitularea din noiembrie 2022 (FTX). Istoric, peste 50% din ofertă pe pierdere a coincis des cu minimele de bear market, dar nu confirmă că minimul a fost atins.", "2129670394311512213"]]]]},
@@ -457,14 +457,14 @@ fetch("https://api.alternative.me/fng/?limit=1").then(r => r.json()).then(j => {
 /* market ticker: [symbol, last price, change % for the day]; prices keep the decimals they were quoted with.
    The block between the markers is rewritten by preturi-radar.ps1 on every run. */
 /*MARKET-START*/
-const MARKET_TIME = "8 dec, 04:13";
+const MARKET_TIME = "8 dec, 08:13";
 const MARKET = [
-  ["BTCUSDT", "47202.10", -0.48],
-  ["ETHUSDT", "1438.43", -0.31],
-  ["CHEXUSDT", "0.007206", 0.00],
-  ["ARBUSDT", "0.1060", 0.28],
-  ["LINKUSDT", "7.378", -0.57],
-  ["HYPEUSDT", "58.460", 1.11],
+  ["BTCUSDT", "47541.68", 0.24],
+  ["ETHUSDT", "1450.62", 0.53],
+  ["CHEXUSDT", "0.007095", -1.54],
+  ["ARBUSDT", "0.1065", 0.76],
+  ["LINKUSDT", "7.430", 0.13],
+  ["HYPEUSDT", "59.510", 2.92],
   ["AMD", "428.69", -4.98],
   ["SP500", "7222.54", -1.02],
   ["MSFT", "458.57", 1.90],
@@ -477,7 +477,7 @@ const MARKET = [
   ["MRVL", "146.71", -3.42],
   ["GOOGL", "287.75", 0.90],
   ["NVDA", "130.87", -5.72],
-  ["688825", "38.33", -1.72]
+  ["688825", "39.41", 1.05]
 ];
 /*MARKET-END*/
 const fmtPrice = p => { const d = (p.split(".")[1] || "").length; return Number(p).toLocaleString("ro-RO", { minimumFractionDigits: d, maximumFractionDigits: d }); };
