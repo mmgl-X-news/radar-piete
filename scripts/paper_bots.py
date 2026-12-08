@@ -36,7 +36,7 @@ START_USDT = 100.0
 # Identic cu regime_ma_bars = 300, regime_slope_bars = 30 din bot/config.py.
 REGIME = dict(ma_bars=300, slope_bars=30)
 
-# Boții (aceleași setări ca config.toml, config_ichi_eth.toml, config_ichi_btc.toml, config_ichi_eth_regim.toml din bot_binance).
+# Boții (aceleași setări ca config.toml, config_ichi_eth.toml, config_ichi_btc.toml, config_ichi_eth_regim.toml, config_ichi_eth_eth_regim.toml din bot_binance).
 # "test" = backtestul botului pe ~3 ani (9 ian. 2024 – 5 dec. 2026), doar ca reper.
 BOTS = [
     {"id": "bot-trend-btc", "name": ["Trend", "BTC"], "full": "ema_trend · BTC", "strategy": "ema_trend",
@@ -56,6 +56,11 @@ BOTS = [
      "role": "La fel ca Ichimoku ETH, dar cumpără doar dacă BTC e peste media pe ~50 de zile și media crește. "
              "Pornit pe 8 dec. 2026, ca să fie comparat cu Ichimoku ETH.",
      "test": "+60% în ~3 ani, scădere maximă 9,2%"},
+    {"id": "bot-ichi-eth-eth-regim", "name": ["Ichimoku+regim", "ETH pe ETH"], "full": "ema_ichi + regim · ETH",
+     "strategy": "ema_ichi", "regime": True, "symbol": "ETHUSDT", "signal": "ETHUSDT",
+     "role": "Ca Ichimoku+regim ETH, dar totul pe graficul ETH: semnalul, norul Ichimoku și filtrul de regim "
+             "(ETH peste media pe ~50 de zile, în creștere). Pornit pe 8 dec. 2026.",
+     "test": "+21% în ~3 ani, scădere maximă 14,7%"},
 ]
 
 
@@ -148,8 +153,8 @@ def signal(ind, i, in_pos, strategy, regime=False):
         reason += " și deasupra norului Ichimoku"
     if regime:
         if not regime_ok(ind, i):
-            return "hold", "semnal, dar filtrul de regim nu permite (BTC sub media pe ~50 de zile sau media nu crește)"
-        reason += "; BTC peste media pe ~50 de zile, în creștere"
+            return "hold", "semnal, dar filtrul de regim nu permite (prețul e sub media pe ~50 de zile sau media nu crește)"
+        reason += "; preț peste media pe ~50 de zile, în creștere"
     return "buy", reason
 
 
