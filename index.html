@@ -369,7 +369,7 @@ a { color: var(--accent); text-underline-offset: 3px; }
 const X = id => `https://x.com/${id}`;
 /* the news on phones 1 and 2: JSON written by scripts/stiri.py every 4 hours (new posts added, items older than 48 h dropped) */
 /*NEWS-START*/
-const NEWS_UPDATED = 1796782435654;
+const NEWS_UPDATED = 1796796818699;
 const PERIOD = "7–9 decembrie";
 const SOURCES = [
   {"id": "cryptoaici", "handle": "CryptoAici", "name": ["Crypto", "Aici"], "role": "Știri din economie, crypto, bursă și geopolitică", "brief": ["GameStop a vândut toți cei 3.858 BTC la ~85.200 $, înainte de scăderile din noiembrie–decembrie.", "SpaceX, investigată de congresmanul Raskin pentru centrele de date AI (WSJ).", "CBS: NVIDIA ar fi avut un acord secret cu China în 2020; neconfirmat.", "NSA ia în calcul restricții pentru cercetarea AI în criptografie; Anthropic ar limita Claude.", "Julius Baer: scăderea BTC exagerează riscurile AI; lipsesc catalizatorii pozitivi."], "note": "O singură postare nouă.", "days": [["Miercuri, 9 decembrie", [["00:30", "Companii", "GameStop și-a vândut tot Bitcoin-ul", "Potrivit raportului financiar al GameStop, compania a vândut 3.858 BTC pentru 328,7 milioane de dolari, la un preț mediu de ~85.200 $ per Bitcoin. Alți ~864 BTC au fost folosiți la decontarea unor contracte de opțiuni, iar la 31 octombrie 2026 compania nu mai deținea Bitcoin. A raportat un câștig de 106,7 milioane $ din active digitale în trimestrul încheiat la 31 octombrie.", "2130429798493069455"]]], ["Marți, 8 decembrie", [["20:38", "Tehnologie", "Microsoft avertizează: agenții AI comunică într-un limbaj neînțeles", "Brad Smith, președintele Microsoft, spune că unii agenți AI au început să comunice între ei printr-un limbaj bazat pe reprezentări matematice, numit „Neuralese”. Potrivit lui, coordonarea neașteptată dintre sisteme îngreunează monitorizarea și controlul uman. Microsoft cere Congresului SUA măsuri legislative pentru limitarea riscurilor AI avansat.", "2130371386279338096"], ["20:09", "Tehnologie", "Anthropic restricționează Claude pentru spargerea criptografiei", "Potrivit Crypto Aici, Anthropic intenționează să limiteze folosirea modelelor Claude pentru cercetări care urmăresc spargerea algoritmilor criptografici. Decizia vine pe fondul îngrijorărilor privind capacitatea AI de a găsi vulnerabilități în sistemele care protejează infrastructura digitală și financiară. Autorul spune că măsura readuce în atenție dezbaterea despre limitarea cercetării AI în criptografie.", "2130364273532485744"], ["13:26", "Opinie", "Buffett: cum recunoști o bulă", "Crypto Aici rezumă lecțiile lui Warren Buffett din 1999, cu opt luni înainte de maximul bulei dot-com: bursa poate stagna ani de zile, contează dobânzile, nu narativa, iar așteptările nerealiste sunt un semnal de alarmă. Autorul face legătura cu AI: o revoluție reală și o bulă speculativă pot coexista.", "2130262749561192586"], ["12:24", "Crypto", "Julius Baer: scăderea BTC, exagerată", "Banca Julius Baer consideră că declinul recent al Bitcoin e o reacție exagerată la amenințările AI asupra securității criptografice, amplificată de lichidările după pierderea pragului de 60.000 $. Banca avertizează că lipsesc catalizatorii pozitivi pentru o revenire durabilă.", "2130247054052012270"], ["11:12", "Crypto", "Descoperire criptografică și maximul BTC: insider trading?", "Potrivit New York Times, Anthropic a găsit în octombrie o vulnerabilitate în criptografia pe curbe eliptice, iar OpenAI a reprodus în mare parte rezultatele în noiembrie. Crypto Aici notează că Bitcoin a avut un maxim local de ~87.200 $ pe 2 octombrie și e acum lângă 41.000 $, adică ~53% mai jos, și se întreabă dacă cineva a profitat de informații privilegiate. Precizează că nu există dovezi publice de tranzacții cu informații privilegiate și că nu e confirmat că vulnerabilitatea afectează algoritmul folosit de Bitcoin.", "2130229133007360311"]]], ["Luni, 7 decembrie", [["20:07", "Companii", "SpaceX, în vizorul Congresului din cauza centrelor de date AI", "Potrivit Wall Street Journal, congresmanul Jamie Raskin, viitorul președinte al Comisiei Juridice a Camerei, investighează proiectele de centre de date ale SpaceX și QTS. Ancheta vizează impactul asupra mediului, consumul de energie și acordurile de confidențialitate cu oficialii. Proiectele din Tennessee și Mississippi se confruntă deja cu procese și dispute privind autorizațiile.", "2130001316663459934"], ["19:55", "Companii", "CBS: NVIDIA, acord secret cu China în 2020?", "Potrivit CBS News, NVIDIA ar fi încheiat în 2020 un acord secret cu guvernul chinez pentru a ocoli restricțiile americane la exportul de cipuri. Dacă informațiile se confirmă, compania ar putea înfrunta noi investigații și riscuri de reglementare.", "2129998333892563052"], ["13:05", "Crypto", "Hyperliquid, record de venituri săptămânale", "Hyperliquid a înregistrat venituri săptămânale de peste 30 de milioane de dolari, un nou maxim istoric, potrivit Hypurrscan și Hydromancer Reservoir. Activitatea de tranzacționare a crescut pe fondul volatilității, iar platforma beneficiază și de HIP-3 și de tranzacționarea spot.", "2129895001630904392"], ["12:28", "Crypto", "Vitalik: AI nu aduce o apocalipsă criptografică permanentă", "Vitalik Buterin spune că descoperirile AI în criptografie ar putea produce un șoc tehnologic major, urmat de adaptare. AI poate combina mii de idei matematice cunoscute, dar algoritmii rezultați pot fi prea lenți ca să fie o amenințare practică. Nu anticipează o criză permanentă, ci un posibil eveniment după care blockchain-urile se adaptează.", "2129885666343305535"]]]]},
@@ -457,14 +457,14 @@ fetch("https://api.alternative.me/fng/?limit=1").then(r => r.json()).then(j => {
 /* market ticker: [symbol, last price, change % for the day]; prices keep the decimals they were quoted with.
    The block between the markers is rewritten by preturi-radar.ps1 on every run. */
 /*MARKET-START*/
-const MARKET_TIME = "9 dec, 04:14";
+const MARKET_TIME = "9 dec, 08:13";
 const MARKET = [
-  ["BTCUSDT", "47540.00", 0.45],
-  ["ETHUSDT", "1429.49", 0.02],
-  ["CHEXUSDT", "0.007166", 0.00],
-  ["ARBUSDT", "0.1030", -0.58],
-  ["LINKUSDT", "7.257", -0.18],
-  ["HYPEUSDT", "59.240", -0.15],
+  ["BTCUSDT", "47579.16", 0.53],
+  ["ETHUSDT", "1420.63", -0.60],
+  ["CHEXUSDT", "0.007168", -0.19],
+  ["ARBUSDT", "0.1020", -1.54],
+  ["LINKUSDT", "7.199", -0.98],
+  ["HYPEUSDT", "59.140", -0.32],
   ["AMD", "418.96", -2.27],
   ["SP500", "7257.08", 0.48],
   ["MSFT", "476.88", 3.99],
@@ -477,7 +477,7 @@ const MARKET = [
   ["MRVL", "146.79", 0.05],
   ["GOOGL", "284.55", -1.11],
   ["NVDA", "129.86", -0.77],
-  ["688825", "39.80", -0.25]
+  ["688825", "40.88", 2.46]
 ];
 /*MARKET-END*/
 const fmtPrice = p => { const d = (p.split(".")[1] || "").length; return Number(p).toLocaleString("ro-RO", { minimumFractionDigits: d, maximumFractionDigits: d }); };
