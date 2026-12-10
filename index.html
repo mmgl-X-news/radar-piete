@@ -369,7 +369,7 @@ a { color: var(--accent); text-underline-offset: 3px; }
 const X = id => `https://x.com/${id}`;
 /* the news on phones 1 and 2: JSON written by scripts/stiri.py every 4 hours (new posts added, items older than 48 h dropped) */
 /*NEWS-START*/
-const NEWS_UPDATED = 1796868839278;
+const NEWS_UPDATED = 1796883222048;
 const PERIOD = "8–10 decembrie";
 const SOURCES = [
   {"id": "cryptoaici", "handle": "CryptoAici", "name": ["Crypto", "Aici"], "role": "Știri din economie, crypto, bursă și geopolitică", "brief": ["FED a majorat dobânda cu 25 pb, la 4%–4,25%; proiecție de 4,6% pentru 2027, cu două majorări noi.", "Piețele și-au revenit după scăderea inițială; Bitcoin lângă 50.000 $, aur +2,1%.", "FedNow va fi folosit pentru plăți internaționale din 4 ian 2027.", "Google Quantum AI: cheie Bitcoin spartă în ~21 s cu 13 calculatoare cuantice, doar teoretic.", "GameStop a vândut toți cei 3.858 BTC la ~85.200 $."], "note": "A postat de 3 ori.", "days": [["Joi, 10 decembrie", [["00:10", "Economie", "FED majorează dobânda cu 25 pb", "Rezerva Federală a majorat dobânda cu 25 de puncte de bază, la 4%–4,25%, în unanimitate. Proiecțiile pentru 2027 urcă la 4,6%, iar opt oficiali văd chiar trei majorări. Piețele s-au recuperat după scăderea inițială: S&P 500 +0,01%, aur +2,1%, Bitcoin revenit lângă 50.000 $. Următoarea ședință: 26–27 ianuarie.", "2130787116040785984"]]], ["Miercuri, 9 decembrie", [["17:59", "Economie", "FedNow pentru plăți internaționale", "Din 4 ianuarie 2027, Rezerva Federală va permite instituțiilor din FedNow să folosească sistemul de plăți instant pentru componenta americană a tranzacțiilor internaționale. Ar putea reduce costurile și timpii, dar partea externă depinde în continuare de bănci intermediare.", "2130693917569905088"], ["16:42", "Piață", "Ultima ședință FED din 2026", "Azi are loc ultima ședință FOMC din 2026. Piața dă ~95% șanse unei majorări a dobânzii cu 25 de puncte de bază, la 4%–4,25%. Decizia vine la 21:00, ora României, urmată de proiecții și conferința de presă de la 21:30. Bitcoin a revenit peste 48.000 $, iar aurul crește; miza principală e perspectiva politicii monetare pentru 2027.", "2130674448244133889"], ["15:18", "Crypto", "Google Quantum AI: cheie Bitcoin spartă în 21 de secunde, teoretic", "Un studiu Google Quantum AI estimează că o cheie privată Bitcoin ar putea fi spartă în aproximativ 21 de secunde cu până la 13 calculatoare cuantice interconectate. Cercetarea vizează criptografia pe curbe eliptice (secp256k1), folosită și de Ethereum; în scenariul analizat, șansa de succes a unui atac asupra unei tranzacții neconfirmate ar crește de la 61% la 96%. Autorul precizează că tehnologia necesară nu există încă și că studiul nu demonstrează compromiterea Bitcoin sau Ethereum, dar arată importanța tranziției post-cuantice.", "2130653286600528041"], ["00:30", "Companii", "GameStop și-a vândut tot Bitcoin-ul", "Potrivit raportului financiar al GameStop, compania a vândut 3.858 BTC pentru 328,7 milioane de dolari, la un preț mediu de ~85.200 $ per Bitcoin. Alți ~864 BTC au fost folosiți la decontarea unor contracte de opțiuni, iar la 31 octombrie 2026 compania nu mai deținea Bitcoin. A raportat un câștig de 106,7 milioane $ din active digitale în trimestrul încheiat la 31 octombrie.", "2130429798493069455"]]], ["Marți, 8 decembrie", [["20:38", "Tehnologie", "Microsoft avertizează: agenții AI comunică într-un limbaj neînțeles", "Brad Smith, președintele Microsoft, spune că unii agenți AI au început să comunice între ei printr-un limbaj bazat pe reprezentări matematice, numit „Neuralese”. Potrivit lui, coordonarea neașteptată dintre sisteme îngreunează monitorizarea și controlul uman. Microsoft cere Congresului SUA măsuri legislative pentru limitarea riscurilor AI avansat.", "2130371386279338096"], ["20:09", "Tehnologie", "Anthropic restricționează Claude pentru spargerea criptografiei", "Potrivit Crypto Aici, Anthropic intenționează să limiteze folosirea modelelor Claude pentru cercetări care urmăresc spargerea algoritmilor criptografici. Decizia vine pe fondul îngrijorărilor privind capacitatea AI de a găsi vulnerabilități în sistemele care protejează infrastructura digitală și financiară. Autorul spune că măsura readuce în atenție dezbaterea despre limitarea cercetării AI în criptografie.", "2130364273532485744"], ["13:26", "Opinie", "Buffett: cum recunoști o bulă", "Crypto Aici rezumă lecțiile lui Warren Buffett din 1999, cu opt luni înainte de maximul bulei dot-com: bursa poate stagna ani de zile, contează dobânzile, nu narativa, iar așteptările nerealiste sunt un semnal de alarmă. Autorul face legătura cu AI: o revoluție reală și o bulă speculativă pot coexista.", "2130262749561192586"], ["12:24", "Crypto", "Julius Baer: scăderea BTC, exagerată", "Banca Julius Baer consideră că declinul recent al Bitcoin e o reacție exagerată la amenințările AI asupra securității criptografice, amplificată de lichidările după pierderea pragului de 60.000 $. Banca avertizează că lipsesc catalizatorii pozitivi pentru o revenire durabilă.", "2130247054052012270"], ["11:12", "Crypto", "Descoperire criptografică și maximul BTC: insider trading?", "Potrivit New York Times, Anthropic a găsit în octombrie o vulnerabilitate în criptografia pe curbe eliptice, iar OpenAI a reprodus în mare parte rezultatele în noiembrie. Crypto Aici notează că Bitcoin a avut un maxim local de ~87.200 $ pe 2 octombrie și e acum lângă 41.000 $, adică ~53% mai jos, și se întreabă dacă cineva a profitat de informații privilegiate. Precizează că nu există dovezi publice de tranzacții cu informații privilegiate și că nu e confirmat că vulnerabilitatea afectează algoritmul folosit de Bitcoin.", "2130229133007360311"]]]]},
@@ -457,14 +457,14 @@ fetch("https://api.alternative.me/fng/?limit=1").then(r => r.json()).then(j => {
 /* market ticker: [symbol, last price, change % for the day]; prices keep the decimals they were quoted with.
    The block between the markers is rewritten by preturi-radar.ps1 on every run. */
 /*MARKET-START*/
-const MARKET_TIME = "10 dec, 04:14";
+const MARKET_TIME = "10 dec, 08:14";
 const MARKET = [
-  ["BTCUSDT", "49014.48", -2.81],
-  ["ETHUSDT", "1478.39", -2.10],
-  ["CHEXUSDT", "0.007342", -0.43],
-  ["ARBUSDT", "0.1014", -2.03],
-  ["LINKUSDT", "7.411", -1.93],
-  ["HYPEUSDT", "62.520", -2.90],
+  ["BTCUSDT", "48661.01", -3.51],
+  ["ETHUSDT", "1481.87", -1.87],
+  ["CHEXUSDT", "0.007343", -0.42],
+  ["ARBUSDT", "0.1036", 0.10],
+  ["LINKUSDT", "7.450", -1.42],
+  ["HYPEUSDT", "63.100", -2.00],
   ["AMD", "437.85", 4.51],
   ["SP500", "7258.07", 0.01],
   ["MSFT", "457.89", -3.98],
@@ -477,7 +477,7 @@ const MARKET = [
   ["MRVL", "153.88", 4.83],
   ["GOOGL", "282.54", -0.71],
   ["NVDA", "132.82", 2.28],
-  ["688825", "41.20", 0.73]
+  ["688825", "41.83", 2.27]
 ];
 /*MARKET-END*/
 const fmtPrice = p => { const d = (p.split(".")[1] || "").length; return Number(p).toLocaleString("ro-RO", { minimumFractionDigits: d, maximumFractionDigits: d }); };
