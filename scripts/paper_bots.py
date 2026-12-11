@@ -342,8 +342,12 @@ def build_site_data(state, now_ms):
         st = state["bots"][b["id"]]
         coin = b["symbol"].replace("USDT", "")
         items = []
+        # rapoartele fără nicio schimbare (același capital, aceeași poziție ca următorul) nu se mai afișează
+        reports = [e for e in st["events"] if e["kind"] == "report"]
+        same = {id(a) for a, z in zip(reports, reports[1:])
+                if round(a["equity"], 2) == round(z["equity"], 2) and a["position"] == z["position"]}
         for j, e in enumerate(st["events"]):
-            if e["ts"] < cutoff:
+            if e["ts"] < cutoff or id(e) in same:
                 continue
             if e["kind"] == "buy":
                 item = ("Cumpărare", f"A cumpărat {coin} la {price_txt(e['price'])}",
