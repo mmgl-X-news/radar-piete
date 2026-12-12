@@ -369,7 +369,7 @@ a { color: var(--accent); text-underline-offset: 3px; }
 const X = id => `https://x.com/${id}`;
 /* the news on phones 1 and 2: JSON written by scripts/stiri.py every 4 hours (new posts added, items older than 48 h dropped) */
 /*NEWS-START*/
-const NEWS_UPDATED = 1797041636010;
+const NEWS_UPDATED = 1797056031617;
 const PERIOD = "10–11 decembrie";
 const SOURCES = [
   {"id": "cryptoaici", "handle": "CryptoAici", "name": ["Crypto", "Aici"], "role": "Știri din economie, crypto, bursă și geopolitică", "brief": ["FED a majorat dobânda cu 25 pb, la 4%–4,25%; proiecție de 4,6% pentru 2027.", "Bursa SUA: circa −1,5 trilioane $ în 3 ore; Trump atacă Fed și cere cele mai mici dobânzi din lume.", "Nestlé: atac cibernetic, cerere de 80 mil. $ în crypto; US Cyber Command compromis.", "CPI SUA: 3,7% anual în noiembrie, cât se aștepta; BCE: euro digital plafonat la ~3.000 €."], "note": "Sărite: reclamele la final de postare. Pot lipsi postări mai vechi.", "days": [["Joi, 10 decembrie", [["21:17", "Politică", "Trump atacă Fed după pierderile bursiere", "Trump acuză Rezerva Federală că politica dobânzilor a provocat o scădere de 1.500 de puncte pe bursă și ștergerea a 2.300 de miliarde de dolari din capitalizarea pieței americane, numind-o „nebunească” pe Truth Social. Susține că fiecare reducere de un punct ar economisi SUA 660 de miliarde de dolari. Cifrele sunt afirmațiile lui Trump, nu estimări confirmate independent.", "2131106094940344612"], ["19:49", "Tehnologie", "Breșe în sisteme de frontieră din șase țări", "Un cercetător în securitate a găsit vulnerabilități grave în sistemele de control la frontieră din Nigeria, Etiopia, Ghana, Fiji, Sri Lanka și Zambia, care au expus date din pașapoartele unor lideri și miliardari, printre ei Sam Altman și Bill Gates. În Sri Lanka și Nigeria sunt indicii că alții accesaseră sistemele; breșele ar fi fost remediate.", "2131083875828879757"], ["19:47", "Piață", "Bursa americană, −1,5 trilioane $ în trei ore", "Potrivit informațiilor raportate, piața americană a pierdut circa 1.500 de miliarde de dolari din capitalizare în primele trei ore de tranzacționare. S&P 500 a coborât la 7.103 puncte, la o zi după ce Fed a majorat dobânda și a semnalat noi majorări în 2027.", "2131083339285319885"], ["19:40", "Geopolitică", "US Cyber Command, ținta unui atac informatic", "Potrivit NBC News, un adversar străin a compromis două rețele interne ale US Cyber Command. Identitatea atacatorilor și amploarea pagubelor nu sunt cunoscute.", "2131081629800022124"], ["19:38", "Companii", "Nestlé confirmă un atac cibernetic", "Nestlé a confirmat că a fost ținta unui atac cibernetic. Gruparea Emperador cere 80 de milioane de dolari în Bitcoin sau Monero și amenință că publică datele furate dacă nu se plătește până pe 26 decembrie. Au fost compromise date ale angajaților, consumatorilor și partenerilor. Nestlé spune că activitatea nu a fost afectată.", "2131081016261345400"], ["15:33", "Economie", "Inflația SUA: 3,7% în noiembrie, conform așteptărilor", "CPI anual a fost 3,7% (estimat 3,7%), Core CPI anual 2,9% (estimat 2,9%). Lunar, CPI −0,1% și Core CPI +0,2%, ambele ca estimările. Scăderea lunară vine din energie (−4,6%) și benzină (−8,6%), în timp ce alimentele au crescut cu 0,5%. Datele vin la o zi după majorarea dobânzii de către FED cu 25 pb; fără surprize majore, dar presiunile inflaționiste persistă.", "2131019493484658785"], ["14:38", "Economie", "BCE vrea să plafoneze euro digital la 3.000 €", "Potrivit Crypto Aici, Christine Lagarde a spus că deținerile de euro digital vor fi plafonate la aproximativ 3.000 de euro per persoană, ca să nu se retragă masiv depozite din bănci. Parlamentul European și Consiliul UE au ajuns la un acord provizoriu pe cadrul legislativ. Plafonul vizează suma din portofel, nu valoarea unei tranzacții; limita exactă și lansarea nu sunt stabilite.", "2131005678428815862"]]]]},
@@ -457,14 +457,14 @@ fetch("https://api.alternative.me/fng/?limit=1").then(r => r.json()).then(j => {
 /* market ticker: [symbol, last price, change % for the day]; prices keep the decimals they were quoted with.
    The block between the markers is rewritten by preturi-radar.ps1 on every run. */
 /*MARKET-START*/
-const MARKET_TIME = "12 dec, 04:14";
+const MARKET_TIME = "12 dec, 08:14";
 const MARKET = [
-  ["BTCUSDT", "47456.97", 1.05],
-  ["ETHUSDT", "1456.60", 0.48],
-  ["CHEXUSDT", "0.007265", -0.21],
-  ["ARBUSDT", "0.0986", 1.13],
-  ["LINKUSDT", "7.214", -0.24],
-  ["HYPEUSDT", "59.530", -0.50],
+  ["BTCUSDT", "47503.41", 1.15],
+  ["ETHUSDT", "1459.46", 0.68],
+  ["CHEXUSDT", "0.007267", -0.18],
+  ["ARBUSDT", "0.1014", 4.00],
+  ["LINKUSDT", "7.263", 0.44],
+  ["HYPEUSDT", "60.140", 0.52],
   ["AMD", "420.28", 3.15],
   ["SP500", "7066.17", 0.28],
   ["MSFT", "439.91", -0.38],
