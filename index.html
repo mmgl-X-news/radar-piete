@@ -369,7 +369,7 @@ a { color: var(--accent); text-underline-offset: 3px; }
 const X = id => `https://x.com/${id}`;
 /* the news on phones 1 and 2: JSON written by scripts/stiri.py every 4 hours (new posts added, items older than 48 h dropped) */
 /*NEWS-START*/
-const NEWS_UPDATED = 1797200037226;
+const NEWS_UPDATED = 1797214442136;
 const PERIOD = "12–13 decembrie";
 const SOURCES = [
   {"id": "cryptoaici", "handle": "CryptoAici", "name": ["Crypto", "Aici"], "role": "Știri din economie, crypto, bursă și geopolitică", "brief": ["FED a majorat dobânda cu 25 pb, la 4%–4,25%; proiecție de 4,6% pentru 2027.", "Bursa SUA: circa −1,5 trilioane $ în 3 ore; Trump atacă Fed și cere cele mai mici dobânzi din lume.", "Nestlé: atac cibernetic; CPI SUA 3,7% anual în noiembrie; BCE: euro digital plafonat la ~3.000 €.", "Ryanair, Jet2, Wizz Air: peste 575.000 de pasageri afectați; BlackRock: Ethereum domină stablecoins și RWA; Vitalik nu vinde ETH."], "note": "Sărite: reclamele la final de postare. Pot lipsi postări mai vechi.", "days": [["Duminică, 13 decembrie", [["16:18", "Crypto", "Vitalik: nu îmi vând ETH", "Vitalik Buterin, cofondatorul Ethereum, spune că nu își vinde deținerile de ETH, deși avansul AI în criptografie ar putea amenința rețeaua. Potrivit lui, dacă Ethereum ar fi compromis, averea lui ar scădea cu circa 90%, dar el nu vinde. Crypto Aici subliniază încrederea lui în adaptarea rețelei la soluții de securitate post-cuantică.", "2132118049654247604"]]], ["Sâmbătă, 12 decembrie", [["18:52", "Tehnologie", "Atacuri cibernetice la Ryanair, Jet2 și Wizz Air", "Hackerii ar fi furat datele personale a peste 575.000 de pasageri de la trei mari companii aeriene europene: Ryanair, Jet2 și Wizz Air. Natura datelor și identitatea atacatorilor rămân neclare. Nu există informații care să confirme implicarea inteligenței artificiale.", "2131794380134457410"], ["18:14", "Crypto", "BlackRock: Ethereum domină stablecoins și RWA", "Raportul BlackRock arată că Ethereum plus Layer 2 dețin 53% din piața stablecoins (297 miliarde $) și 51% din activele reale tokenizate (31 miliarde $). Urmează Tron, cu 32% la stablecoins, și BNB Chain, cu 16% la RWA. Ethereum concentrează în total circa 173 de miliarde $. Date la 31 octombrie 2026, sursa BlackRock și DefiLlama.", "2131784733025534243"]]]]},
@@ -426,7 +426,7 @@ const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 const intro = document.getElementById("intro");
 
 /* Crypto Fear & Greed (alternative.me): the value saved at the last update, refreshed live when the page is allowed to fetch it */
-const FNG = { value: 7, label: "Extreme Fear", date: "14 dec" };
+const FNG = { value: 6, label: "Extreme Fear", date: "14 dec" };
 const FNG_RO = { "Extreme Fear": "Frică extremă", "Fear": "Frică", "Neutral": "Neutru", "Greed": "Lăcomie", "Extreme Greed": "Lăcomie extremă" };
 const FNG_COLORS = ["#ea3943", "#ea8c00", "#f3d42f", "#93d900", "#16c784"];
 const fngEl = document.getElementById("fng");
@@ -457,14 +457,14 @@ fetch("https://api.alternative.me/fng/?limit=1").then(r => r.json()).then(j => {
 /* market ticker: [symbol, last price, change % for the day]; prices keep the decimals they were quoted with.
    The block between the markers is rewritten by preturi-radar.ps1 on every run. */
 /*MARKET-START*/
-const MARKET_TIME = "14 dec, 00:14";
+const MARKET_TIME = "14 dec, 04:14";
 const MARKET = [
-  ["BTCUSDT", "47742.43", 0.25],
-  ["ETHUSDT", "1470.01", 0.80],
-  ["CHEXUSDT", "0.007325", 0.05],
-  ["ARBUSDT", "0.0987", 1.13],
-  ["LINKUSDT", "7.193", 0.91],
-  ["HYPEUSDT", "61.550", 3.78],
+  ["BTCUSDT", "47418.33", -0.38],
+  ["ETHUSDT", "1467.89", -0.13],
+  ["CHEXUSDT", "0.007342", 0.29],
+  ["ARBUSDT", "0.1000", 1.21],
+  ["LINKUSDT", "7.222", 0.17],
+  ["HYPEUSDT", "60.620", -1.38],
   ["AMD", "420.28", 3.15],
   ["SP500", "7066.17", 0.28],
   ["MSFT", "439.91", -0.38],
@@ -477,7 +477,7 @@ const MARKET = [
   ["MRVL", "148.86", 2.54],
   ["GOOGL", "268.85", -1.15],
   ["NVDA", "127.53", 1.56],
-  ["688825", "39.77", -4.74]
+  ["688825", "40.09", 0.80]
 ];
 /*MARKET-END*/
 const fmtPrice = p => { const d = (p.split(".")[1] || "").length; return Number(p).toLocaleString("ro-RO", { minimumFractionDigits: d, maximumFractionDigits: d }); };
