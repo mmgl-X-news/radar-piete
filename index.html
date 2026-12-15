@@ -369,7 +369,7 @@ a { color: var(--accent); text-underline-offset: 3px; }
 const X = id => `https://x.com/${id}`;
 /* the news on phones 1 and 2: JSON written by scripts/stiri.py every 4 hours (new posts added, items older than 48 h dropped) */
 /*NEWS-START*/
-const NEWS_UPDATED = 1797300835233;
+const NEWS_UPDATED = 1797315236936;
 const PERIOD = "13–14 decembrie";
 const SOURCES = [
   {"id": "cryptoaici", "handle": "CryptoAici", "name": ["Crypto", "Aici"], "role": "Știri din economie, crypto, bursă și geopolitică", "brief": ["FED a majorat dobânda cu 25 pb, la 4%–4,25%; Trump atacă Fed.", "Nestlé: atac cibernetic; CPI SUA 3,7% anual în noiembrie; BCE: euro digital plafonat la ~3.000 €.", "Hinton avertizează că bănci mari ar putea fi paralizate de atacuri cibernetice.", "Amodei (Anthropic) și premierul britanic avertizează asupra riscurilor AI."], "note": "Sărite: reclamele la final de postare. Pot lipsi postări mai vechi.", "days": [["Luni, 14 decembrie", [["21:41", "Politică", "Premierul britanic avertizează asupra riscurilor AI", "Premierul Marii Britanii avertizează că inteligența artificială ar putea provoca o catastrofă, dacă riscurile nu sunt gestionate. Declarația vine pe fondul avertismentelor tot mai dese din industria tech despre securitatea cibernetică și controlul sistemelor AI avansate.", "2132561590260257024"], ["09:26", "Tehnologie", "Hinton: bănci paralizate de atacuri cibernetice", "Geoffrey Hinton, laureat Nobel pentru Fizică, spune că există o probabilitate semnificativă ca marile bănci să fie paralizate de atacuri cibernetice. Avertismentul vine pe fondul îngrijorărilor privind capacitatea AI de a găsi și exploata vulnerabilități ale infrastructurii digitale.", "2132376770619850894"], ["09:24", "Geopolitică", "Amodei: China ar putea folosi AI pentru supraveghere", "Dario Amodei, CEO Anthropic, avertizează că AI ar putea permite Chinei să construiască o societate de supraveghere în masă și să mobilizeze milioane de drone autonome. Autorul precizează că e un scenariu de risc, nu confirmarea unui plan.", "2132376046301290836"], ["08:52", "Tehnologie", "Amodei: nu înțelegem pe deplin propriile modele", "Dario Amodei spune că nici dezvoltatorii nu înțeleg pe deplin cum funcționează în interior modelele AI avansate. Declarația readuce în discuție provocarea de a înțelege și controla sisteme tot mai performante, pe fondul riscurilor de securitate cibernetică.", "2132368173085184058"]]], ["Duminică, 13 decembrie", [["16:18", "Crypto", "Vitalik: nu îmi vând ETH", "Vitalik Buterin, cofondatorul Ethereum, spune că nu își vinde deținerile de ETH, deși avansul AI în criptografie ar putea amenința rețeaua. Potrivit lui, dacă Ethereum ar fi compromis, averea lui ar scădea cu circa 90%, dar el nu vinde. Crypto Aici subliniază încrederea lui în adaptarea rețelei la soluții de securitate post-cuantică.", "2132118049654247604"]]]]},
@@ -457,14 +457,14 @@ fetch("https://api.alternative.me/fng/?limit=1").then(r => r.json()).then(j => {
 /* market ticker: [symbol, last price, change % for the day]; prices keep the decimals they were quoted with.
    The block between the markers is rewritten by preturi-radar.ps1 on every run. */
 /*MARKET-START*/
-const MARKET_TIME = "15 dec, 04:14";
+const MARKET_TIME = "15 dec, 08:14";
 const MARKET = [
-  ["BTCUSDT", "45538.21", -0.44],
-  ["ETHUSDT", "1390.34", 0.41],
+  ["BTCUSDT", "44364.79", -3.01],
+  ["ETHUSDT", "1374.04", -0.76],
   ["CHEXUSDT", "0.007302", 0.00],
-  ["ARBUSDT", "0.0961", -0.31],
-  ["LINKUSDT", "6.863", -0.41],
-  ["HYPEUSDT", "60.750", -0.31],
+  ["ARBUSDT", "0.0970", 0.62],
+  ["LINKUSDT", "6.806", -1.23],
+  ["HYPEUSDT", "60.870", -0.11],
   ["AMD", "408.50", -2.80],
   ["SP500", "6984.58", -1.15],
   ["MSFT", "428.19", -2.66],
@@ -477,7 +477,7 @@ const MARKET = [
   ["MRVL", "147.51", -0.91],
   ["GOOGL", "266.59", -0.84],
   ["NVDA", "123.62", -3.07],
-  ["688825", "39.69", -1.51]
+  ["688825", "40.28", -0.05]
 ];
 /*MARKET-END*/
 const fmtPrice = p => { const d = (p.split(".")[1] || "").length; return Number(p).toLocaleString("ro-RO", { minimumFractionDigits: d, maximumFractionDigits: d }); };
