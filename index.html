@@ -369,7 +369,7 @@ a { color: var(--accent); text-underline-offset: 3px; }
 const X = id => `https://x.com/${id}`;
 /* the news on phones 1 and 2: JSON written by scripts/stiri.py every 4 hours (new posts added, items older than 48 h dropped) */
 /*NEWS-START*/
-const NEWS_UPDATED = 1797386647178;
+const NEWS_UPDATED = 1797401033839;
 const PERIOD = "14–16 decembrie";
 const SOURCES = [
   {"id": "cryptoaici", "handle": "CryptoAici", "name": ["Crypto", "Aici"], "role": "Știri din economie, crypto, bursă și geopolitică", "brief": ["FED a majorat dobânda cu 25 pb, la 4%–4,25%; Trump atacă Fed.", "Nestlé: atac cibernetic; CPI SUA 3,7% anual în noiembrie; BCE: euro digital plafonat la ~3.000 €.", "Hinton, Amodei, premierul britanic și acum Brad Smith (Microsoft) avertizează asupra atacurilor cibernetice AI.", "AI a identificat date posibil fabricate în ~500 de lucrări; Jack Clark (Anthropic): 2027 va părea de 10 ori mai intens."], "note": "Sărite: reclamele la final de postare. Pot lipsi postări mai vechi.", "days": [["Miercuri, 16 decembrie", [["00:31", "Tehnologie", "Microsoft: infrastructura SUA, țintă a atacurilor AI în 60 de zile", "Brad Smith, președintele Microsoft, a spus într-un interviu CNN că rețelele de apă, energie și alimente din SUA ar putea fi vizate de atacuri cibernetice bazate pe AI în următoarele 60 de zile. Potrivit lui, atacurile s-au dublat în câteva luni, iar echipele IT trebuie să instaleze de 20 de ori mai multe actualizări de securitate decât anul trecut.", "2132966698126815588"]]], ["Marți, 15 decembrie", [["23:14", "Tehnologie", "Anthropic: progresul AI din 2027 va părea de 10 ori mai mare", "Jack Clark, cofondator Anthropic, avertizează că ritmul progresului AI va accelera în 2027 și că anul viitor va părea de 10 ori mai intens decât 2026. Potrivit lui, Anthropic vede deja indicii că AI va schimba robotica și cercetarea științifică, cum a făcut-o cu programarea. El anticipează oportunități fără precedent, dar și riscuri noi.", "2132947505553830083"], ["13:35", "Tehnologie", "AI găsește date posibil fabricate în 500 de lucrări", "Un sistem de inteligență artificială a identificat date potențial fabricate în aproximativ 500 de lucrări științifice, între care una semnată de un laureat Nobel. Cazul ridică întrebări despre integritatea cercetării. Autorul precizează că anomaliile detectate nu sunt o confirmare definitivă a fraudei.", "2132801593330253854"]]], ["Luni, 14 decembrie", [["21:41", "Politică", "Premierul britanic avertizează asupra riscurilor AI", "Premierul Marii Britanii avertizează că inteligența artificială ar putea provoca o catastrofă, dacă riscurile nu sunt gestionate. Declarația vine pe fondul avertismentelor tot mai dese din industria tech despre securitatea cibernetică și controlul sistemelor AI avansate.", "2132561590260257024"], ["09:26", "Tehnologie", "Hinton: bănci paralizate de atacuri cibernetice", "Geoffrey Hinton, laureat Nobel pentru Fizică, spune că există o probabilitate semnificativă ca marile bănci să fie paralizate de atacuri cibernetice. Avertismentul vine pe fondul îngrijorărilor privind capacitatea AI de a găsi și exploata vulnerabilități ale infrastructurii digitale.", "2132376770619850894"], ["09:24", "Geopolitică", "Amodei: China ar putea folosi AI pentru supraveghere", "Dario Amodei, CEO Anthropic, avertizează că AI ar putea permite Chinei să construiască o societate de supraveghere în masă și să mobilizeze milioane de drone autonome. Autorul precizează că e un scenariu de risc, nu confirmarea unui plan.", "2132376046301290836"], ["08:52", "Tehnologie", "Amodei: nu înțelegem pe deplin propriile modele", "Dario Amodei spune că nici dezvoltatorii nu înțeleg pe deplin cum funcționează în interior modelele AI avansate. Declarația readuce în discuție provocarea de a înțelege și controla sisteme tot mai performante, pe fondul riscurilor de securitate cibernetică.", "2132368173085184058"]]]]},
@@ -457,14 +457,14 @@ fetch("https://api.alternative.me/fng/?limit=1").then(r => r.json()).then(j => {
 /* market ticker: [symbol, last price, change % for the day]; prices keep the decimals they were quoted with.
    The block between the markers is rewritten by preturi-radar.ps1 on every run. */
 /*MARKET-START*/
-const MARKET_TIME = "16 dec, 04:04";
+const MARKET_TIME = "16 dec, 08:03";
 const MARKET = [
-  ["BTCUSDT", "44781.05", 1.07],
-  ["ETHUSDT", "1393.31", 0.88],
-  ["CHEXUSDT", "0.007055", 0.00],
-  ["ARBUSDT", "0.0983", 2.08],
-  ["LINKUSDT", "6.990", 0.85],
-  ["HYPEUSDT", "62.160", 0.06],
+  ["BTCUSDT", "44791.04", 1.09],
+  ["ETHUSDT", "1406.40", 1.82],
+  ["CHEXUSDT", "0.006885", -2.41],
+  ["ARBUSDT", "0.1000", 3.84],
+  ["LINKUSDT", "7.019", 1.27],
+  ["HYPEUSDT", "63.250", 1.82],
   ["AMD", "415.79", 1.78],
   ["SP500", "6893.46", -1.30],
   ["MSFT", "422.28", -1.38],
@@ -477,7 +477,7 @@ const MARKET = [
   ["MRVL", "149.16", 1.12],
   ["GOOGL", "262.57", -1.51],
   ["NVDA", "119.22", -3.56],
-  ["688825", "40.04", -0.07]
+  ["688825", "40.08", 0.02]
 ];
 /*MARKET-END*/
 const fmtPrice = p => { const d = (p.split(".")[1] || "").length; return Number(p).toLocaleString("ro-RO", { minimumFractionDigits: d, maximumFractionDigits: d }); };
