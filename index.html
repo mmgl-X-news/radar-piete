@@ -369,7 +369,7 @@ a { color: var(--accent); text-underline-offset: 3px; }
 const X = id => `https://x.com/${id}`;
 /* the news on phones 1 and 2: JSON written by scripts/stiri.py every 4 hours (new posts added, items older than 48 h dropped) */
 /*NEWS-START*/
-const NEWS_UPDATED = 1797559435029;
+const NEWS_UPDATED = 1797573840699;
 const PERIOD = "16–17 decembrie";
 const SOURCES = [
   {"id": "cryptoaici", "handle": "CryptoAici", "name": ["Crypto", "Aici"], "role": "Știri din economie, crypto, bursă și geopolitică", "brief": ["Bitcoin peste 46.000 $, Ethereum aproape de 1.500 $; ~100 mil. $ în short-uri lichidate în 15 minute.", "Moderna +40% premarket după rezultate bune la vaccinul anti-cancer cu Merck.", "Congresul SUA a anulat vetoul lui Trump pe dosarele Epstein.", "S&P Global: Ethereum primește cel mai bun scor la riscul rețelelor blockchain."], "note": "Sărite: reclamele la final de postare. Pot lipsi postări mai vechi.", "days": [["Joi, 17 decembrie", [["23:23", "Politică", "Congresul SUA anulează vetoul lui Trump pe dosarele Epstein", "Camera Reprezentanților a votat cu 415 la 5 anularea vetoului lui Trump asupra legii privind transparența dosarelor Epstein, iar Senatul a făcut același lucru cu 98 la 1. Legea permite victimelor și procurorilor statali să dea în judecată Departamentul de Justiție pentru publicarea documentelor suplimentare. Este primul veto al lui Trump anulat de Congres în al doilea mandat.", "2133674482107888100"], ["23:19", "Crypto", "S&P Global: Ethereum, cel mai bun scor la riscul blockchain", "S&P Global Ratings a comparat patru rețele folosite în finanțele descentralizate, pe o scară de la 1 (risc minim) la 6: Ethereum 1, Solana 2, Arbitrum 2, Base 3. Ethereum e singura cu risc scăzut în toate cele 12 categorii. Evaluarea privește infrastructura, nu riscul investițional sau prețul ETH.", "2133673359091065328"], ["19:14", "Crypto", "Bitcoin peste 46.000 $, Ethereum aproape de 1.500 $", "Piața crypto revine puternic: Bitcoin depășește 46.000 $, iar Ethereum se apropie de 1.500 $. ETH/BTC e în creștere cu 5,41% în cursul zilei. Potrivit datelor raportate, poziții short de circa 100 de milioane de dolari au fost lichidate în doar 15 minute.", "2133611921467175007"], ["17:42", "Companii", "Moderna sare cu peste 40% în premarket", "Acțiunile Moderna (MRNA) cresc cu peste 40% în premarket, după ce compania și Merck au anunțat rezultate promițătoare pentru vaccinul personalizat anti-cancer pe bază de ARNm, combinat cu Keytruda, într-un studiu de fază 2 pe cancer de vezică. Acțiunea ar fi urcat cu peste 600% în 2026. Rezultatele complete nu au fost încă publicate.", "2133588624713072903"]]], ["Miercuri, 16 decembrie", [["19:25", "Crypto", "Olanda: impozit pe profituri nerealizate din Bitcoin", "Senatul olandez a aprobat pe 15 decembrie reforma Box 3, care ar intra în vigoare la 1 ianuarie 2029. Bitcoin și alte active deținute direct ar fi impozitate anual pe creșterea de valoare, chiar fără vânzare, cu 35,5% între 1.800 și 60.000 € și 38,5% peste. Acțiunile și ETF-urile eligibile sunt impozitate doar la vânzare; trecerea crypto la profituri realizate din 2030 cere o lege separată.", "2133252116873449930"], ["19:22", "Tehnologie", "Departamentul de Justiție al SUA, atacat cu ajutorul AI", "Potrivit Forbes, hackerii au compromis sistemul de alertă de urgență al Departamentului de Justiție folosind instrumente AI și au accesat date ale personalului federal. Incidentul ar face parte dintr-un val care a afectat aproximativ 80 de instituții americane, inclusiv NASA și Departamentul Energiei. Amploarea exactă a breșei rămâne necunoscută.", "2133251512696447213"], ["15:37", "Tehnologie", "Anthropic: agenții AI depășesc numărul angajaților", "Anthropic afirmă că numărul agenților AI folosiți intern îl depășește deja semnificativ pe cel al angajaților umani. Potrivit companiei, aproape toate comunicările interne implică acum agenți AI. Autorul subliniază întrebările pe care le ridică asta pentru piața muncii și productivitate.", "2133194713867919559"]]]]},
@@ -457,14 +457,14 @@ fetch("https://api.alternative.me/fng/?limit=1").then(r => r.json()).then(j => {
 /* market ticker: [symbol, last price, change % for the day]; prices keep the decimals they were quoted with.
    The block between the markers is rewritten by preturi-radar.ps1 on every run. */
 /*MARKET-START*/
-const MARKET_TIME = "18 dec, 04:04";
+const MARKET_TIME = "18 dec, 08:04";
 const MARKET = [
-  ["BTCUSDT", "45172.13", 0.73],
-  ["ETHUSDT", "1448.33", 0.74],
-  ["CHEXUSDT", "0.006532", 0.00],
-  ["ARBUSDT", "0.1066", 2.21],
-  ["LINKUSDT", "7.588", 1.73],
-  ["HYPEUSDT", "62.980", 0.59],
+  ["BTCUSDT", "44979.57", 0.30],
+  ["ETHUSDT", "1436.29", -0.10],
+  ["CHEXUSDT", "0.006615", 1.27],
+  ["ARBUSDT", "0.1067", 2.30],
+  ["LINKUSDT", "7.587", 1.72],
+  ["HYPEUSDT", "63.490", 1.41],
   ["AMD", "507.18", 11.60],
   ["SP500", "7196.60", 3.19],
   ["MSFT", "439.20", 4.00],
@@ -477,7 +477,7 @@ const MARKET = [
   ["MRVL", "176.69", 11.02],
   ["GOOGL", "279.92", 5.23],
   ["NVDA", "137.77", 11.75],
-  ["688825", "41.05", 1.31]
+  ["688825", "41.44", 2.27]
 ];
 /*MARKET-END*/
 const fmtPrice = p => { const d = (p.split(".")[1] || "").length; return Number(p).toLocaleString("ro-RO", { minimumFractionDigits: d, maximumFractionDigits: d }); };
