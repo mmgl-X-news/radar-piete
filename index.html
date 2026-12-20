@@ -369,7 +369,7 @@ a { color: var(--accent); text-underline-offset: 3px; }
 const X = id => `https://x.com/${id}`;
 /* the news on phones 1 and 2: JSON written by scripts/stiri.py every 4 hours (new posts added, items older than 48 h dropped) */
 /*NEWS-START*/
-const NEWS_UPDATED = 1797717850205;
+const NEWS_UPDATED = 1797732245376;
 const PERIOD = "18–19 decembrie";
 const SOURCES = [
   {"id": "cryptoaici", "handle": "CryptoAici", "name": ["Crypto", "Aici"], "role": "Știri din economie, crypto, bursă și geopolitică", "brief": ["UE amendează TikTok cu 1,91 mld. euro (DSA).", "Triple Witching record: opțiuni de 7.600 mld. $ expiră azi.", "Cutremur preliminar de 7,2 lângă insulele Kurile, fără pericol de tsunami pentru Japonia.", "Neel Nanda (DeepMind) demisionează și avertizează asupra riscurilor AI; Steve Eisman acuză companiile AI că exagerează riscurile."], "note": "Sărite: reclamele la final de postare. Pot lipsi postări mai vechi.", "days": [["Vineri, 18 decembrie", [["21:54", "Tehnologie", "Cercetător DeepMind demisionează, avertizează asupra unui „Cernobîl al AI”", "Neel Nanda, cercetător la Google DeepMind specializat în înțelegerea modului în care funcționează modelele AI, a anunțat că demisionează. Potrivit contului, el avertizează că AI avansează mai repede decât mecanismele de control și siguranță și că un incident major provocat de agenți scăpați de sub control ar putea afecta infrastructura critică. Cere încetinirea dezvoltării și mai multe măsuri de siguranță, fără a cere oprirea completă.", "2134014428366725291"], ["21:42", "Opinie", "Steve Eisman: companiile AI ar exagera riscurile pentru a limita concurența", "Investitorul Steve Eisman, cunoscut din „The Big Short”, susține că marile companii AI ar putea exagera riscurile tehnologiei pentru a obține reglementări care să limiteze concurența. El crede că era „token maxing” se apropie de final, că modelele cu ponderi deschise câștigă cotă de piață în fața OpenAI și Anthropic și că scenariile de tip „Terminator” sunt exagerate.", "2134011452394520718"], ["15:18", "Geopolitică", "Cutremur de 7,2 lângă insulele Kurile", "Un cutremur puternic a lovit zona insulelor Kurile, lângă Japonia și estul Rusiei. Agenția Meteorologică Japoneză a raportat o magnitudine preliminară de 7,2. Autoritățile japoneze spun că nu există pericol de tsunami pentru Japonia; informațiile sunt în curs de actualizare.", "2133914682708607201"], ["15:09", "Piață", "Wall Street: expirare record de opțiuni, 7.600 mld. $", "Astăzi, 18 decembrie, are loc cel mai mare „Triple Witching” din istorie, cu opțiuni pe acțiuni și indici și futures pe indici care expiră simultan, în valoare de 7.600 de miliarde de dolari. Pot apărea volume mari și volatilitate. Contul urmărește pe S&P 500 nivelurile 7.250 și 7.330 de puncte, în jurul cărora expunerea gamma a market makerilor se poate schimba.", "2133912506804355548"], ["12:21", "Tehnologie", "UE amendează TikTok cu 1,91 mld. euro", "Comisia Europeană a dat TikTok o amendă record de 1,91 miliarde de euro pentru încălcarea legislației privind serviciile digitale (DSA). Autoritățile spun că derularea infinită, redarea automată și algoritmii personalizați favorizează folosirea compulsivă, mai ales la minori. TikTok are termen până la finalul lui mai 2027 să prezinte un plan și spune că va contesta amenda în instanță.", "2133870191842856971"]]]]},
@@ -426,7 +426,7 @@ const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 const intro = document.getElementById("intro");
 
 /* Crypto Fear & Greed (alternative.me): the value saved at the last update, refreshed live when the page is allowed to fetch it */
-const FNG = { value: 12, label: "Extreme Fear", date: "20 dec" };
+const FNG = { value: 13, label: "Extreme Fear", date: "20 dec" };
 const FNG_RO = { "Extreme Fear": "Frică extremă", "Fear": "Frică", "Neutral": "Neutru", "Greed": "Lăcomie", "Extreme Greed": "Lăcomie extremă" };
 const FNG_COLORS = ["#ea3943", "#ea8c00", "#f3d42f", "#93d900", "#16c784"];
 const fngEl = document.getElementById("fng");
@@ -457,14 +457,14 @@ fetch("https://api.alternative.me/fng/?limit=1").then(r => r.json()).then(j => {
 /* market ticker: [symbol, last price, change % for the day]; prices keep the decimals they were quoted with.
    The block between the markers is rewritten by preturi-radar.ps1 on every run. */
 /*MARKET-START*/
-const MARKET_TIME = "20 dec, 00:04";
+const MARKET_TIME = "20 dec, 04:04";
 const MARKET = [
-  ["BTCUSDT", "47066.06", 2.90],
-  ["ETHUSDT", "1556.00", 2.65],
-  ["CHEXUSDT", "0.006017", -8.24],
-  ["ARBUSDT", "0.1097", 0.18],
-  ["LINKUSDT", "7.912", 0.92],
-  ["HYPEUSDT", "66.510", 0.03],
+  ["BTCUSDT", "46906.21", -0.36],
+  ["ETHUSDT", "1560.18", -0.24],
+  ["CHEXUSDT", "0.006077", 0.90],
+  ["ARBUSDT", "0.1120", 1.36],
+  ["LINKUSDT", "7.858", -0.63],
+  ["HYPEUSDT", "66.700", 0.24],
   ["AMD", "512.84", 1.12],
   ["SP500", "7301.33", 1.46],
   ["MSFT", "452.15", 2.95],
