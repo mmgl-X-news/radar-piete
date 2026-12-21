@@ -369,7 +369,7 @@ a { color: var(--accent); text-underline-offset: 3px; }
 const X = id => `https://x.com/${id}`;
 /* the news on phones 1 and 2: JSON written by scripts/stiri.py every 4 hours (new posts added, items older than 48 h dropped) */
 /*NEWS-START*/
-const NEWS_UPDATED = 1797818656530;
+const NEWS_UPDATED = 1797833044631;
 const PERIOD = "19–20 decembrie";
 const SOURCES = [
   {"id": "cryptoaici", "handle": "CryptoAici", "name": ["Crypto", "Aici"], "role": "Știri din economie, crypto, bursă și geopolitică", "brief": ["Adam Back: Satoshi și-ar putea muta bitcoinii din cauza riscului cuantic.", "UE amendează TikTok cu 1,91 mld. euro (DSA).", "Triple Witching record: opțiuni de 7.600 mld. $ expiră.", "Cutremur preliminar de 7,2 lângă insulele Kurile, fără pericol de tsunami pentru Japonia.", "Neel Nanda (DeepMind) demisionează și avertizează asupra riscurilor AI; Steve Eisman acuză companiile AI că exagerează riscurile."], "note": "Sărite: reclamele la final de postare. Pot lipsi postări mai vechi.", "days": [["Duminică, 20 decembrie", [["21:18", "Crypto", "Adam Back: Satoshi și-ar putea muta bitcoinii", "Adam Back, CEO Blockstream, spune că amenințările cuantice l-ar putea determina pe Satoshi Nakamoto să își mute monedele la adrese mai sigure. Consideră speculație ideea că ar fi mort sau și-ar fi pierdut cheile doar pentru că monedele vechi nu s-au mișcat. Satoshi ar deține circa 1,1 milioane BTC, potrivit estimărilor; o mutare nu înseamnă neapărat vânzare.", "2134730238898901062"]]]]},
@@ -457,14 +457,14 @@ fetch("https://api.alternative.me/fng/?limit=1").then(r => r.json()).then(j => {
 /* market ticker: [symbol, last price, change % for the day]; prices keep the decimals they were quoted with.
    The block between the markers is rewritten by preturi-radar.ps1 on every run. */
 /*MARKET-START*/
-const MARKET_TIME = "21 dec, 04:04";
+const MARKET_TIME = "21 dec, 08:04";
 const MARKET = [
-  ["BTCUSDT", "46059.75", -0.83],
-  ["ETHUSDT", "1517.69", -1.55],
-  ["CHEXUSDT", "0.006118", -0.18],
-  ["ARBUSDT", "0.1090", -0.91],
-  ["LINKUSDT", "7.793", -0.88],
-  ["HYPEUSDT", "66.720", -0.79],
+  ["BTCUSDT", "45742.31", -1.51],
+  ["ETHUSDT", "1512.69", -1.87],
+  ["CHEXUSDT", "0.006117", -0.20],
+  ["ARBUSDT", "0.1093", -0.64],
+  ["LINKUSDT", "7.834", -0.36],
+  ["HYPEUSDT", "67.100", -0.22],
   ["AMD", "512.84", 1.12],
   ["SP500", "7301.33", 1.46],
   ["MSFT", "452.15", 2.95],
@@ -477,7 +477,7 @@ const MARKET = [
   ["MRVL", "175.20", -0.84],
   ["GOOGL", "282.49", 0.92],
   ["NVDA", "141.22", 2.50],
-  ["688825", "40.51", -2.10]
+  ["688825", "40.47", -2.20]
 ];
 /*MARKET-END*/
 const fmtPrice = p => { const d = (p.split(".")[1] || "").length; return Number(p).toLocaleString("ro-RO", { minimumFractionDigits: d, maximumFractionDigits: d }); };
