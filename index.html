@@ -369,7 +369,7 @@ a { color: var(--accent); text-underline-offset: 3px; }
 const X = id => `https://x.com/${id}`;
 /* the news on phones 1 and 2: JSON written by scripts/stiri.py every 4 hours (new posts added, items older than 48 h dropped) */
 /*NEWS-START*/
-const NEWS_UPDATED = 1797890678205;
+const NEWS_UPDATED = 1797905056237;
 const PERIOD = "20–21 decembrie";
 const SOURCES = [
   {"id": "cryptoaici", "handle": "CryptoAici", "name": ["Crypto", "Aici"], "role": "Știri din economie, crypto, bursă și geopolitică", "brief": ["Adam Back: Satoshi și-ar putea muta bitcoinii din cauza riscului cuantic.", "UE amendează TikTok cu 1,91 mld. euro (DSA).", "Portugalia: Caixa Geral de Depósitos, atacată cibernetic.", "BCE avertizează băncile despre atacuri cibernetice AI și îndeamnă la criptografie post-cuantică."], "note": "Sărite: reclamele la final de postare. Pot lipsi postări mai vechi.", "days": [["Luni, 21 decembrie", [["20:48", "Economie", "BCE avertizează băncile despre atacuri cibernetice cu AI", "Banca Centrală Europeană avertizează că inteligența artificială face atacurile cibernetice tot mai rapide, mai sofisticate și la scară largă. Instituțiile financiare sunt îndemnate să își consolideze securitatea și să accelereze tranziția spre criptografia post-cuantică. Avertismentul vine pe fondul intensificării atacurilor asupra sistemului bancar european.", "2135084951255334983"], ["18:55", "Economie", "Cea mai mare bancă din Portugalia, lovită de un atac cibernetic", "Caixa Geral de Depósitos, bancă de stat cu active de circa 109 mld. €, a suspendat temporar site-ul și aplicația mobilă după un atac cibernetic. Banca spune că nu a găsit dovezi de compromitere a datelor sau conturilor; plățile cu cardul și retragerile de numerar merg. Guvernatorul băncii centrale recomandă populației o rezervă de numerar acasă.", "2135056457112617081"]]], ["Duminică, 20 decembrie", [["21:18", "Crypto", "Adam Back: Satoshi și-ar putea muta bitcoinii", "Adam Back, CEO Blockstream, spune că amenințările cuantice l-ar putea determina pe Satoshi Nakamoto să își mute monedele la adrese mai sigure. Consideră speculație ideea că ar fi mort sau și-ar fi pierdut cheile doar pentru că monedele vechi nu s-au mișcat. Satoshi ar deține circa 1,1 milioane BTC, potrivit estimărilor; o mutare nu înseamnă neapărat vânzare.", "2134730238898901062"]]]]},
@@ -386,10 +386,10 @@ const SOURCES = [
 
 /* the second phone, "Top AI news": same structure as SOURCES */
 /*AI-START*/
-const AI_PERIOD = "21 decembrie";
+const AI_PERIOD = "21–22 decembrie";
 const AI_SOURCES = [
   {"id": "openai", "handle": "OpenAI", "name": ["Open", "AI"], "full": "OpenAI", "role": "Compania din spatele ChatGPT și al modelelor GPT", "brief": ["GPT-6.2 Cyber: model pentru exploit-uri, patch-uri și red teaming.", "Alfa Daybreak Blue extinsă pentru GPT-6 Astra și GPT-6.1 Sol.", "Mai multe modele cyber pentru apărători, în noul an."], "note": "", "days": [["Luni, 21 decembrie", [["22:46", "Lansare", "OpenAI lansează GPT-6.2 Cyber", "OpenAI prezintă GPT-6.2 Cyber, cel mai bun model al său pentru găsirea de vulnerabilități, scrierea de patch-uri și testarea acestora înainte de lansare. Extinde și alfa Daybreak Blue pentru GPT-6 Astra și GPT-6.1 Sol. Plănuiește să ofere mai multe modele critice pentru securitate apărătorilor, pe scară largă, în noul an.", "2135114759423078503"]]]]},
-  {"id": "anthropic", "handle": "AnthropicAI", "name": ["Anthropic"], "role": "Compania din spatele modelelor Claude", "brief": ["Lansate Claude Opus 5.6 și Sonnet 5.6, pentru cod, analiză și design.", "Anthropic publică prezentări tehnice despre antrenarea și evaluarea alinierii modelelor Claude."], "note": "Pot lipsi postări mai vechi.", "days": [["Luni, 21 decembrie", [["21:37", "Lansare", "Claude Opus 5.6 și Sonnet 5.6", "Anthropic anunță Claude Opus 5.6 și Claude Sonnet 5.6, două modele mult mai inteligente pentru programare, analiză și design, cu măsuri de siguranță puternice în domeniile cu risc ridicat.", "2135097431272693850"], ["19:49", "Cercetare", "Anthropic publică abordarea de aliniere a lui Claude", "Anthropic a publicat prezentări tehnice despre cum își antrenează modelele să fie aliniate și cum evaluează eficiența metodelor de aliniere. Materialul se numește „Sharing our current approach to aligning Claude”.", "2135070130212159638"]]]]},
+  {"id": "anthropic", "handle": "AnthropicAI", "name": ["Anthropic"], "role": "Compania din spatele modelelor Claude", "brief": ["Limită de viteză pentru auto-îmbunătățirea AI, testată 14 zile pe un model intern.", "Lansate Claude Opus 5.6 și Sonnet 5.6, pentru cod, analiză și design.", "Prezentări tehnice despre antrenarea și evaluarea alinierii modelelor Claude."], "note": "Pot lipsi postări mai vechi. Sărită o postare promoțională (Chifoi).", "days": [["Marți, 22 decembrie", [["02:01", "Securitate", "Anthropic testează o limită de viteză pentru auto-îmbunătățirea AI", "Anthropic spune că a testat 14 zile o limită de viteză pentru auto-îmbunătățirea AI: un nou model intern de frontieră a putut fi folosit pentru siguranță și alte sarcini, dar nu pentru construirea unor modele mai capabile. Compania publică ce a învățat, ca să informeze alte laboratoare și autorități.", "2135163825662177436"]]], ["Luni, 21 decembrie", [["21:37", "Lansare", "Claude Opus 5.6 și Sonnet 5.6", "Anthropic anunță Claude Opus 5.6 și Claude Sonnet 5.6, două modele mult mai inteligente pentru programare, analiză și design, cu măsuri de siguranță puternice în domeniile cu risc ridicat.", "2135097431272693850"], ["19:49", "Cercetare", "Anthropic publică abordarea de aliniere a lui Claude", "Anthropic a publicat prezentări tehnice despre cum își antrenează modelele să fie aliniate și cum evaluează eficiența metodelor de aliniere. Materialul se numește „Sharing our current approach to aligning Claude”.", "2135070130212159638"]]]]},
   {"id": "deepmind", "handle": "GoogleDeepMind", "name": ["Google", "DeepMind"], "role": "Laboratorul de AI al Google · modelele Gemini", "brief": ["Gemini în Antigravity folosit în cercetare: vaccinuri anticancer, fauna oceanică, unelte de simulare."], "note": "Pot lipsi postări mai vechi.", "days": [["Luni, 21 decembrie", [["16:11", "Produs", "Cercetători folosesc Gemini în Antigravity", "Google DeepMind spune că oamenii de știință folosesc modelele Gemini în Antigravity pentru a analiza date, a scrie cod și a lucra mai repede: de la cercetare de vaccinuri anticancer și urmărirea faunei marine până la accelerarea a 9 din cele 10 unelte open-source de simulare cele mai citate.", "2135015329130844295"]]]]},
   {"id": "metaai", "handle": "AIatMeta", "name": ["Meta", "AI"], "role": "Divizia de AI a Meta · modelele Llama", "brief": [], "note": "", "days": []},
   {"id": "xai", "handle": "xai", "name": ["xAI"], "role": "Compania lui Elon Musk · modelele Grok", "brief": [], "note": "", "days": []},
@@ -426,7 +426,7 @@ const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 const intro = document.getElementById("intro");
 
 /* Crypto Fear & Greed (alternative.me): the value saved at the last update, refreshed live when the page is allowed to fetch it */
-const FNG = { value: 14, label: "Extreme Fear", date: "22 dec" };
+const FNG = { value: 12, label: "Extreme Fear", date: "22 dec" };
 const FNG_RO = { "Extreme Fear": "Frică extremă", "Fear": "Frică", "Neutral": "Neutru", "Greed": "Lăcomie", "Extreme Greed": "Lăcomie extremă" };
 const FNG_COLORS = ["#ea3943", "#ea8c00", "#f3d42f", "#93d900", "#16c784"];
 const fngEl = document.getElementById("fng");
@@ -457,14 +457,14 @@ fetch("https://api.alternative.me/fng/?limit=1").then(r => r.json()).then(j => {
 /* market ticker: [symbol, last price, change % for the day]; prices keep the decimals they were quoted with.
    The block between the markers is rewritten by preturi-radar.ps1 on every run. */
 /*MARKET-START*/
-const MARKET_TIME = "22 dec, 00:04";
+const MARKET_TIME = "22 dec, 04:04";
 const MARKET = [
-  ["BTCUSDT", "45002.37", -3.10],
-  ["ETHUSDT", "1479.97", -4.00],
-  ["CHEXUSDT", "0.005657", -7.70],
-  ["ARBUSDT", "0.1036", -5.82],
-  ["LINKUSDT", "7.667", -2.48],
-  ["HYPEUSDT", "65.620", -2.42],
+  ["BTCUSDT", "45081.02", 0.07],
+  ["ETHUSDT", "1487.56", 0.01],
+  ["CHEXUSDT", "0.005654", 0.00],
+  ["ARBUSDT", "0.1032", -0.58],
+  ["LINKUSDT", "7.676", -0.26],
+  ["HYPEUSDT", "64.710", -0.84],
   ["AMD", "504.94", -1.54],
   ["SP500", "7349.16", 0.66],
   ["MSFT", "458.76", 1.46],
@@ -477,7 +477,7 @@ const MARKET = [
   ["MRVL", "174.90", -0.17],
   ["GOOGL", "290.16", 2.72],
   ["NVDA", "141.44", 0.16],
-  ["688825", "40.50", -2.13]
+  ["688825", "40.00", -1.23]
 ];
 /*MARKET-END*/
 const fmtPrice = p => { const d = (p.split(".")[1] || "").length; return Number(p).toLocaleString("ro-RO", { minimumFractionDigits: d, maximumFractionDigits: d }); };
