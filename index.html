@@ -369,7 +369,7 @@ a { color: var(--accent); text-underline-offset: 3px; }
 const X = id => `https://x.com/${id}`;
 /* the news on phones 1 and 2: JSON written by scripts/stiri.py every 4 hours (new posts added, items older than 48 h dropped) */
 /*NEWS-START*/
-const NEWS_UPDATED = 1798164260365;
+const NEWS_UPDATED = 1798178659842;
 const PERIOD = "23–25 decembrie";
 const SOURCES = [
   {"id": "cryptoaici", "handle": "CryptoAici", "name": ["Crypto", "Aici"], "role": "Știri din economie, crypto, bursă și geopolitică", "brief": ["Polonia: ~900 de incidente cibernetice pe zi; recomandare să ții numerar de sărbători.", "Bank of India a suspendat tranzacțiile online după atacuri cibernetice.", "EAU: raportare fiscală crypto (CARF) din 1 ianuarie 2027.", "Vitalik: protocolul criptografic Anthropic e prea „galactic” pentru uz practic."], "note": "Sărit: mesajul de Crăciun.", "days": [["Vineri, 25 decembrie", [["00:35", "Economie", "Bank of India suspendă tranzacțiile online", "Bank of India a suspendat temporar serviciile bancare online și tranzacțiile din aplicația mobilă, după tentative repetate de atacuri cibernetice. Banca suspectează că datele de autentificare ale unor clienți ar fi fost compromise. Măsura e preventivă, iar banca nu a spus când se reiau serviciile.", "2136229260025053333"], ["00:09", "Crypto", "EAU: raportare fiscală pentru crypto din 2027", "Din 1 ianuarie 2027, furnizorii de servicii crypto din Emiratele Arabe Unite vor colecta date fiscale și despre tranzacțiile clienților, conform cadrului CARF al OCDE. Schimbul automat de informații cu alte jurisdicții începe la 1 septembrie 2028. Autorul precizează că regulile nu introduc automat un impozit pe criptomonede.", "2136222719628726513"]]], ["Miercuri, 23 decembrie", [["18:48", "Economie", "Polonia: atacuri cibernetice, sfat să ții numerar", "Polonia înregistrează circa 900 de incidente cibernetice pe zi în decembrie, hackerii folosind AI pentru a găsi vulnerabilități și a automatiza atacurile. Autoritatea de supraveghere financiară avertizează că întreruperile sistemelor de plată ar putea deveni mai frecvente. După un atac care a obligat unele benzinării Orlen să accepte doar numerar, autoritățile recomandă cetățenilor să alimenteze și să păstreze bani cash acasă de sărbători.", "2135779711921930497"], ["10:47", "Tehnologie", "Vitalik: protocolul criptografic Anthropic, prea „galactic”", "Potrivit postării, Vitalik Buterin temperează entuziasmul față de noul protocol criptografic dezvoltat cu ajutorul Claude. Îl descrie drept „galactic”, din cauza resurselor computaționale uriașe necesare; chiar cu optimizări, implementarea ar cere mecanisme suplimentare complexe. Este un progres teoretic, nu o soluție utilizabilă acum.", "2135658488936190359"]]]]},
@@ -457,14 +457,14 @@ fetch("https://api.alternative.me/fng/?limit=1").then(r => r.json()).then(j => {
 /* market ticker: [symbol, last price, change % for the day]; prices keep the decimals they were quoted with.
    The block between the markers is rewritten by preturi-radar.ps1 on every run. */
 /*MARKET-START*/
-const MARKET_TIME = "25 dec, 04:04";
+const MARKET_TIME = "25 dec, 08:04";
 const MARKET = [
-  ["BTCUSDT", "49532.11", 0.65],
-  ["ETHUSDT", "1569.01", 0.52],
-  ["CHEXUSDT", "0.006236", 1.75],
-  ["ARBUSDT", "0.1083", 0.09],
-  ["LINKUSDT", "7.967", 0.49],
-  ["HYPEUSDT", "70.310", -0.11],
+  ["BTCUSDT", "49795.04", 1.18],
+  ["ETHUSDT", "1577.13", 1.04],
+  ["CHEXUSDT", "0.006260", 2.14],
+  ["ARBUSDT", "0.1085", 0.28],
+  ["LINKUSDT", "7.962", 0.43],
+  ["HYPEUSDT", "70.920", 0.75],
   ["AMD", "481.10", -1.34],
   ["SP500", "7430.93", 0.71],
   ["MSFT", "466.63", 1.40],
@@ -477,7 +477,7 @@ const MARKET = [
   ["MRVL", "160.61", -2.41],
   ["GOOGL", "292.91", 1.21],
   ["NVDA", "141.83", 0.72],
-  ["688825", "37.13", -0.75]
+  ["688825", "36.68", -1.95]
 ];
 /*MARKET-END*/
 const fmtPrice = p => { const d = (p.split(".")[1] || "").length; return Number(p).toLocaleString("ro-RO", { minimumFractionDigits: d, maximumFractionDigits: d }); };
