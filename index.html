@@ -369,7 +369,7 @@ a { color: var(--accent); text-underline-offset: 3px; }
 const X = id => `https://x.com/${id}`;
 /* the news on phones 1 and 2: JSON written by scripts/stiri.py every 4 hours (new posts added, items older than 48 h dropped) */
 /*NEWS-START*/
-const NEWS_UPDATED = 1798250651840;
+const NEWS_UPDATED = 1798265132838;
 const PERIOD = "24–25 decembrie";
 const SOURCES = [
   {"id": "cryptoaici", "handle": "CryptoAici", "name": ["Crypto", "Aici"], "role": "Știri din economie, crypto, bursă și geopolitică", "brief": ["Coinbase ar fi pierdut 80 mil. $ într-un atac cibernetic (informații preliminare, vulnerabilitate remediată).", "Bitcoin a revenit peste 50.000 $ de Crăciun; se vorbește de un posibil raliu de Crăciun.", "Polonia: ~900 de incidente cibernetice pe zi; recomandare să ții numerar de sărbători.", "Bank of India a suspendat tranzacțiile online după atacuri cibernetice.", "EAU: raportare fiscală crypto (CARF) din 1 ianuarie 2027."], "note": "Sărit: mesajul de Crăciun.", "days": [["Vineri, 25 decembrie", [["15:09", "Crypto", "Coinbase, pierderi de 80 mil. $ într-un atac cibernetic", "Potrivit informațiilor preliminare, hackerii ar fi exploatat o vulnerabilitate și ar fi accesat fonduri proprii ale Coinbase, în valoare de 80 de milioane de dolari. Vulnerabilitatea ar fi fost între timp remediată. Autorul spune că revine cu detalii pe măsură ce informațiile sunt confirmate.", "2136449292361498853"], ["10:01", "Crypto", "Bitcoin revine peste 50.000 $", "Bitcoin a depășit din nou pragul psihologic de 50.000 de dolari, chiar în ziua de Crăciun. Autorul spune că revenirea întărește perspectiva unui posibil raliu de Crăciun, în ton cu evoluția pozitivă a celorlalte piețe financiare. Rămâne de văzut dacă Bitcoin se menține peste acest nivel până la finalul anului.", "2136371642645307835"], ["00:35", "Economie", "Bank of India suspendă tranzacțiile online", "Bank of India a suspendat temporar serviciile bancare online și tranzacțiile din aplicația mobilă, după tentative repetate de atacuri cibernetice. Banca suspectează că datele de autentificare ale unor clienți ar fi fost compromise. Măsura e preventivă, iar banca nu a spus când se reiau serviciile.", "2136229260025053333"], ["00:09", "Crypto", "EAU: raportare fiscală pentru crypto din 2027", "Din 1 ianuarie 2027, furnizorii de servicii crypto din Emiratele Arabe Unite vor colecta date fiscale și despre tranzacțiile clienților, conform cadrului CARF al OCDE. Schimbul automat de informații cu alte jurisdicții începe la 1 septembrie 2028. Autorul precizează că regulile nu introduc automat un impozit pe criptomonede.", "2136222719628726513"]]]]},
@@ -457,14 +457,14 @@ fetch("https://api.alternative.me/fng/?limit=1").then(r => r.json()).then(j => {
 /* market ticker: [symbol, last price, change % for the day]; prices keep the decimals they were quoted with.
    The block between the markers is rewritten by preturi-radar.ps1 on every run. */
 /*MARKET-START*/
-const MARKET_TIME = "26 dec, 04:04";
+const MARKET_TIME = "26 dec, 08:05";
 const MARKET = [
-  ["BTCUSDT", "50033.96", 0.25],
-  ["ETHUSDT", "1590.63", 0.09],
-  ["CHEXUSDT", "0.006172", 0.00],
-  ["ARBUSDT", "0.1088", 0.46],
-  ["LINKUSDT", "7.951", -0.03],
-  ["HYPEUSDT", "70.000", 0.03],
+  ["BTCUSDT", "48983.66", -1.85],
+  ["ETHUSDT", "1560.15", -1.83],
+  ["CHEXUSDT", "0.006145", -0.44],
+  ["ARBUSDT", "0.1070", -1.20],
+  ["LINKUSDT", "7.791", -2.04],
+  ["HYPEUSDT", "69.080", -1.29],
   ["AMD", "481.10", -1.34],
   ["SP500", "7430.93", 0.71],
   ["MSFT", "466.63", 1.40],
