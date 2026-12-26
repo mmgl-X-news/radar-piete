@@ -1,7 +1,7 @@
 /* Generat automat de scripts/paper_bots.py. Nu edita de mână. */
 window.TRADING_DATA = {
- "updated": "26 dec, 22:05",
- "period": "26 decembrie",
+ "updated": "27 dec, 01:38",
+ "period": "27 decembrie",
  "sources": [
   {
    "id": "bot-trend-btc",
@@ -21,14 +21,14 @@ window.TRADING_DATA = {
    "note": "Bani simulați (paper trading) pe prețuri reale de la Binance, cu comision și slippage. Nimic de aici nu este o recomandare de investiții.",
    "days": [
     [
-     "Sâmbătă, 26 decembrie",
+     "Duminică, 27 decembrie",
      [
       [
-       "22:05",
+       "01:38",
        "Raport",
        "Capital 100,00 USDT · +0,00%",
        "Fără poziție. Prețul BTC: 49.504,36. EMA 20 peste EMA 50, preț sub EMA 200. Aștept un cross în sus al EMA 20 peste EMA 50.",
-       "2136916413057597461"
+       "2136969890878193686"
       ]
      ]
     ]
@@ -52,14 +52,14 @@ window.TRADING_DATA = {
    "note": "Bani simulați (paper trading) pe prețuri reale de la Binance, cu comision și slippage. Nimic de aici nu este o recomandare de investiții.",
    "days": [
     [
-     "Sâmbătă, 26 decembrie",
+     "Duminică, 27 decembrie",
      [
       [
-       "22:05",
+       "01:38",
        "Raport",
        "Capital 100,00 USDT · +0,00%",
        "Fără poziție. Prețul ETH: 1.581,06. EMA 20 peste EMA 50, preț sub EMA 200, deasupra norului Ichimoku. Aștept un cross în sus al EMA 20 peste EMA 50.",
-       "2136916413061791765"
+       "2136969890882387990"
       ]
      ]
     ]
@@ -83,14 +83,14 @@ window.TRADING_DATA = {
    "note": "Bani simulați (paper trading) pe prețuri reale de la Binance, cu comision și slippage. Nimic de aici nu este o recomandare de investiții.",
    "days": [
     [
-     "Sâmbătă, 26 decembrie",
+     "Duminică, 27 decembrie",
      [
       [
-       "22:05",
+       "01:38",
        "Raport",
        "Capital 100,00 USDT · +0,00%",
        "Fără poziție. Prețul BTC: 49.504,36. EMA 20 peste EMA 50, preț sub EMA 200, deasupra norului Ichimoku. Aștept un cross în sus al EMA 20 peste EMA 50.",
-       "2136916413065986069"
+       "2136969890886582294"
       ]
      ]
     ]
@@ -114,14 +114,14 @@ window.TRADING_DATA = {
    "note": "Bani simulați (paper trading) pe prețuri reale de la Binance, cu comision și slippage. Nimic de aici nu este o recomandare de investiții.",
    "days": [
     [
-     "Sâmbătă, 26 decembrie",
+     "Duminică, 27 decembrie",
      [
       [
-       "22:05",
+       "01:38",
        "Raport",
        "Capital 100,00 USDT · +0,00%",
        "Fără poziție. Prețul ETH: 1.581,06. EMA 20 peste EMA 50, preț sub EMA 200, deasupra norului Ichimoku, filtrul de regim nu permite cumpărări. Aștept un cross în sus al EMA 20 peste EMA 50.",
-       "2136916413070180370"
+       "2136969890890776595"
       ]
      ]
     ]
@@ -145,14 +145,14 @@ window.TRADING_DATA = {
    "note": "Bani simulați (paper trading) pe prețuri reale de la Binance, cu comision și slippage. Nimic de aici nu este o recomandare de investiții.",
    "days": [
     [
-     "Sâmbătă, 26 decembrie",
+     "Duminică, 27 decembrie",
      [
       [
-       "22:05",
+       "01:38",
        "Raport",
        "Capital 100,00 USDT · +0,00%",
        "Fără poziție. Prețul ETH: 1.581,06. EMA 20 peste EMA 50, preț sub EMA 200, deasupra norului Ichimoku, filtrul de regim nu permite cumpărări. Aștept un cross în sus al EMA 20 peste EMA 50.",
-       "2136916413074374674"
+       "2136969890894970899"
       ]
      ]
     ]
