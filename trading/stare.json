@@ -7,10 +7,10 @@
    "base": 0.0,
    "pos": null,
    "pending": null,
-   "last_ts": 1798300800000,
+   "last_ts": 1798329600000,
    "peak": 100.0,
    "max_dd": 0.0,
-   "day": "2026-12-26",
+   "day": "2026-12-27",
    "day_start": 100.0,
    "daily_halt_day": null,
    "halted": false,
@@ -215,13 +215,13 @@
      "candles": 2
     },
     {
-     "ts": 1798328299623,
+     "ts": 1798349743003,
      "kind": "report",
      "equity": 100.0,
-     "price": 49504.36,
+     "price": 49297.83,
      "position": "Fără poziție.",
      "status": "EMA 20 peste EMA 50, preț sub EMA 200. Aștept un cross în sus al EMA 20 peste EMA 50.",
-     "candles": 0
+     "candles": 2
     }
    ],
    "equity": 100.0
@@ -231,10 +231,10 @@
    "base": 0.0,
    "pos": null,
    "pending": null,
-   "last_ts": 1798300800000,
+   "last_ts": 1798329600000,
    "peak": 100.0,
    "max_dd": 0.0,
-   "day": "2026-12-26",
+   "day": "2026-12-27",
    "day_start": 100.0,
    "daily_halt_day": null,
    "halted": false,
@@ -439,13 +439,13 @@
      "candles": 2
     },
     {
-     "ts": 1798328299623,
+     "ts": 1798349743003,
      "kind": "report",
      "equity": 100.0,
-     "price": 1581.06,
+     "price": 1579.78,
      "position": "Fără poziție.",
      "status": "EMA 20 peste EMA 50, preț sub EMA 200, deasupra norului Ichimoku. Aștept un cross în sus al EMA 20 peste EMA 50.",
-     "candles": 0
+     "candles": 2
     }
    ],
    "equity": 100.0
@@ -455,10 +455,10 @@
    "base": 0.0,
    "pos": null,
    "pending": null,
-   "last_ts": 1798300800000,
+   "last_ts": 1798329600000,
    "peak": 100.0,
    "max_dd": 0.0,
-   "day": "2026-12-26",
+   "day": "2026-12-27",
    "day_start": 100.0,
    "daily_halt_day": null,
    "halted": false,
@@ -663,13 +663,13 @@
      "candles": 2
     },
     {
-     "ts": 1798328299623,
+     "ts": 1798349743003,
      "kind": "report",
      "equity": 100.0,
-     "price": 49504.36,
+     "price": 49297.83,
      "position": "Fără poziție.",
      "status": "EMA 20 peste EMA 50, preț sub EMA 200, deasupra norului Ichimoku. Aștept un cross în sus al EMA 20 peste EMA 50.",
-     "candles": 0
+     "candles": 2
     }
    ],
    "equity": 100.0
@@ -679,10 +679,10 @@
    "base": 0.0,
    "pos": null,
    "pending": null,
-   "last_ts": 1798300800000,
+   "last_ts": 1798329600000,
    "peak": 100.0,
    "max_dd": 0.0,
-   "day": "2026-12-26",
+   "day": "2026-12-27",
    "day_start": 100.0,
    "daily_halt_day": null,
    "halted": false,
@@ -860,13 +860,13 @@
      "candles": 2
     },
     {
-     "ts": 1798328299623,
+     "ts": 1798349743003,
      "kind": "report",
      "equity": 100.0,
-     "price": 1581.06,
+     "price": 1579.78,
      "position": "Fără poziție.",
      "status": "EMA 20 peste EMA 50, preț sub EMA 200, deasupra norului Ichimoku, filtrul de regim nu permite cumpărări. Aștept un cross în sus al EMA 20 peste EMA 50.",
-     "candles": 0
+     "candles": 2
     }
    ],
    "equity": 100.0
@@ -876,10 +876,10 @@
    "base": 0.0,
    "pos": null,
    "pending": null,
-   "last_ts": 1798300800000,
+   "last_ts": 1798329600000,
    "peak": 100.0,
    "max_dd": 0.0,
-   "day": "2026-12-26",
+   "day": "2026-12-27",
    "day_start": 100.0,
    "daily_halt_day": null,
    "halted": false,
@@ -1057,13 +1057,13 @@
      "candles": 2
     },
     {
-     "ts": 1798328299623,
+     "ts": 1798349743003,
      "kind": "report",
      "equity": 100.0,
-     "price": 1581.06,
+     "price": 1579.78,
      "position": "Fără poziție.",
      "status": "EMA 20 peste EMA 50, preț sub EMA 200, deasupra norului Ichimoku, filtrul de regim nu permite cumpărări. Aștept un cross în sus al EMA 20 peste EMA 50.",
-     "candles": 0
+     "candles": 2
     }
    ],
    "equity": 100.0
