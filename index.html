@@ -369,7 +369,7 @@ a { color: var(--accent); text-underline-offset: 3px; }
 const X = id => `https://x.com/${id}`;
 /* the news on phones 1 and 2: JSON written by scripts/stiri.py every 4 hours (new posts added, items older than 48 h dropped) */
 /*NEWS-START*/
-const NEWS_UPDATED = 1798409050964;
+const NEWS_UPDATED = 1798423447801;
 const PERIOD = "26–27 decembrie";
 const SOURCES = [
   {"id": "cryptoaici", "handle": "CryptoAici", "name": ["Crypto", "Aici"], "role": "Știri din economie, crypto, bursă și geopolitică", "brief": ["Vodafone confirmă un atac cibernetic: date a ~25.000 de clienți accesate.", "Navă militară americană, văzută la 12 km de coasta Cubei; tensiuni în creștere, scop nedezvăluit.", "Coinbase ar fi pierdut 80 mil. $ într-un atac cibernetic (informații preliminare).", "Bitcoin a revenit peste 50.000 $ de Crăciun; se vorbește de un posibil raliu.", "Bank of India a suspendat tranzacțiile online după atacuri cibernetice."], "note": "A postat o dată în fereastră.", "days": [["Duminică, 27 decembrie", [["20:48", "Tehnologie", "Vodafone confirmă un atac cibernetic", "Vodafone a confirmat că a fost victima unui atac cibernetic pe 22 decembrie. Hackerii au obținut acces la datele personale a aproape 25.000 de clienți, iar compania a deconectat imediat sistemele afectate. Operatorul spune că serviciile nu au fost afectate și că autoritățile au fost informate. Incidentul vine pe fondul unui val global de atacuri asupra băncilor, companiilor aeriene și infrastructurii critice.", "2137259436280316127"]]], ["Sâmbătă, 26 decembrie", [["20:12", "Geopolitică", "Navă militară americană, lângă coasta Cubei", "Nava USS Hershel „Woody” Williams a fost observată pe 24 decembrie la doar 12 km de coasta Cubei, pe fondul tensiunilor dintre Washington și Havana. SUA și-au intensificat exercițiile militare în Caraibe, iar Cuba își consolidează pregătirile defensive. Pentagonul nu a dezvăluit scopul misiunii, iar un eventual atac nu a fost confirmat.", "2136887789274718541"]]]]},
@@ -426,7 +426,7 @@ const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 const intro = document.getElementById("intro");
 
 /* Crypto Fear & Greed (alternative.me): the value saved at the last update, refreshed live when the page is allowed to fetch it */
-const FNG = { value: 16, label: "Extreme Fear", date: "28 dec" };
+const FNG = { value: 13, label: "Extreme Fear", date: "28 dec" };
 const FNG_RO = { "Extreme Fear": "Frică extremă", "Fear": "Frică", "Neutral": "Neutru", "Greed": "Lăcomie", "Extreme Greed": "Lăcomie extremă" };
 const FNG_COLORS = ["#ea3943", "#ea8c00", "#f3d42f", "#93d900", "#16c784"];
 const fngEl = document.getElementById("fng");
@@ -457,14 +457,14 @@ fetch("https://api.alternative.me/fng/?limit=1").then(r => r.json()).then(j => {
 /* market ticker: [symbol, last price, change % for the day]; prices keep the decimals they were quoted with.
    The block between the markers is rewritten by preturi-radar.ps1 on every run. */
 /*MARKET-START*/
-const MARKET_TIME = "28 dec, 00:04";
+const MARKET_TIME = "28 dec, 04:04";
 const MARKET = [
-  ["BTCUSDT", "49658.84", 0.63],
-  ["ETHUSDT", "1585.66", 0.39],
-  ["CHEXUSDT", "0.006085", -0.96],
-  ["ARBUSDT", "0.1020", -3.32],
-  ["LINKUSDT", "7.783", -0.50],
-  ["HYPEUSDT", "70.110", 0.79],
+  ["BTCUSDT", "48774.41", -1.03],
+  ["ETHUSDT", "1565.12", -0.88],
+  ["CHEXUSDT", "0.006061", 0.00],
+  ["ARBUSDT", "0.1000", -1.19],
+  ["LINKUSDT", "7.661", -0.55],
+  ["HYPEUSDT", "69.090", -0.25],
   ["AMD", "481.10", -1.34],
   ["SP500", "7430.93", 0.71],
   ["MSFT", "466.63", 1.40],
@@ -477,7 +477,7 @@ const MARKET = [
   ["MRVL", "160.61", -2.41],
   ["GOOGL", "292.91", 1.21],
   ["NVDA", "141.83", 0.72],
-  ["688825", "36.98", -1.15]
+  ["688825", "36.02", -2.60]
 ];
 /*MARKET-END*/
 const fmtPrice = p => { const d = (p.split(".")[1] || "").length; return Number(p).toLocaleString("ro-RO", { minimumFractionDigits: d, maximumFractionDigits: d }); };
