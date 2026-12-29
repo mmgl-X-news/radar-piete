@@ -1,7 +1,7 @@
 /* Generat automat de scripts/paper_bots.py. Nu edita de mână. */
 window.TRADING_DATA = {
- "updated": "28 dec, 20:56",
- "period": "28 decembrie",
+ "updated": "29 dec, 04:56",
+ "period": "29 decembrie",
  "sources": [
   {
    "id": "bot-trend-btc",
@@ -21,14 +21,14 @@ window.TRADING_DATA = {
    "note": "Bani simulați (paper trading) pe prețuri reale de la Binance, cu comision și slippage. Nimic de aici nu este o recomandare de investiții.",
    "days": [
     [
-     "Luni, 28 decembrie",
+     "Marți, 29 decembrie",
      [
       [
-       "20:56",
+       "04:56",
        "Raport",
        "Capital 100,00 USDT · +0,00%",
-       "Fără poziție. Prețul BTC: 48.553,92. EMA 20 peste EMA 50, preț sub EMA 200. Aștept un cross în sus al EMA 20 peste EMA 50.",
-       "2137623856951590935"
+       "Fără poziție. Prețul BTC: 49.024,35. EMA 20 peste EMA 50, preț sub EMA 200. Aștept un cross în sus al EMA 20 peste EMA 50.",
+       "2137744432751968280"
       ]
      ]
     ]
@@ -52,14 +52,14 @@ window.TRADING_DATA = {
    "note": "Bani simulați (paper trading) pe prețuri reale de la Binance, cu comision și slippage. Nimic de aici nu este o recomandare de investiții.",
    "days": [
     [
-     "Luni, 28 decembrie",
+     "Marți, 29 decembrie",
      [
       [
-       "20:56",
+       "04:56",
        "Raport",
        "Capital 100,00 USDT · +0,00%",
-       "Fără poziție. Prețul ETH: 1.541,23. EMA 20 peste EMA 50, preț sub EMA 200, deasupra norului Ichimoku. Aștept un cross în sus al EMA 20 peste EMA 50.",
-       "2137623856955785239"
+       "Fără poziție. Prețul ETH: 1.574,69. EMA 20 peste EMA 50, preț sub EMA 200, deasupra norului Ichimoku. Aștept un cross în sus al EMA 20 peste EMA 50.",
+       "2137744432756162584"
       ]
      ]
     ]
@@ -83,14 +83,14 @@ window.TRADING_DATA = {
    "note": "Bani simulați (paper trading) pe prețuri reale de la Binance, cu comision și slippage. Nimic de aici nu este o recomandare de investiții.",
    "days": [
     [
-     "Luni, 28 decembrie",
+     "Marți, 29 decembrie",
      [
       [
-       "20:56",
+       "04:56",
        "Raport",
        "Capital 100,00 USDT · +0,00%",
-       "Fără poziție. Prețul BTC: 48.553,92. EMA 20 peste EMA 50, preț sub EMA 200, deasupra norului Ichimoku. Aștept un cross în sus al EMA 20 peste EMA 50.",
-       "2137623856959979543"
+       "Fără poziție. Prețul BTC: 49.024,35. EMA 20 peste EMA 50, preț sub EMA 200, deasupra norului Ichimoku. Aștept un cross în sus al EMA 20 peste EMA 50.",
+       "2137744432760356888"
       ]
      ]
     ]
@@ -114,14 +114,14 @@ window.TRADING_DATA = {
    "note": "Bani simulați (paper trading) pe prețuri reale de la Binance, cu comision și slippage. Nimic de aici nu este o recomandare de investiții.",
    "days": [
     [
-     "Luni, 28 decembrie",
+     "Marți, 29 decembrie",
      [
       [
-       "20:56",
+       "04:56",
        "Raport",
        "Capital 100,00 USDT · +0,00%",
-       "Fără poziție. Prețul ETH: 1.541,23. EMA 20 peste EMA 50, preț sub EMA 200, deasupra norului Ichimoku, filtrul de regim nu permite cumpărări. Aștept un cross în sus al EMA 20 peste EMA 50.",
-       "2137623856964173844"
+       "Fără poziție. Prețul ETH: 1.574,69. EMA 20 peste EMA 50, preț sub EMA 200, deasupra norului Ichimoku, filtrul de regim nu permite cumpărări. Aștept un cross în sus al EMA 20 peste EMA 50.",
+       "2137744432764551189"
       ]
      ]
     ]
@@ -145,14 +145,14 @@ window.TRADING_DATA = {
    "note": "Bani simulați (paper trading) pe prețuri reale de la Binance, cu comision și slippage. Nimic de aici nu este o recomandare de investiții.",
    "days": [
     [
-     "Luni, 28 decembrie",
+     "Marți, 29 decembrie",
      [
       [
-       "20:56",
+       "04:56",
        "Raport",
        "Capital 100,00 USDT · +0,00%",
-       "Fără poziție. Prețul ETH: 1.541,23. EMA 20 peste EMA 50, preț sub EMA 200, deasupra norului Ichimoku, filtrul de regim nu permite cumpărări. Aștept un cross în sus al EMA 20 peste EMA 50.",
-       "2137623856968368148"
+       "Fără poziție. Prețul ETH: 1.574,69. EMA 20 peste EMA 50, preț sub EMA 200, deasupra norului Ichimoku, filtrul de regim nu permite cumpărări. Aștept un cross în sus al EMA 20 peste EMA 50.",
+       "2137744432768745493"
       ]
      ]
     ]
