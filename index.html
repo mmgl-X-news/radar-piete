@@ -369,7 +369,7 @@ a { color: var(--accent); text-underline-offset: 3px; }
 const X = id => `https://x.com/${id}`;
 /* the news on phones 1 and 2: JSON written by scripts/stiri.py every 4 hours (new posts added, items older than 48 h dropped) */
 /*NEWS-START*/
-const NEWS_UPDATED = 1798596238056;
+const NEWS_UPDATED = 1798610644467;
 const PERIOD = "28–29 decembrie";
 const SOURCES = [
   {"id": "cryptoaici", "handle": "CryptoAici", "name": ["Crypto", "Aici"], "role": "Știri din economie, crypto, bursă și geopolitică", "brief": ["SUA au atacat obiective militare din Cuba, potrivit lui Trump; amploarea nu e verificată independent.", "Bitcoin a căzut sub 48.000 $; Trump a spus că nu urmează alte atacuri, deocamdată.", "Vodafone confirmă un atac cibernetic; Anthropic și Google, vizate de incidente de cod.", "Un judecător american suspendă contractele perpetue pe acțiuni; HYPE scade peste 5%."], "note": "Fără sărituri.", "days": [["Marți, 29 decembrie", [["20:48", "Crypto", "SUA suspendă contractele perpetue pe acțiuni; Hyperliquid scade", "Un judecător federal american a decis că CFTC și-ar fi depășit atribuțiile când a aprobat contractele perpetue pe acțiuni individuale. Decizia suspendă temporar aprobările pentru Coinbase, Kalshi și Bitnomial. Tokenul HYPE a pierdut peste 5%, iar activitatea internațională a Hyperliquid nu este vizată direct.", "2137984167543464240"], ["17:18", "Tehnologie", "Google confirmă furtul de cod din două modele Gemini 4", "Google a confirmat că un atacator a furat cod din modelele Gemini 4 Hydrogen și Gemini 4 Carbon, pe 24 și 25 decembrie, folosind datele unui angajat pentru a intra într-un mediu de testare din cloud. Compania nu spune cât cod a fost luat și colaborează cu autoritățile.", "2137931258223018068"], ["16:57", "Tehnologie", "Anthropic: cod de colectare a datelor în aplicațiile Claude", "Anthropic a confirmat că aplicațiile Claude pentru iPhone și Android conțineau cod care colecta date despre dispozitive, într-un experiment antifraudă. Compania recunoaște că acesta avea capacități mai largi decât era necesar, dar spune că nu a accesat conversațiile sau documentele. Mecanismul a fost dezactivat, datele sunt șterse, iar codul va fi eliminat prin actualizări.", "2137925898506576049"]]], ["Luni, 28 decembrie", [["19:31", "Economie", "Gazele naturale din SUA, în scădere de peste 15%", "Cotațiile gazelor naturale americane au scăzut cu 15,1%, la 2,924 dolari/MMBtu, pe fondul prognozelor de temperaturi neobișnuit de ridicate. Cererea pentru încălzire ar scădea, iar producția rămâne ridicată. Dacă scăderea se menține până la închidere, ar fi cea mai mare scădere zilnică din 28 ianuarie.", "2137602277410001240"], ["16:08", "Tehnologie", "CXMT, scoasă de pe lista neagră a Pentagonului?", "Producătorul chinez de memorii CXMT ar fi fost eliminat de pe lista 1260H a Pentagonului, la câteva luni după ce Apple a cerut aprobarea administrației Trump pentru a-i cumpăra cipurile. Dacă se confirmă, extinderea producătorilor chinezi ar putea presa prețurile și marjele Micron, Samsung și SK Hynix.", "2137551235955765705"], ["10:54", "Geopolitică", "Trump: SUA nu vor ataca din nou Cuba, deocamdată", "Trump a declarat că SUA nu intenționează momentan noi atacuri asupra Cubei, dar poziția s-ar putea schimba dacă Cuba ripostează. Declarația ar putea reduce temerile de escaladare și tensiunile de pe piețe.", "2137472173807747298"], ["10:21", "Geopolitică", "Trump anunță un atac militar al SUA asupra Cubei", "Trump spune că SUA au distrus mai multe obiective militare cubaneze și numește operațiunea un succes total. A avertizat că ar putea urma un atac mult mai puternic dacă Cuba ripostează. Amploarea distrugerilor nu e verificată independent.", "2137464026435137977"], ["10:18", "Crypto", "Bitcoin sub 48.000 $ după atacul anunțat asupra Cubei", "Bitcoin a scăzut rapid până la aproximativ 47.787 $, după ce Trump a anunțat că SUA au lovit obiective militare din Cuba. Tensiunile geopolitice pun din nou presiune pe crypto, la câteva zile după revenirea peste 50.000 $.", "2137463270621483420"]]]]},
@@ -457,14 +457,14 @@ fetch("https://api.alternative.me/fng/?limit=1").then(r => r.json()).then(j => {
 /* market ticker: [symbol, last price, change % for the day]; prices keep the decimals they were quoted with.
    The block between the markers is rewritten by preturi-radar.ps1 on every run. */
 /*MARKET-START*/
-const MARKET_TIME = "30 dec, 04:04";
+const MARKET_TIME = "30 dec, 08:04";
 const MARKET = [
-  ["BTCUSDT", "48199.38", 0.26],
-  ["ETHUSDT", "1541.63", 0.25],
-  ["CHEXUSDT", "0.006155", 0.00],
-  ["ARBUSDT", "0.0945", -0.11],
-  ["LINKUSDT", "7.392", -0.26],
-  ["HYPEUSDT", "65.080", 0.37],
+  ["BTCUSDT", "48754.79", 1.41],
+  ["ETHUSDT", "1577.35", 2.57],
+  ["CHEXUSDT", "0.006039", -1.85],
+  ["ARBUSDT", "0.0959", 1.37],
+  ["LINKUSDT", "7.508", 1.31],
+  ["HYPEUSDT", "66.030", 1.84],
   ["AMD", "476.95", -1.48],
   ["SP500", "7393.40", -0.34],
   ["MSFT", "461.84", -0.41],
@@ -477,7 +477,7 @@ const MARKET = [
   ["MRVL", "159.62", -1.41],
   ["GOOGL", "285.55", -1.59],
   ["NVDA", "140.11", -1.23],
-  ["688825", "36.38", -0.79]
+  ["688825", "36.23", -1.20]
 ];
 /*MARKET-END*/
 const fmtPrice = p => { const d = (p.split(".")[1] || "").length; return Number(p).toLocaleString("ro-RO", { minimumFractionDigits: d, maximumFractionDigits: d }); };
