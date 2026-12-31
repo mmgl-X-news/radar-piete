@@ -369,7 +369,7 @@ a { color: var(--accent); text-underline-offset: 3px; }
 const X = id => `https://x.com/${id}`;
 /* the news on phones 1 and 2: JSON written by scripts/stiri.py every 4 hours (new posts added, items older than 48 h dropped) */
 /*NEWS-START*/
-const NEWS_UPDATED = 1798668254133;
+const NEWS_UPDATED = 1798682648944;
 const PERIOD = "29–30 decembrie";
 const SOURCES = [
   {"id": "cryptoaici", "handle": "CryptoAici", "name": ["Crypto", "Aici"], "role": "Știri din economie, crypto, bursă și geopolitică", "brief": ["Rezumat săptămânal: SUA–Cuba, armistițiu comercial SUA–China prelungit cu 6 luni.", "Randamentul american pe 10 ani peste 5,1%; euro la minim de 22 de luni.", "Bitcoin sub 48.000 $; SUA suspendă contractele perpetue pe acțiuni, HYPE scade peste 5%.", "Bittensor, atac de 39 mil. $; Italia introduce Exit Tax (33% pe crypto nerealizat); Tesla și SpaceX ar fi pierdut accesul la Anthropic (neconfirmat)."], "note": "Fără sărituri.", "days": [["Miercuri, 30 decembrie", [["17:36", "Tehnologie", "Tesla și SpaceX, fără acces la modelele Anthropic?", "Potrivit informațiilor, companiile conduse de Elon Musk ar fi pierdut accesul la modelele AI ale Anthropic. Motivele rămân neclare, iar informația nu a fost confirmată independent. Musk dezvoltă prin xAI propriul model, Grok.", "2138298236267827603"], ["16:03", "Economie", "Italia aprobă „Exit Tax” pe câștigurile nerealizate", "Parlamentul italian a aprobat definitiv, din 2027, o taxă de ieșire pentru persoanele înstărite care își mută rezidența fiscală în paradisuri fiscale: 33% pe câștigurile nerealizate din majoritatea criptomonedelor, 26% pe acțiuni și 12,5% pe unele obligațiuni guvernamentale. Se aplică celor rezidenți în Italia cel puțin 8 din ultimii 10 ani, cu câștiguri nerealizate de minimum 2 milioane de euro.", "2138274708004990996"], ["15:55", "Crypto", "Bittensor, victima unui atac de 39 mil. $", "Bittensor ($TAO) a fost atacat informatic, iar aproximativ 230.000 de tokenuri TAO au fost transferate neautorizat. Atacatorul a vândut tokenuri de peste 12 milioane de dolari: TAO −9,6%, wTAO −77%, iar rețeaua a oprit producția de blocuri peste o oră. Cofondatorul Const spune că ~91.000 TAO au fost recuperate, iar utilizatorii afectați vor fi despăgubiți în TAO în următoarele săptămâni. Indiciile arată o vulnerabilitate în RISC Zero, între timp remediată.", "2138272668717633740"], ["08:48", "Piață", "Rezumatul săptămânii: Cuba, dobânzi, Bitcoin", "Rubrica săptămânală trece în revistă SUA–Cuba (Havana a rupt relațiile diplomatice), prelungirea cu 6 luni a armistițiului comercial SUA–China și bursele americane în creștere pe 7 zile (S&P 500 +1,03%). Randamentul pe 10 ani depășește 5,1%, euro e la minimul din ultimele 22 de luni, iar Bitcoin a revenit sub 48.000 $. Autorul menționează și un prim „Death Cross” pe S&P 500 și Dow Jones din aprilie 2025.", "2138165334125244773"]]], ["Marți, 29 decembrie", [["20:48", "Crypto", "SUA suspendă contractele perpetue pe acțiuni; Hyperliquid scade", "Un judecător federal american a decis că CFTC și-ar fi depășit atribuțiile când a aprobat contractele perpetue pe acțiuni individuale. Decizia suspendă temporar aprobările pentru Coinbase, Kalshi și Bitnomial. Tokenul HYPE a pierdut peste 5%, iar activitatea internațională a Hyperliquid nu este vizată direct.", "2137984167543464240"], ["17:18", "Tehnologie", "Google confirmă furtul de cod din două modele Gemini 4", "Google a confirmat că un atacator a furat cod din modelele Gemini 4 Hydrogen și Gemini 4 Carbon, pe 24 și 25 decembrie, folosind datele unui angajat pentru a intra într-un mediu de testare din cloud. Compania nu spune cât cod a fost luat și colaborează cu autoritățile.", "2137931258223018068"], ["16:57", "Tehnologie", "Anthropic: cod de colectare a datelor în aplicațiile Claude", "Anthropic a confirmat că aplicațiile Claude pentru iPhone și Android conțineau cod care colecta date despre dispozitive, într-un experiment antifraudă. Compania recunoaște că acesta avea capacități mai largi decât era necesar, dar spune că nu a accesat conversațiile sau documentele. Mecanismul a fost dezactivat, datele sunt șterse, iar codul va fi eliminat prin actualizări.", "2137925898506576049"]]]]},
@@ -426,7 +426,7 @@ const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 const intro = document.getElementById("intro");
 
 /* Crypto Fear & Greed (alternative.me): the value saved at the last update, refreshed live when the page is allowed to fetch it */
-const FNG = { value: 10, label: "Extreme Fear", date: "31 dec" };
+const FNG = { value: 19, label: "Extreme Fear", date: "31 dec" };
 const FNG_RO = { "Extreme Fear": "Frică extremă", "Fear": "Frică", "Neutral": "Neutru", "Greed": "Lăcomie", "Extreme Greed": "Lăcomie extremă" };
 const FNG_COLORS = ["#ea3943", "#ea8c00", "#f3d42f", "#93d900", "#16c784"];
 const fngEl = document.getElementById("fng");
@@ -457,14 +457,14 @@ fetch("https://api.alternative.me/fng/?limit=1").then(r => r.json()).then(j => {
 /* market ticker: [symbol, last price, change % for the day]; prices keep the decimals they were quoted with.
    The block between the markers is rewritten by preturi-radar.ps1 on every run. */
 /*MARKET-START*/
-const MARKET_TIME = "31 dec, 00:04";
+const MARKET_TIME = "31 dec, 04:04";
 const MARKET = [
-  ["BTCUSDT", "48929.88", 1.78],
-  ["ETHUSDT", "1570.81", 2.15],
-  ["CHEXUSDT", "0.005917", -3.84],
-  ["ARBUSDT", "0.0955", 0.95],
-  ["LINKUSDT", "7.448", 0.50],
-  ["HYPEUSDT", "65.500", 1.02],
+  ["BTCUSDT", "50718.85", 1.44],
+  ["ETHUSDT", "1637.67", 2.60],
+  ["CHEXUSDT", "0.005964", 0.79],
+  ["ARBUSDT", "0.0999", 2.15],
+  ["LINKUSDT", "7.794", 2.06],
+  ["HYPEUSDT", "68.290", 3.08],
   ["AMD", "473.05", -0.82],
   ["SP500", "7331.44", -0.84],
   ["MSFT", "462.17", 0.07],
@@ -477,7 +477,7 @@ const MARKET = [
   ["MRVL", "157.96", -1.04],
   ["GOOGL", "282.05", -1.23],
   ["NVDA", "136.67", -2.46],
-  ["688825", "35.95", -1.96]
+  ["688825", "36.01", 0.17]
 ];
 /*MARKET-END*/
 const fmtPrice = p => { const d = (p.split(".")[1] || "").length; return Number(p).toLocaleString("ro-RO", { minimumFractionDigits: d, maximumFractionDigits: d }); };
