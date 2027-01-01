@@ -369,7 +369,7 @@ a { color: var(--accent); text-underline-offset: 3px; }
 const X = id => `https://x.com/${id}`;
 /* the news on phones 1 and 2: JSON written by scripts/stiri.py every 4 hours (new posts added, items older than 48 h dropped) */
 /*NEWS-START*/
-const NEWS_UPDATED = 1798754672456;
+const NEWS_UPDATED = 1798769039964;
 const PERIOD = "30–31 decembrie";
 const SOURCES = [
   {"id": "cryptoaici", "handle": "CryptoAici", "name": ["Crypto", "Aici"], "role": "Știri din economie, crypto, bursă și geopolitică", "brief": ["Rezumat săptămânal: SUA–Cuba, armistițiu comercial SUA–China prelungit cu 6 luni.", "Randamentul american pe 10 ani peste 5,1%; euro la minim de 22 de luni.", "Bitcoin sub 48.000 $; SUA suspendă contractele perpetue pe acțiuni, HYPE scade peste 5%.", "Bittensor, atac de 39 mil. $; Italia introduce Exit Tax (33% pe crypto nerealizat); Tesla și SpaceX ar fi pierdut accesul la Anthropic (neconfirmat)."], "note": "Fără sărituri.", "days": [["Miercuri, 30 decembrie", [["17:36", "Tehnologie", "Tesla și SpaceX, fără acces la modelele Anthropic?", "Potrivit informațiilor, companiile conduse de Elon Musk ar fi pierdut accesul la modelele AI ale Anthropic. Motivele rămân neclare, iar informația nu a fost confirmată independent. Musk dezvoltă prin xAI propriul model, Grok.", "2138298236267827603"], ["16:03", "Economie", "Italia aprobă „Exit Tax” pe câștigurile nerealizate", "Parlamentul italian a aprobat definitiv, din 2027, o taxă de ieșire pentru persoanele înstărite care își mută rezidența fiscală în paradisuri fiscale: 33% pe câștigurile nerealizate din majoritatea criptomonedelor, 26% pe acțiuni și 12,5% pe unele obligațiuni guvernamentale. Se aplică celor rezidenți în Italia cel puțin 8 din ultimii 10 ani, cu câștiguri nerealizate de minimum 2 milioane de euro.", "2138274708004990996"], ["15:55", "Crypto", "Bittensor, victima unui atac de 39 mil. $", "Bittensor ($TAO) a fost atacat informatic, iar aproximativ 230.000 de tokenuri TAO au fost transferate neautorizat. Atacatorul a vândut tokenuri de peste 12 milioane de dolari: TAO −9,6%, wTAO −77%, iar rețeaua a oprit producția de blocuri peste o oră. Cofondatorul Const spune că ~91.000 TAO au fost recuperate, iar utilizatorii afectați vor fi despăgubiți în TAO în următoarele săptămâni. Indiciile arată o vulnerabilitate în RISC Zero, între timp remediată.", "2138272668717633740"], ["08:48", "Piață", "Rezumatul săptămânii: Cuba, dobânzi, Bitcoin", "Rubrica săptămânală trece în revistă SUA–Cuba (Havana a rupt relațiile diplomatice), prelungirea cu 6 luni a armistițiului comercial SUA–China și bursele americane în creștere pe 7 zile (S&P 500 +1,03%). Randamentul pe 10 ani depășește 5,1%, euro e la minimul din ultimele 22 de luni, iar Bitcoin a revenit sub 48.000 $. Autorul menționează și un prim „Death Cross” pe S&P 500 și Dow Jones din aprilie 2025.", "2138165334125244773"]]]]},
@@ -457,14 +457,14 @@ fetch("https://api.alternative.me/fng/?limit=1").then(r => r.json()).then(j => {
 /* market ticker: [symbol, last price, change % for the day]; prices keep the decimals they were quoted with.
    The block between the markers is rewritten by preturi-radar.ps1 on every run. */
 /*MARKET-START*/
-const MARKET_TIME = "1 ian, 00:04";
+const MARKET_TIME = "1 ian, 04:04";
 const MARKET = [
-  ["BTCUSDT", "49443.47", -1.11],
-  ["ETHUSDT", "1598.86", 0.17],
-  ["CHEXUSDT", "0.005651", -4.50],
-  ["ARBUSDT", "0.0954", -2.45],
-  ["LINKUSDT", "7.447", -2.49],
-  ["HYPEUSDT", "70.850", 6.94],
+  ["BTCUSDT", "49270.43", -0.23],
+  ["ETHUSDT", "1590.10", -0.60],
+  ["CHEXUSDT", "0.005651", 0.00],
+  ["ARBUSDT", "0.0941", -0.53],
+  ["LINKUSDT", "7.376", -0.43],
+  ["HYPEUSDT", "69.860", -0.30],
   ["AMD", "466.37", -1.41],
   ["SP500", "7265.61", -0.90],
   ["MSFT", "457.31", -1.05],
